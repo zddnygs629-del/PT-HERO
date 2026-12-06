@@ -434,7 +434,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Client Portal</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Client Portal &bull; v1.0</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -492,6 +492,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
+var APP_VERSION = "v1.0";
+
 // Dynamic Home Screen Icon
 (function() {
   try {
@@ -511,9 +513,11 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   } catch (e) {}
 })();
 
+document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Client Portal • " + APP_VERSION;
+
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").then(function() {
-    document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Offline Ready";
+    document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Offline Ready • " + APP_VERSION;
   }).catch(function() {});
 }
 
