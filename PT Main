@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Edge PT">
+<link id="apple-icon" rel="apple-touch-icon" href="">
+<title>Edge Fitness &amp; Strength - PT Cards</title>
+<style>
+:root {
+  --bg: #eef1f6; --surface: #ffffff; --alt: #f4f6fa; --border: rgba(0,0,0,0.09);
+  --text: #111827; --muted: #6b7280; --accent: #0071e3; --accent-soft: rgba(0,113,227,0.12);
+  --ok: #16a34a; --ok-soft: rgba(22,163,74,0.13); --warn: #d97706; --warn-soft: rgba(217,119,6,0.13);
+  --del: #dc2626; --del-soft: rgba(220,38,38,0.11);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #090b10; --surface: #161821; --alt: #1f222e; --border: rgba(255,255,255,0.11);
+    --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.2);
+    --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16); --warn: #fbbf24; --warn-soft: rgba(251,191,36,0.16);
+    --del: #f87171; --del-soft: rgba(248,113,113,0.16);
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+  background: var(--bg); color: var(--text); margin: 0;
+  padding: calc(14px + env(safe-area-inset-top)) 14px calc(56px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; align-items: center;
+}
+.wrap { width: 100%; max-width: 540px; }
+
+.header {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 14px;
+}
+.brand-sub { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.brand-main { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em; color: var(--accent); margin-top: 1px; }
+.back-btn {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  padding: 16px; margin-bottom: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card-title { font-size: 0.96rem; font-weight: 800; margin: 0; }
+
+input[type="text"], input[type="number"], textarea {
+  width: 100%; padding: 10px 12px; font-size: 0.92rem; font-weight: 600;
+  border-radius: 11px; border: 1px solid var(--border); background: var(--alt);
+  color: var(--text); font-family: inherit; -webkit-appearance: none;
+}
+input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+.btn {
+  border: none; border-radius: 11px; padding: 10px 14px; font-size: 0.82rem;
+  font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.btn:active { opacity: 0.72; }
+.btn-primary { background: var(--accent); color: #fff; width: 100%; }
+.btn-soft { background: var(--accent-soft); color: var(--accent); }
+.btn-del { background: var(--del-soft); color: var(--del); }
+.btn-sm { padding: 7px 11px; font-size: 0.74rem; border-radius: 9px; }
+
+.client-item {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--alt); border: 1px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; margin-bottom: 8px; cursor: pointer;
+}
+.client-item:active { opacity: 0.75; }
+.c-name { font-size: 0.96rem; font-weight: 800; }
+.c-meta { font-size: 0.74rem; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.wk-pill {
+  background: var(--accent-soft); color: var(--accent); font-size: 0.72rem;
+  font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+}
+
+.note-banner {
+  background: var(--warn-soft); border: 1px solid var(--border); border-radius: 12px;
+  padding: 9px 12px; margin-bottom: 12px; font-size: 0.76rem; font-weight: 600;
+  color: var(--warn); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.note-banner span { flex: 1; }
+
+.tabs-scroll {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
+  scrollbar-width: none;
+}
+.tabs-scroll::-webkit-scrollbar { display: none; }
+.day-tab {
+  background: var(--alt); border: 1px solid var(--border); color: var(--muted);
+  border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer; font-family: inherit;
+}
+.day-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.day-tab-add {
+  background: var(--accent-soft); border: 1px dashed var(--accent); color: var(--accent);
+  border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800;
+  white-space: nowrap; cursor: pointer; font-family: inherit;
+}
+
+.wk-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-bottom: 12px;
+}
+.wk-btn {
+  background: var(--alt); border: 1px solid var(--border); color: var(--muted);
+  border-radius: 9px; padding: 8px 2px; font-size: 0.74rem; font-weight: 800;
+  cursor: pointer; text-align: center; font-family: inherit;
+}
+.wk-btn.has-data { color: var(--text); background: var(--ok-soft); }
+.wk-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.toolbar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.wk-heading { font-size: 0.88rem; font-weight: 800; }
+
+.ex-card {
+  background: var(--alt); border: 1px solid var(--border); border-radius: 14px;
+  padding: 11px 12px; margin-bottom: 9px;
+}
+.ex-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 6px;
+}
+.ex-name { font-size: 0.9rem; font-weight: 800; }
+.ex-prev {
+  font-size: 0.7rem; font-weight: 700; color: var(--ok);
+  margin-bottom: 7px;
+}
+.ex-inputs {
+  display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 7px;
+}
+.in-grp label {
+  display: block; font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 3px; letter-spacing: 0.03em;
+}
+.in-grp input {
+  padding: 8px 8px; font-size: 0.92rem; text-align: center; background: var(--surface);
+}
+.ex-del {
+  background: none; border: none; color: var(--muted); font-size: 1rem;
+  font-weight: 800; padding: 2px 6px; cursor: pointer;
+}
+
+.add-ex-row {
+  display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px;
+}
+.empty { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 18px 8px; }
+.sub-toggle {
+  width: 100%; background: var(--alt); border: 1px solid var(--border); color: var(--muted);
+  border-radius: 10px; padding: 9px 12px; font-size: 0.76rem; font-weight: 700;
+  cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: inherit;
+}
+.sub-panel { display: none; margin-top: 10px; }
+.sub-panel.open { display: block; }
+.bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 6px; min-height: 16px; color: var(--ok); }
+.footer { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <div>
+      <div class="brand-sub">8-Week Client Programmes</div>
+      <div class="brand-main">Edge Fitness &amp; Strength</div>
+    </div>
+    <button type="button" class="back-btn" id="btn-back" style="display:none;">&larr; Clients</button>
+  </div>
+
+  <!-- VIEW 1: CLIENT LIST -->
+  <div id="view-list">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">Clients</h2>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-toggle-add">+ New Client</button>
+      </div>
+
+      <div id="add-client-box" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
+        <input type="text" id="new-c-name" placeholder="Client Name (e.g. Sarah M.)" style="margin-bottom:8px;">
+        <input type="text" id="new-c-note" placeholder="Injuries / Goals (optional)" style="margin-bottom:8px;">
+        <input type="text" id="new-c-tab" placeholder="First Day Tab (e.g. Legs, Upper, Full Body)" value="Day 1" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-primary" id="btn-save-client">Create 8-Week Card</button>
+      </div>
+
+      <input type="text" id="search-in" placeholder="Search clients..." style="margin-bottom:10px;">
+      <div id="client-list"></div>
+    </div>
+
+    <div class="card">
+      <button type="button" class="sub-toggle" id="bk-toggle">
+        <span>Backup / Transfer to iPad</span>
+        <span id="bk-arrow">+</span>
+      </button>
+      <div class="sub-panel" id="bk-panel">
+        <textarea id="bk-box" rows="2" placeholder="Tap Copy Backup to export all client cards, or paste a backup code here to restore..."></textarea>
+        <div class="bk-row">
+          <button type="button" class="btn btn-soft" id="btn-bk-copy">Copy Backup</button>
+          <button type="button" class="btn btn-soft" id="btn-bk-rest">Restore Backup</button>
+        </div>
+        <div class="bk-msg" id="bk-msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: CLIENT 8-WEEK CARD -->
+  <div id="view-card" style="display:none;">
+    <div class="card">
+      <div class="card-head" style="margin-bottom:6px;">
+        <h2 class="card-title" id="card-c-name" style="font-size:1.1rem;"></h2>
+        <button type="button" class="btn btn-del btn-sm" id="btn-del-client">Delete</button>
+      </div>
+
+      <div class="note-banner" id="note-banner">
+        <span id="card-c-note"></span>
+        <button type="button" class="btn btn-sm" style="background:rgba(0,0,0,0.08); color:inherit;" id="btn-edit-note">Edit</button>
+      </div>
+
+      <!-- Muscle Group / Day Tabs -->
+      <div class="tabs-scroll" id="day-tabs"></div>
+
+      <!-- 8-Week Selector -->
+      <div class="wk-grid" id="wk-grid"></div>
+
+      <div class="toolbar">
+        <span class="wk-heading" id="wk-heading">Week 1</span>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
+          <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
+        </div>
+      </div>
+
+      <div id="ex-list"></div>
+
+      <div class="add-ex-row">
+        <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat)...">
+        <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+      </div>
+    </div>
+
+    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <span style="font-size:0.78rem; font-weight:700; color:var(--muted);">Finished Week 8?</span>
+      <button type="button" class="btn btn-soft btn-sm" id="btn-new-block">Start New 8-Week Block</button>
+    </div>
+  </div>
+
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Local Device Storage</div>
+</div>
+
+<script>
+// Dynamic Home Screen Icon
+(function() {
+  try {
+    var cv = document.createElement("canvas");
+    cv.width = 180; cv.height = 180;
+    var ctx = cv.getContext("2d");
+    var g = ctx.createLinearGradient(0, 0, 180, 180);
+    g.addColorStop(0, "#0071e3"); g.addColorStop(1, "#0f172a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 180);
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
+    ctx.font = "800 44px -apple-system, sans-serif";
+    ctx.fillText("EDGE", 90, 92);
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    ctx.font = "700 18px -apple-system, sans-serif";
+    ctx.fillText("PT CARDS", 90, 126);
+    document.getElementById("apple-icon").href = cv.toDataURL("image/png");
+  } catch (e) {}
+})();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").then(function() {
+    document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Offline Ready";
+  }).catch(function() {});
+}
+
+var STORE_KEY = "edge_pt_clients_v1";
+var clients = [];
+var activeClientId = null;
+var activeTabIdx = 0;
+var activeWeek = 1; // 1..8
+
+try {
+  var raw = localStorage.getItem(STORE_KEY);
+  if (raw) clients = JSON.parse(raw);
+} catch (e) { clients = []; }
+
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(clients)); } catch (e) {}
+}
+
+function getClient() {
+  for (var i = 0; i < clients.length; i++) {
+    if (clients[i].id === activeClientId) return clients[i];
+  }
+  return null;
+}
+
+function highestLoggedWeek(c) {
+  var maxW = 1;
+  for (var t = 0; t < c.tabs.length; t++) {
+    var exs = c.tabs[t].exercises;
+    for (var e = 0; e < exs.length; e++) {
+      for (var w = 1; w <= 8; w++) {
+        var d = exs[e].weeks[w];
+        if (d && (d.w || d.s || d.r) && w > maxW) maxW = w;
+      }
+    }
+  }
+  return maxW;
+}
+
+function renderClientList() {
+  var q = document.getElementById("search-in").value.toLowerCase().trim();
+  var list = document.getElementById("client-list");
+  var html = "";
+  var count = 0;
+
+  for (var i = 0; i < clients.length; i++) {
+    var c = clients[i];
+    if (q && c.name.toLowerCase().indexOf(q) === -1) continue;
+    count++;
+    var wk = highestLoggedWeek(c);
+    var tabNames = c.tabs.map(function(t) { return t.name; }).join(" · ");
+    html += "<div class='client-item' onclick='openClient(\"" + c.id + "\")'>" +
+            "<div><div class='c-name'>" + esc(c.name) + "</div>" +
+            "<div class='c-meta'>" + esc(tabNames || "No tabs") + (c.note ? " • " + esc(c.note) : "") + "</div></div>" +
+            "<span class='wk-pill'>Week " + wk + " / 8</span></div>";
+  }
+
+  if (count === 0) {
+    html = "<div class='empty'>" + (clients.length === 0 ? "No clients yet. Tap <strong>+ New Client</strong> to create an 8-week card." : "No matching clients.") + "</div>";
+  }
+  list.innerHTML = html;
+}
+
+function openClient(id) {
+  activeClientId = id;
+  activeTabIdx = 0;
+  var c = getClient();
+  if (!c) return;
+  activeWeek = highestLoggedWeek(c);
+  document.getElementById("view-list").style.display = "none";
+  document.getElementById("view-card").style.display = "block";
+  document.getElementById("btn-back").style.display = "inline-block";
+  renderCard();
+}
+
+function renderCard() {
+  var c = getClient();
+  if (!c) return;
+  if (activeTabIdx >= c.tabs.length) activeTabIdx = 0;
+
+  document.getElementById("card-c-name").textContent = c.name;
+  document.getElementById("card-c-note").textContent = c.note ? "Note: " + c.note : "No injury / goal notes";
+
+  // Day / Muscle Group Tabs
+  var tHtml = "";
+  for (var i = 0; i < c.tabs.length; i++) {
+    tHtml += "<button type='button' class='day-tab" + (i === activeTabIdx ? " active" : "") + "' onclick='selectTab(" + i + ")'>" + esc(c.tabs[i].name) + "</button>";
+  }
+  tHtml += "<button type='button' class='day-tab-add' onclick='addTab()'>+ Tab</button>";
+  document.getElementById("day-tabs").innerHTML = tHtml;
+
+  var tab = c.tabs[activeTabIdx];
+
+  // 8-Week Selector
+  var wHtml = "";
+  for (var w = 1; w <= 8; w++) {
+    var hasData = false;
+    if (tab) {
+      for (var e = 0; e < tab.exercises.length; e++) {
+        var wd = tab.exercises[e].weeks[w];
+        if (wd && (wd.w || wd.s || wd.r)) { hasData = true; break; }
+      }
+    }
+    wHtml += "<button type='button' class='wk-btn" + (w === activeWeek ? " active" : (hasData ? " has-data" : "")) + "' onclick='selectWeek(" + w + ")'>W" + w + "</button>";
+  }
+  document.getElementById("wk-grid").innerHTML = wHtml;
+
+  document.getElementById("wk-heading").textContent = (tab ? tab.name + " — " : "") + "Week " + activeWeek + " of 8";
+  var copyBtn = document.getElementById("btn-copy-prev");
+  if (activeWeek > 1 && tab && tab.exercises.length > 0) {
+    copyBtn.style.display = "inline-block";
+    copyBtn.textContent = "Copy W" + (activeWeek - 1);
+  } else {
+    copyBtn.style.display = "none";
+  }
+
+  // Exercises for active tab & week
+  var eHtml = "";
+  if (!tab || tab.exercises.length === 0) {
+    eHtml = "<div class='empty'>Add exercises below (they automatically carry across Weeks 1–8).</div>";
+  } else {
+    for (var j = 0; j < tab.exercises.length; j++) {
+      var ex = tab.exercises[j];
+      if (!ex.weeks[activeWeek]) ex.weeks[activeWeek] = { w: "", s: "", r: "" };
+      var cur = ex.weeks[activeWeek];
+      var prevTxt = "";
+      if (activeWeek > 1 && ex.weeks[activeWeek - 1]) {
+        var p = ex.weeks[activeWeek - 1];
+        if (p.w || p.s || p.r) {
+          prevTxt = "Last (W" + (activeWeek - 1) + "): " + (p.w ? p.w + "kg" : "-") + " · " + (p.s || "-") + " sets × " + (p.r || "-") + " reps";
+        }
+      }
+      eHtml += "<div class='ex-card'>" +
+               "<div class='ex-top'><span class='ex-name'>" + esc(ex.name) + "</span>" +
+               "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button></div>" +
+               (prevTxt ? "<div class='ex-prev'>" + prevTxt + "</div>" : "") +
+               "<div class='ex-inputs'>" +
+               "<div class='in-grp'><label>Weight (kg)</label><input type='number' step='0.5' inputmode='decimal' value='" + esc(cur.w) + "' oninput='updEx(" + j + ",\"w\",this.value)'></div>" +
+               "<div class='in-grp'><label>Sets</label><input type='number' inputmode='numeric' value='" + esc(cur.s) + "' oninput='updEx(" + j + ",\"s\",this.value)'></div>" +
+               "<div class='in-grp'><label>Reps</label><input type='text' value='" + esc(cur.r) + "' oninput='updEx(" + j + ",\"r\",this.value)'></div>" +
+               "</div></div>";
+    }
+  }
+  document.getElementById("ex-list").innerHTML = eHtml;
+}
+
+function selectTab(idx) { activeTabIdx = idx; renderCard(); }
+function selectWeek(w) { activeWeek = w; renderCard(); }
+
+function updEx(exIdx, field, val) {
+  var c = getClient();
+  if (!c) return;
+  var ex = c.tabs[activeTabIdx].exercises[exIdx];
+  if (!ex.weeks[activeWeek]) ex.weeks[activeWeek] = { w: "", s: "", r: "" };
+  ex.weeks[activeWeek][field] = val;
+  save();
+}
+
+function addTab() {
+  var c = getClient();
+  if (!c) return;
+  var name = prompt("New Day / Muscle Group Tab (e.g. Legs, Arms, Push):");
+  if (!name || !name.trim()) return;
+  c.tabs.push({ name: name.trim(), exercises: [] });
+  activeTabIdx = c.tabs.length - 1;
+  save(); renderCard();
+}
+
+function delExercise(exIdx) {
+  var c = getClient();
+  if (!c) return;
+  if (!confirm("Remove this exercise from all 8 weeks?")) return;
+  c.tabs[activeTabIdx].exercises.splice(exIdx, 1);
+  save(); renderCard();
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// Navigation & Actions
+document.getElementById("btn-back").onclick = function() {
+  activeClientId = null;
+  document.getElementById("view-card").style.display = "none";
+  document.getElementById("view-list").style.display = "block";
+  document.getElementById("btn-back").style.display = "none";
+  renderClientList();
+};
+
+document.getElementById("btn-toggle-add").onclick = function() {
+  var box = document.getElementById("add-client-box");
+  box.style.display = box.style.display === "none" ? "block" : "none";
+};
+
+document.getElementById("btn-save-client").onclick = function() {
+  var name = document.getElementById("new-c-name").value.trim();
+  if (!name) return;
+  var note = document.getElementById("new-c-note").value.trim();
+  var tabName = document.getElementById("new-c-tab").value.trim() || "Day 1";
+  var nc = {
+    id: "c_" + Date.now(),
+    name: name,
+    note: note,
+    tabs: [{ name: tabName, exercises: [] }]
+  };
+  clients.unshift(nc);
+  save();
+  document.getElementById("new-c-name").value = "";
+  document.getElementById("new-c-note").value = "";
+  document.getElementById("add-client-box").style.display = "none";
+  openClient(nc.id);
+};
+
+document.getElementById("search-in").oninput = renderClientList;
+
+document.getElementById("btn-edit-note").onclick = function() {
+  var c = getClient();
+  if (!c) return;
+  var n = prompt("Client Injuries / Goals:", c.note || "");
+  if (n === null) return;
+  c.note = n.trim();
+  save(); renderCard();
+};
+
+document.getElementById("btn-del-client").onclick = function() {
+  var c = getClient();
+  if (!c) return;
+  if (!confirm("Delete " + c.name + "'s card permanently?")) return;
+  clients = clients.filter(function(item) { return item.id !== c.id; });
+  save();
+  document.getElementById("btn-back").click();
+};
+
+document.getElementById("btn-del-tab").onclick = function() {
+  var c = getClient();
+  if (!c) return;
+  if (c.tabs.length <= 1) { alert("Each client needs at least one tab."); return; }
+  if (!confirm("Remove the '" + c.tabs[activeTabIdx].name + "' tab?")) return;
+  c.tabs.splice(activeTabIdx, 1);
+  activeTabIdx = 0;
+  save(); renderCard();
+};
+
+document.getElementById("btn-add-ex").onclick = function() {
+  var c = getClient();
+  if (!c) return;
+  var inp = document.getElementById("new-ex-name");
+  var name = inp.value.trim();
+  if (!name) return;
+  c.tabs[activeTabIdx].exercises.push({ name: name, weeks: {} });
+  inp.value = "";
+  save(); renderCard();
+};
+
+document.getElementById("btn-copy-prev").onclick = function() {
+  var c = getClient();
+  if (!c || activeWeek <= 1) return;
+  var exs = c.tabs[activeTabIdx].exercises;
+  for (var i = 0; i < exs.length; i++) {
+    var prev = exs[i].weeks[activeWeek - 1] || { w: "", s: "", r: "" };
+    exs[i].weeks[activeWeek] = { w: prev.w, s: prev.s, r: prev.r };
+  }
+  save(); renderCard();
+};
+
+document.getElementById("btn-new-block").onclick = function() {
+  var c = getClient();
+  if (!c) return;
+  if (!confirm("Clear Weeks 1–8 weights/reps to start a fresh 8-week block (keeps exercise names)?")) return;
+  for (var t = 0; t < c.tabs.length; t++) {
+    for (var e = 0; e < c.tabs[t].exercises.length; e++) {
+      c.tabs[t].exercises[e].weeks = {};
+    }
+  }
+  activeWeek = 1;
+  save(); renderCard();
+};
+
+// Backup & Restore
+document.getElementById("bk-toggle").onclick = function() {
+  var p = document.getElementById("bk-panel");
+  var open = p.className.indexOf("open") === -1;
+  p.className = open ? "sub-panel open" : "sub-panel";
+  document.getElementById("bk-arrow").textContent = open ? "-" : "+";
+};
+
+document.getElementById("btn-bk-copy").onclick = function() {
+  var payload = JSON.stringify(clients);
+  document.getElementById("bk-box").value = payload;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(payload).catch(function() {});
+  }
+  document.getElementById("bk-msg").textContent = "All client cards copied to clipboard";
+};
+
+document.getElementById("btn-bk-rest").onclick = function() {
+  var msg = document.getElementById("bk-msg");
+  try {
+    var arr = JSON.parse(document.getElementById("bk-box").value.trim());
+    if (Array.isArray(arr)) {
+      clients = arr;
+      save(); renderClientList();
+      msg.style.color = "var(--ok)";
+      msg.textContent = "Restored " + clients.length + " client cards";
+    } else { throw new Error(); }
+  } catch (e) {
+    msg.style.color = "var(--del)";
+    msg.textContent = "Invalid backup code";
+  }
+};
+
+renderClientList();
+</script>
+</body>
+</html>
