@@ -99,6 +99,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .btn-soft { background: var(--accent-soft); color: var(--accent); }
 .btn-neutral { background: var(--alt); border: 1px solid var(--border); color: var(--text); }
 .btn-del { background: var(--del-soft); color: var(--del); }
+.btn-danger-solid { background: var(--del); color: #fff; width: 100%; }
+.btn-danger-solid:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 .btn-sm { padding: 7px 12px; font-size: 0.76rem; border-radius: 10px; }
 
 /* Search Bar */
@@ -273,6 +275,26 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 8px; min-height: 16px; color: var(--ok); }
 .footer { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; }
 
+/* Danger Zone inside Settings */
+.danger-zone {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.danger-box {
+  background: var(--del-soft); border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 14px; padding: 12px; margin-top: 8px;
+}
+.danger-warn {
+  font-size: 0.76rem; font-weight: 600; color: var(--text); line-height: 1.45;
+  margin: 0 0 10px;
+}
+.danger-warn strong { color: var(--del); font-weight: 800; }
+.danger-box input {
+  background: var(--surface); border-color: rgba(220,38,38,0.3);
+  text-align: center; letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.danger-box input:focus { outline-color: var(--del); }
+
 /* Bottom Sheet Modal */
 .modal-backdrop {
   position: fixed; inset: 0; background: rgba(0,0,0,0.45); backdrop-filter: blur(3px);
@@ -284,6 +306,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--border);
   border-radius: 24px; padding: 18px 18px calc(18px + env(safe-area-inset-bottom));
   box-shadow: 0 20px 40px rgba(0,0,0,0.25); animation: slideUp 0.18s ease-out;
+  max-height: 90dvh; overflow-y: auto;
 }
 @keyframes slideUp { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .modal-title { font-size: 1rem; font-weight: 800; margin: 0 0 12px; }
@@ -311,7 +334,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
     <div class="hdr-actions">
       <button type="button" class="back-btn" id="btn-back" style="display:none;">&larr; Clients</button>
-      <button type="button" class="cog-btn" id="btn-open-settings" title="Backup &amp; Transfer" aria-label="Backup &amp; Transfer">
+      <button type="button" class="cog-btn" id="btn-open-settings" title="Settings &amp; Backup" aria-label="Settings &amp; Backup">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -430,7 +453,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (BACKUP / TRANSFER) -->
+<!-- BOTTOM SHEET MODAL (BACKUP / TRANSFER & HARD RESET) -->
 <div class="modal-backdrop" id="bk-modal-bg">
   <div class="modal-sheet">
     <h3 class="modal-title">Backup &amp; Transfer</h3>
@@ -441,7 +464,21 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <button type="button" class="btn btn-soft" id="btn-bk-rest">Restore Backup</button>
     </div>
     <div class="bk-msg" id="bk-msg"></div>
-    <button type="button" class="btn btn-neutral" id="bk-close" style="width:100%; margin-top:10px;">Done</button>
+
+    <!-- Hard Reset Safeguard -->
+    <div class="danger-zone">
+      <button type="button" class="btn btn-del" id="btn-show-reset" style="width:100%;">Hard Reset All Data...</button>
+      <div class="danger-box" id="reset-box" style="display:none;">
+        <p class="danger-warn">
+          <strong>Permanent Erase:</strong> This will delete every client card, split, workout log, and archived block from this device. This cannot be undone.<br><br>
+          To unlock the reset button, type <strong>RESET</strong> in the box below:
+        </p>
+        <input type="text" id="reset-confirm-in" placeholder="Type RESET here" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+        <button type="button" class="btn btn-danger-solid" id="btn-exec-reset" disabled>Erase Everything</button>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-neutral" id="bk-close" style="width:100%; margin-top:12px;">Done</button>
   </div>
 </div>
 
@@ -893,16 +930,28 @@ document.getElementById("m-confirm").onclick = function() {
   }
 };
 
-// Settings / Backup Modal
+// Settings / Backup & Hard Reset Modal
+function resetDangerUI() {
+  document.getElementById("reset-box").style.display = "none";
+  document.getElementById("btn-show-reset").style.display = "block";
+  document.getElementById("reset-confirm-in").value = "";
+  document.getElementById("btn-exec-reset").disabled = true;
+}
+
 document.getElementById("btn-open-settings").onclick = function() {
   document.getElementById("bk-msg").textContent = "";
+  resetDangerUI();
   document.getElementById("bk-modal-bg").className = "modal-backdrop open";
 };
 document.getElementById("bk-close").onclick = function() {
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
+  resetDangerUI();
 };
 document.getElementById("bk-modal-bg").onclick = function(e) {
-  if (e.target === this) this.className = "modal-backdrop";
+  if (e.target === this) {
+    this.className = "modal-backdrop";
+    resetDangerUI();
+  }
 };
 
 document.getElementById("btn-bk-copy").onclick = function() {
@@ -930,6 +979,32 @@ document.getElementById("btn-bk-rest").onclick = function() {
     msg.style.color = "var(--del)";
     msg.textContent = "Invalid backup code";
   }
+};
+
+document.getElementById("btn-show-reset").onclick = function() {
+  this.style.display = "none";
+  document.getElementById("reset-box").style.display = "block";
+  setTimeout(function() { document.getElementById("reset-confirm-in").focus(); }, 60);
+};
+
+document.getElementById("reset-confirm-in").oninput = function() {
+  var valid = this.value.trim().toUpperCase() === "RESET";
+  document.getElementById("btn-exec-reset").disabled = !valid;
+};
+
+document.getElementById("btn-exec-reset").onclick = function() {
+  if (document.getElementById("reset-confirm-in").value.trim().toUpperCase() !== "RESET") return;
+  clients = [];
+  save();
+  stopTimer();
+  activeClientId = null;
+  document.getElementById("bk-box").value = "";
+  document.getElementById("bk-modal-bg").className = "modal-backdrop";
+  resetDangerUI();
+  document.getElementById("view-card").style.display = "none";
+  document.getElementById("view-list").style.display = "flex";
+  document.getElementById("btn-back").style.display = "none";
+  renderClientList();
 };
 
 // Navigation & Actions
