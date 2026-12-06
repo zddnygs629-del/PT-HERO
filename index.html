@@ -8,19 +8,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Edge PT">
 <link id="apple-icon" rel="apple-touch-icon" href="">
-<title>Edge Fitness &amp; Strength - PT Cards</title>
+<title>Edge Fitness &amp; Strength - Client Portal</title>
 <style>
 :root {
   --bg: #eef1f6; --surface: #ffffff; --alt: #f4f6fa; --border: rgba(0,0,0,0.09);
-  --text: #111827; --muted: #6b7280; --accent: #0071e3; --accent-soft: rgba(0,113,227,0.12);
-  --ok: #16a34a; --ok-soft: rgba(22,163,74,0.13); --warn: #d97706; --warn-soft: rgba(217,119,6,0.13);
+  --text: #111827; --muted: #6b7280; --brand: #27272a; --accent: #0071e3; --accent-soft: rgba(0,113,227,0.12);
+  --ok: #16a34a; --ok-soft: rgba(22,163,74,0.13);
   --del: #dc2626; --del-soft: rgba(220,38,38,0.11);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #090b10; --surface: #161821; --alt: #1f222e; --border: rgba(255,255,255,0.11);
-    --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.2);
-    --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16); --warn: #fbbf24; --warn-soft: rgba(251,191,36,0.16);
+    --text: #f3f4f6; --muted: #9ca3af; --brand: #d4d4d8; --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.2);
+    --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16);
     --del: #f87171; --del-soft: rgba(248,113,113,0.16);
   }
 }
@@ -37,8 +37,8 @@ body {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   margin-bottom: 14px;
 }
-.brand-sub { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
-.brand-main { font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em; color: var(--accent); margin-top: 1px; }
+.brand-main { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; color: var(--brand); }
+.brand-sub { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
 .back-btn {
   background: var(--surface); border: 1px solid var(--border); color: var(--text);
   border-radius: 999px; padding: 6px 12px; font-size: 0.76rem; font-weight: 700;
@@ -67,7 +67,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .btn-primary { background: var(--accent); color: #fff; width: 100%; }
 .btn-soft { background: var(--accent-soft); color: var(--accent); }
 .btn-del { background: var(--del-soft); color: var(--del); }
-.btn-sm { padding: 7px 11px; font-size: 0.74rem; border-radius: 9px; }
+.btn-sm { padding: 6px 10px; font-size: 0.74rem; border-radius: 9px; }
 
 .client-item {
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -82,13 +82,6 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
 }
 
-.note-banner {
-  background: var(--warn-soft); border: 1px solid var(--border); border-radius: 12px;
-  padding: 9px 12px; margin-bottom: 12px; font-size: 0.76rem; font-weight: 600;
-  color: var(--warn); display: flex; justify-content: space-between; align-items: center; gap: 8px;
-}
-.note-banner span { flex: 1; }
-
 .tabs-scroll {
   display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
   scrollbar-width: none;
@@ -99,7 +92,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   border-radius: 999px; padding: 7px 14px; font-size: 0.78rem; font-weight: 700;
   white-space: nowrap; cursor: pointer; font-family: inherit;
 }
-.day-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.day-tab.active { background: var(--brand); color: var(--surface); border-color: var(--brand); }
 .day-tab-add {
   background: var(--accent-soft); border: 1px dashed var(--accent); color: var(--accent);
   border-radius: 999px; padding: 7px 12px; font-size: 0.78rem; font-weight: 800;
@@ -121,33 +114,55 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   margin-bottom: 10px; flex-wrap: wrap;
 }
+.wk-heading-wrap { display: flex; align-items: center; gap: 6px; }
 .wk-heading { font-size: 0.88rem; font-weight: 800; }
+.icon-edit-btn {
+  background: var(--alt); border: 1px solid var(--border); color: var(--muted);
+  border-radius: 7px; padding: 3px 7px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
 
 .ex-card {
   background: var(--alt); border: 1px solid var(--border); border-radius: 14px;
-  padding: 11px 12px; margin-bottom: 9px;
+  padding: 11px 12px; margin-bottom: 10px;
 }
 .ex-top {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
-.ex-name { font-size: 0.9rem; font-weight: 800; }
+.ex-name { font-size: 0.92rem; font-weight: 800; }
 .ex-prev {
   font-size: 0.7rem; font-weight: 700; color: var(--ok);
-  margin-bottom: 7px;
+  margin-bottom: 8px; line-height: 1.35;
 }
-.ex-inputs {
-  display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 7px;
+.set-hdr {
+  display: grid; grid-template-columns: 44px 1fr 1fr 28px; gap: 6px;
+  font-size: 0.62rem; font-weight: 700; text-transform: uppercase;
+  color: var(--muted); letter-spacing: 0.03em; margin-bottom: 4px; text-align: center;
 }
-.in-grp label {
-  display: block; font-size: 0.64rem; font-weight: 700; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 3px; letter-spacing: 0.03em;
+.set-hdr div:first-child { text-align: left; }
+.set-row {
+  display: grid; grid-template-columns: 44px 1fr 1fr 28px; gap: 6px;
+  align-items: center; margin-bottom: 6px;
 }
-.in-grp input {
-  padding: 8px 8px; font-size: 0.92rem; text-align: center; background: var(--surface);
+.set-lbl {
+  font-size: 0.74rem; font-weight: 800; color: var(--muted);
+}
+.set-row input {
+  padding: 7px 6px; font-size: 0.9rem; text-align: center; background: var(--surface);
+  border-radius: 9px;
+}
+.set-rm {
+  background: none; border: none; color: var(--muted); font-size: 0.95rem;
+  font-weight: 800; padding: 0; cursor: pointer; text-align: center;
+}
+.add-set-btn {
+  width: 100%; background: var(--surface); border: 1px dashed var(--border);
+  color: var(--accent); border-radius: 9px; padding: 6px; font-size: 0.74rem;
+  font-weight: 700; cursor: pointer; margin-top: 2px; font-family: inherit;
 }
 .ex-del {
-  background: none; border: none; color: var(--muted); font-size: 1rem;
+  background: none; border: none; color: var(--muted); font-size: 1.05rem;
   font-weight: 800; padding: 2px 6px; cursor: pointer;
 }
 
@@ -172,8 +187,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 
   <div class="header">
     <div>
-      <div class="brand-sub">8-Week Client Programmes</div>
       <div class="brand-main">Edge Fitness &amp; Strength</div>
+      <div class="brand-sub">Client Portal</div>
     </div>
     <button type="button" class="back-btn" id="btn-back" style="display:none;">&larr; Clients</button>
   </div>
@@ -188,9 +203,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 
       <div id="add-client-box" style="display:none; margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid var(--border);">
         <input type="text" id="new-c-name" placeholder="Client Name (e.g. Sarah M.)" style="margin-bottom:8px;">
-        <input type="text" id="new-c-note" placeholder="Injuries / Goals (optional)" style="margin-bottom:8px;">
-        <input type="text" id="new-c-tab" placeholder="First Day Tab (e.g. Legs, Upper, Full Body)" value="Day 1" style="margin-bottom:8px;">
-        <button type="button" class="btn btn-primary" id="btn-save-client">Create 8-Week Card</button>
+        <input type="text" id="new-c-tab" placeholder="Muscle Group / Day (e.g. Leg Day, Back Day)" value="Day 1" style="margin-bottom:8px;">
+        <button type="button" class="btn btn-primary" id="btn-save-client">Create Client Card</button>
       </div>
 
       <input type="text" id="search-in" placeholder="Search clients..." style="margin-bottom:10px;">
@@ -216,14 +230,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <!-- VIEW 2: CLIENT 8-WEEK CARD -->
   <div id="view-card" style="display:none;">
     <div class="card">
-      <div class="card-head" style="margin-bottom:6px;">
+      <div class="card-head" style="margin-bottom:10px;">
         <h2 class="card-title" id="card-c-name" style="font-size:1.1rem;"></h2>
         <button type="button" class="btn btn-del btn-sm" id="btn-del-client">Delete</button>
-      </div>
-
-      <div class="note-banner" id="note-banner">
-        <span id="card-c-note"></span>
-        <button type="button" class="btn btn-sm" style="background:rgba(0,0,0,0.08); color:inherit;" id="btn-edit-note">Edit</button>
       </div>
 
       <!-- Muscle Group / Day Tabs -->
@@ -233,7 +242,10 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <div class="wk-grid" id="wk-grid"></div>
 
       <div class="toolbar">
-        <span class="wk-heading" id="wk-heading">Week 1</span>
+        <div class="wk-heading-wrap">
+          <span class="wk-heading" id="wk-heading">Week 1</span>
+          <button type="button" class="icon-edit-btn" id="btn-rename-tab" title="Rename Muscle Group">&#9998; Rename</button>
+        </div>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
           <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
@@ -265,14 +277,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     cv.width = 180; cv.height = 180;
     var ctx = cv.getContext("2d");
     var g = ctx.createLinearGradient(0, 0, 180, 180);
-    g.addColorStop(0, "#0071e3"); g.addColorStop(1, "#0f172a");
+    g.addColorStop(0, "#27272a"); g.addColorStop(1, "#09090b");
     ctx.fillStyle = g; ctx.fillRect(0, 0, 180, 180);
     ctx.fillStyle = "#ffffff"; ctx.textAlign = "center";
     ctx.font = "800 44px -apple-system, sans-serif";
     ctx.fillText("EDGE", 90, 92);
-    ctx.fillStyle = "rgba(255,255,255,0.85)";
-    ctx.font = "700 18px -apple-system, sans-serif";
-    ctx.fillText("PT CARDS", 90, 126);
+    ctx.fillStyle = "rgba(255,255,255,0.82)";
+    ctx.font = "700 17px -apple-system, sans-serif";
+    ctx.fillText("CLIENT PORTAL", 90, 126);
     document.getElementById("apple-icon").href = cv.toDataURL("image/png");
   } catch (e) {}
 })();
@@ -305,14 +317,44 @@ function getClient() {
   return null;
 }
 
+// Normalize week entry to an array of sets: [{w:"", r:""}, ...]
+function getWeekSets(ex, w) {
+  var entry = ex.weeks[w];
+  if (Array.isArray(entry)) return entry;
+  if (entry && typeof entry === "object") {
+    // Migrate legacy {w, s, r} format smoothly
+    var cnt = parseInt(entry.s, 10);
+    if (!cnt || cnt < 1 || cnt > 12) cnt = 3;
+    var arr = [];
+    for (var i = 0; i < cnt; i++) {
+      arr.push({ w: entry.w || "", r: entry.r || "" });
+    }
+    ex.weeks[w] = arr;
+    return arr;
+  }
+  ex.weeks[w] = [{ w: "", r: "" }, { w: "", r: "" }, { w: "", r: "" }];
+  return ex.weeks[w];
+}
+
+function weekHasData(ex, w) {
+  var entry = ex.weeks[w];
+  if (!entry) return false;
+  if (Array.isArray(entry)) {
+    for (var i = 0; i < entry.length; i++) {
+      if (entry[i].w || entry[i].r) return true;
+    }
+    return false;
+  }
+  return Boolean(entry.w || entry.s || entry.r);
+}
+
 function highestLoggedWeek(c) {
   var maxW = 1;
   for (var t = 0; t < c.tabs.length; t++) {
     var exs = c.tabs[t].exercises;
     for (var e = 0; e < exs.length; e++) {
       for (var w = 1; w <= 8; w++) {
-        var d = exs[e].weeks[w];
-        if (d && (d.w || d.s || d.r) && w > maxW) maxW = w;
+        if (weekHasData(exs[e], w) && w > maxW) maxW = w;
       }
     }
   }
@@ -333,12 +375,12 @@ function renderClientList() {
     var tabNames = c.tabs.map(function(t) { return t.name; }).join(" · ");
     html += "<div class='client-item' onclick='openClient(\"" + c.id + "\")'>" +
             "<div><div class='c-name'>" + esc(c.name) + "</div>" +
-            "<div class='c-meta'>" + esc(tabNames || "No tabs") + (c.note ? " • " + esc(c.note) : "") + "</div></div>" +
+            "<div class='c-meta'>" + esc(tabNames || "No muscle groups") + "</div></div>" +
             "<span class='wk-pill'>Week " + wk + " / 8</span></div>";
   }
 
   if (count === 0) {
-    html = "<div class='empty'>" + (clients.length === 0 ? "No clients yet. Tap <strong>+ New Client</strong> to create an 8-week card." : "No matching clients.") + "</div>";
+    html = "<div class='empty'>" + (clients.length === 0 ? "No clients yet. Tap <strong>+ New Client</strong> to create a client card." : "No matching clients.") + "</div>";
   }
   list.innerHTML = html;
 }
@@ -361,7 +403,6 @@ function renderCard() {
   if (activeTabIdx >= c.tabs.length) activeTabIdx = 0;
 
   document.getElementById("card-c-name").textContent = c.name;
-  document.getElementById("card-c-note").textContent = c.note ? "Note: " + c.note : "No injury / goal notes";
 
   // Day / Muscle Group Tabs
   var tHtml = "";
@@ -379,15 +420,14 @@ function renderCard() {
     var hasData = false;
     if (tab) {
       for (var e = 0; e < tab.exercises.length; e++) {
-        var wd = tab.exercises[e].weeks[w];
-        if (wd && (wd.w || wd.s || wd.r)) { hasData = true; break; }
+        if (weekHasData(tab.exercises[e], w)) { hasData = true; break; }
       }
     }
     wHtml += "<button type='button' class='wk-btn" + (w === activeWeek ? " active" : (hasData ? " has-data" : "")) + "' onclick='selectWeek(" + w + ")'>W" + w + "</button>";
   }
   document.getElementById("wk-grid").innerHTML = wHtml;
 
-  document.getElementById("wk-heading").textContent = (tab ? tab.name + " — " : "") + "Week " + activeWeek + " of 8";
+  document.getElementById("wk-heading").textContent = (tab ? tab.name + " — " : "") + "Week " + activeWeek;
   var copyBtn = document.getElementById("btn-copy-prev");
   if (activeWeek > 1 && tab && tab.exercises.length > 0) {
     copyBtn.style.display = "inline-block";
@@ -396,31 +436,46 @@ function renderCard() {
     copyBtn.style.display = "none";
   }
 
-  // Exercises for active tab & week
+  // Exercises with per-set weight & reps
   var eHtml = "";
   if (!tab || tab.exercises.length === 0) {
     eHtml = "<div class='empty'>Add exercises below (they automatically carry across Weeks 1–8).</div>";
   } else {
     for (var j = 0; j < tab.exercises.length; j++) {
       var ex = tab.exercises[j];
-      if (!ex.weeks[activeWeek]) ex.weeks[activeWeek] = { w: "", s: "", r: "" };
-      var cur = ex.weeks[activeWeek];
+      var sets = getWeekSets(ex, activeWeek);
+
       var prevTxt = "";
-      if (activeWeek > 1 && ex.weeks[activeWeek - 1]) {
-        var p = ex.weeks[activeWeek - 1];
-        if (p.w || p.s || p.r) {
-          prevTxt = "Last (W" + (activeWeek - 1) + "): " + (p.w ? p.w + "kg" : "-") + " · " + (p.s || "-") + " sets × " + (p.r || "-") + " reps";
+      if (activeWeek > 1 && weekHasData(ex, activeWeek - 1)) {
+        var prevSets = getWeekSets(ex, activeWeek - 1);
+        var parts = [];
+        for (var p = 0; p < prevSets.length; p++) {
+          if (prevSets[p].w || prevSets[p].r) {
+            parts.push((prevSets[p].w ? prevSets[p].w + "kg" : "-") + "×" + (prevSets[p].r || "-"));
+          }
+        }
+        if (parts.length) {
+          prevTxt = "Last (W" + (activeWeek - 1) + "): " + parts.join(" · ");
         }
       }
+
+      var setsHtml = "<div class='set-hdr'><div>Set</div><div>Weight (kg)</div><div>Reps</div><div></div></div>";
+      for (var s = 0; s < sets.length; s++) {
+        setsHtml += "<div class='set-row'>" +
+                    "<div class='set-lbl'>Set " + (s + 1) + "</div>" +
+                    "<input type='number' step='0.5' inputmode='decimal' placeholder='kg' value='" + esc(sets[s].w) + "' oninput='updSet(" + j + "," + s + ",\"w\",this.value)'>" +
+                    "<input type='text' placeholder='reps' value='" + esc(sets[s].r) + "' oninput='updSet(" + j + "," + s + ",\"r\",this.value)'>" +
+                    (sets.length > 1 ? "<button type='button' class='set-rm' onclick='rmSet(" + j + "," + s + ")' title='Remove set'>&times;</button>" : "<div></div>") +
+                    "</div>";
+      }
+
       eHtml += "<div class='ex-card'>" +
                "<div class='ex-top'><span class='ex-name'>" + esc(ex.name) + "</span>" +
-               "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button></div>" +
+               "<button type='button' class='ex-del' onclick='delExercise(" + j + ")' title='Delete exercise'>&times;</button></div>" +
                (prevTxt ? "<div class='ex-prev'>" + prevTxt + "</div>" : "") +
-               "<div class='ex-inputs'>" +
-               "<div class='in-grp'><label>Weight (kg)</label><input type='number' step='0.5' inputmode='decimal' value='" + esc(cur.w) + "' oninput='updEx(" + j + ",\"w\",this.value)'></div>" +
-               "<div class='in-grp'><label>Sets</label><input type='number' inputmode='numeric' value='" + esc(cur.s) + "' oninput='updEx(" + j + ",\"s\",this.value)'></div>" +
-               "<div class='in-grp'><label>Reps</label><input type='text' value='" + esc(cur.r) + "' oninput='updEx(" + j + ",\"r\",this.value)'></div>" +
-               "</div></div>";
+               setsHtml +
+               "<button type='button' class='add-set-btn' onclick='addSet(" + j + ")'>+ Set</button>" +
+               "</div>";
     }
   }
   document.getElementById("ex-list").innerHTML = eHtml;
@@ -429,19 +484,36 @@ function renderCard() {
 function selectTab(idx) { activeTabIdx = idx; renderCard(); }
 function selectWeek(w) { activeWeek = w; renderCard(); }
 
-function updEx(exIdx, field, val) {
+function updSet(exIdx, setIdx, field, val) {
   var c = getClient();
   if (!c) return;
-  var ex = c.tabs[activeTabIdx].exercises[exIdx];
-  if (!ex.weeks[activeWeek]) ex.weeks[activeWeek] = { w: "", s: "", r: "" };
-  ex.weeks[activeWeek][field] = val;
+  var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
+  sets[setIdx][field] = val;
   save();
+}
+
+function addSet(exIdx) {
+  var c = getClient();
+  if (!c) return;
+  var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
+  var last = sets.length ? sets[sets.length - 1] : { w: "", r: "" };
+  sets.push({ w: "", r: last.r || "" });
+  save(); renderCard();
+}
+
+function rmSet(exIdx, setIdx) {
+  var c = getClient();
+  if (!c) return;
+  var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
+  if (sets.length <= 1) return;
+  sets.splice(setIdx, 1);
+  save(); renderCard();
 }
 
 function addTab() {
   var c = getClient();
   if (!c) return;
-  var name = prompt("New Day / Muscle Group Tab (e.g. Legs, Arms, Push):");
+  var name = prompt("Muscle Group / Day Tab (e.g. Leg Day, Back Day, Arms):");
   if (!name || !name.trim()) return;
   c.tabs.push({ name: name.trim(), exercises: [] });
   activeTabIdx = c.tabs.length - 1;
@@ -477,30 +549,29 @@ document.getElementById("btn-toggle-add").onclick = function() {
 document.getElementById("btn-save-client").onclick = function() {
   var name = document.getElementById("new-c-name").value.trim();
   if (!name) return;
-  var note = document.getElementById("new-c-note").value.trim();
   var tabName = document.getElementById("new-c-tab").value.trim() || "Day 1";
   var nc = {
     id: "c_" + Date.now(),
     name: name,
-    note: note,
     tabs: [{ name: tabName, exercises: [] }]
   };
   clients.unshift(nc);
   save();
   document.getElementById("new-c-name").value = "";
-  document.getElementById("new-c-note").value = "";
+  document.getElementById("new-c-tab").value = "Day 1";
   document.getElementById("add-client-box").style.display = "none";
   openClient(nc.id);
 };
 
 document.getElementById("search-in").oninput = renderClientList;
 
-document.getElementById("btn-edit-note").onclick = function() {
+document.getElementById("btn-rename-tab").onclick = function() {
   var c = getClient();
   if (!c) return;
-  var n = prompt("Client Injuries / Goals:", c.note || "");
-  if (n === null) return;
-  c.note = n.trim();
+  var curName = c.tabs[activeTabIdx].name;
+  var nextName = prompt("Rename Muscle Group / Day Tab:", curName);
+  if (!nextName || !nextName.trim()) return;
+  c.tabs[activeTabIdx].name = nextName.trim();
   save(); renderCard();
 };
 
@@ -539,8 +610,10 @@ document.getElementById("btn-copy-prev").onclick = function() {
   if (!c || activeWeek <= 1) return;
   var exs = c.tabs[activeTabIdx].exercises;
   for (var i = 0; i < exs.length; i++) {
-    var prev = exs[i].weeks[activeWeek - 1] || { w: "", s: "", r: "" };
-    exs[i].weeks[activeWeek] = { w: prev.w, s: prev.s, r: prev.r };
+    var prevSets = getWeekSets(exs[i], activeWeek - 1);
+    exs[i].weeks[activeWeek] = prevSets.map(function(s) {
+      return { w: s.w, r: s.r };
+    });
   }
   save(); renderCard();
 };
