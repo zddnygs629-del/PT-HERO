@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Edge Fitness">
 <link id="apple-icon" rel="apple-touch-icon" href="">
-<title>Edge Fitness &amp; Strength - Client Portal</title>
+<title>Edge Fitness &amp; Strength - Trainer Portal</title>
 <style>
 :root {
   --bg: #f2f4f8; --surface: #ffffff; --alt: #f8fafc; --border: rgba(15,23,42,0.08);
@@ -338,7 +338,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <div class="brand-mark">EF</div>
       <div>
         <div class="brand-main">Edge Fitness &amp; Strength</div>
-        <div class="brand-sub">Client Portal</div>
+        <div class="brand-sub">Trainer Portal</div>
       </div>
     </div>
     <div class="hdr-actions">
@@ -434,7 +434,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Client Portal &bull; v1.0</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.1</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -492,7 +492,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.0";
+var APP_VERSION = "v1.1";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -513,7 +513,7 @@ var APP_VERSION = "v1.0";
   } catch (e) {}
 })();
 
-document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Client Portal • " + APP_VERSION;
+document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Trainer Portal • " + APP_VERSION;
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").then(function() {
