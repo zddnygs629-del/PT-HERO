@@ -15,6 +15,7 @@
   --text: #0f172a; --muted: #64748b; --brand: #27272a; --brand-soft: rgba(39,39,42,0.08);
   --accent: #0071e3; --accent-soft: rgba(0,113,227,0.11);
   --ok: #16a34a; --ok-soft: rgba(22,163,74,0.12);
+  --gold: #b45309; --gold-soft: rgba(245,158,11,0.15);
   --del: #dc2626; --del-soft: rgba(220,38,38,0.10);
   --shadow: 0 8px 24px rgba(15,23,42,0.05);
 }
@@ -24,6 +25,7 @@
     --text: #f8fafc; --muted: #94a3b8; --brand: #e4e4e7; --brand-soft: rgba(228,228,231,0.10);
     --accent: #3b82f6; --accent-soft: rgba(59,130,246,0.18);
     --ok: #22c55e; --ok-soft: rgba(34,197,94,0.16);
+    --gold: #fbbf24; --gold-soft: rgba(251,191,36,0.16);
     --del: #f87171; --del-soft: rgba(248,113,113,0.15);
     --shadow: 0 8px 24px rgba(0,0,0,0.35);
   }
@@ -113,6 +115,22 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
 }
 
+/* Rest Timer Strip */
+.timer-bar {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background: var(--alt); border: 1px solid var(--border); border-radius: 14px;
+  padding: 8px 12px; margin-bottom: 12px;
+}
+.timer-lbl { font-size: 0.76rem; font-weight: 800; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.timer-val { font-variant-numeric: tabular-nums; font-size: 0.9rem; font-weight: 800; color: var(--accent); }
+.timer-btns { display: flex; gap: 5px; }
+.t-chip {
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: 5px 9px; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; font-family: inherit;
+}
+.t-chip.stop { background: var(--del-soft); color: var(--del); border-color: transparent; }
+
 /* Muscle Group / Day Tabs */
 .tabs-scroll {
   display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px;
@@ -150,16 +168,15 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 /* Section Toolbar */
 .toolbar {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  padding: 10px 12px; background: var(--alt); border-radius: 14px;
+  padding: 9px 12px; background: var(--alt); border-radius: 14px;
   margin-bottom: 12px; flex-wrap: wrap;
 }
-.wk-heading-wrap { display: flex; align-items: center; gap: 7px; }
-.wk-heading { font-size: 0.9rem; font-weight: 800; }
-.icon-edit-btn {
-  background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 700;
-  cursor: pointer; font-family: inherit;
+.heading-rename {
+  background: none; border: none; padding: 2px 0; margin: 0;
+  font-size: 0.9rem; font-weight: 800; color: var(--text);
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font-family: inherit;
 }
+.heading-rename .pencil { font-size: 0.74rem; color: var(--muted); opacity: 0.7; }
 
 /* Exercise Cards & Pyramid Set Rows */
 .ex-card {
@@ -167,36 +184,40 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   padding: 13px; margin-bottom: 11px; box-shadow: 0 3px 10px rgba(0,0,0,0.03);
 }
 .ex-top {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
   margin-bottom: 6px;
 }
 .ex-name { font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; }
+.ex-ctrls { display: flex; align-items: center; gap: 2px; }
+.mv-btn {
+  background: none; border: none; color: var(--muted); font-size: 0.85rem;
+  font-weight: 800; padding: 3px 6px; cursor: pointer;
+}
+.ex-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
 .ex-prev {
   display: inline-block; background: var(--ok-soft); color: var(--ok);
   font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 8px;
-  margin-bottom: 9px; line-height: 1.35;
+  line-height: 1.35;
+}
+.ex-pb {
+  display: inline-block; background: var(--gold-soft); color: var(--gold);
+  font-size: 0.72rem; font-weight: 800; padding: 4px 9px; border-radius: 8px;
+  line-height: 1.35;
 }
 .set-hdr {
-  display: grid; grid-template-columns: 34px 42px 1fr 1fr 26px; gap: 6px;
+  display: grid; grid-template-columns: 44px 1fr 1fr 26px; gap: 7px;
   font-size: 0.62rem; font-weight: 800; text-transform: uppercase;
   color: var(--muted); letter-spacing: 0.04em; margin-bottom: 5px; text-align: center;
 }
 .set-row {
-  display: grid; grid-template-columns: 34px 42px 1fr 1fr 26px; gap: 6px;
-  align-items: center; margin-bottom: 7px; transition: opacity 0.15s ease;
+  display: grid; grid-template-columns: 44px 1fr 1fr 26px; gap: 7px;
+  align-items: center; margin-bottom: 7px;
 }
-.set-row.done { opacity: 0.55; }
-.chk-btn {
-  width: 30px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border);
-  background: var(--alt); color: transparent; font-size: 0.85rem; font-weight: 900;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-}
-.set-row.done .chk-btn { background: var(--ok); border-color: var(--ok); color: #fff; }
 .set-lbl {
-  font-size: 0.74rem; font-weight: 800; color: var(--muted); text-align: center;
+  font-size: 0.75rem; font-weight: 800; color: var(--muted); text-align: center;
 }
 .set-row input {
-  padding: 8px 6px; font-size: 0.95rem; font-weight: 700; text-align: center;
+  padding: 9px 6px; font-size: 0.96rem; font-weight: 700; text-align: center;
   background: var(--alt); border-radius: 10px;
 }
 .set-rm {
@@ -227,7 +248,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .empty { text-align: center; color: var(--muted); font-size: 0.84rem; padding: 22px 10px; line-height: 1.45; }
 
-/* Collapsible Backup */
+/* Collapsible Sections */
 .sub-toggle {
   width: 100%; background: var(--alt); border: 1px solid var(--border); color: var(--muted);
   border-radius: 12px; padding: 10px 13px; font-size: 0.78rem; font-weight: 700;
@@ -237,6 +258,11 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 .sub-panel.open { display: block; }
 .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 6px; min-height: 16px; color: var(--ok); }
+.arch-item {
+  background: var(--alt); border: 1px solid var(--border); border-radius: 11px;
+  padding: 9px 12px; margin-bottom: 6px; font-size: 0.76rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center;
+}
 .footer { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; }
 
 /* Bottom Sheet Modal */
@@ -311,12 +337,26 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <!-- VIEW 2: CLIENT 8-WEEK CARD -->
   <div id="view-card" style="display:none;">
     <div class="card">
-      <div class="card-head" style="margin-bottom:12px;">
+      <div class="card-head" style="margin-bottom:10px;">
         <div class="c-left">
           <div class="avatar" id="card-avatar"></div>
           <h2 class="card-title" id="card-c-name" style="font-size:1.12rem;"></h2>
         </div>
         <button type="button" class="btn btn-del btn-sm" id="btn-del-client">Delete</button>
+      </div>
+
+      <!-- Rest Timer Strip -->
+      <div class="timer-bar">
+        <div class="timer-lbl">
+          <span>Rest Timer</span>
+          <span class="timer-val" id="timer-val"></span>
+        </div>
+        <div class="timer-btns">
+          <button type="button" class="t-chip" onclick="startTimer(60)">60s</button>
+          <button type="button" class="t-chip" onclick="startTimer(90)">90s</button>
+          <button type="button" class="t-chip" onclick="startTimer(120)">2m</button>
+          <button type="button" class="t-chip stop" id="t-stop" style="display:none;" onclick="stopTimer()">Stop</button>
+        </div>
       </div>
 
       <!-- Muscle Group / Day Tabs -->
@@ -326,10 +366,10 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <div class="wk-grid" id="wk-grid"></div>
 
       <div class="toolbar">
-        <div class="wk-heading-wrap">
-          <span class="wk-heading" id="wk-heading">Week 1</span>
-          <button type="button" class="icon-edit-btn" id="btn-rename-tab">&#9998; Rename</button>
-        </div>
+        <button type="button" class="heading-rename" id="btn-rename-tab" title="Tap to rename split">
+          <span id="wk-heading">Week 1</span>
+          <span class="pencil">&#9998;</span>
+        </button>
         <div style="display:flex; gap:6px;">
           <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
           <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
@@ -344,9 +384,15 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       </div>
     </div>
 
-    <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-      <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Finished Week 8?</span>
-      <button type="button" class="btn btn-neutral btn-sm" id="btn-new-block">Start New 8-Week Block</button>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--muted);">Finished Week 8?</span>
+        <button type="button" class="btn btn-neutral btn-sm" id="btn-new-block">Archive &amp; Start New Block</button>
+      </div>
+      <div id="archive-wrap" style="display:none; margin-top:10px; padding-top:10px; border-top:1px solid var(--border);">
+        <div style="font-size:0.72rem; font-weight:800; color:var(--muted); margin-bottom:6px; text-transform:uppercase;">Completed 8-Week Blocks</div>
+        <div id="archive-list"></div>
+      </div>
     </div>
   </div>
 
@@ -409,7 +455,9 @@ var clients = [];
 var activeClientId = null;
 var activeTabIdx = 0;
 var activeWeek = 1;
-var modalMode = ""; // "new-client" | "add-tab" | "rename-tab"
+var modalMode = "";
+var timerInt = null;
+var timerRem = 0;
 
 try {
   var raw = localStorage.getItem(STORE_KEY);
@@ -433,6 +481,56 @@ function initials(name) {
   return (p[0][0] + (p[1] ? p[1][0] : "")).toUpperCase();
 }
 
+// Rest Timer
+function beep() {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = new AC();
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 880;
+    gain.gain.value = 0.15;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(function() { osc.stop(); ctx.close(); }, 350);
+  } catch (e) {}
+}
+
+function fmtSec(sec) {
+  var m = Math.floor(sec / 60);
+  var s = sec % 60;
+  return m + ":" + (s < 10 ? "0" + s : s);
+}
+
+function startTimer(sec) {
+  stopTimer();
+  timerRem = sec;
+  document.getElementById("timer-val").textContent = fmtSec(timerRem);
+  document.getElementById("t-stop").style.display = "inline-block";
+  timerInt = setInterval(function() {
+    timerRem--;
+    if (timerRem <= 0) {
+      stopTimer();
+      document.getElementById("timer-val").textContent = "Time!";
+      beep();
+      setTimeout(function() {
+        if (!timerInt) document.getElementById("timer-val").textContent = "";
+      }, 2500);
+    } else {
+      document.getElementById("timer-val").textContent = fmtSec(timerRem);
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  if (timerInt) { clearInterval(timerInt); timerInt = null; }
+  document.getElementById("timer-val").textContent = "";
+  document.getElementById("t-stop").style.display = "none";
+}
+
 function getWeekSets(ex, w) {
   var entry = ex.weeks[w];
   if (Array.isArray(entry)) return entry;
@@ -440,11 +538,11 @@ function getWeekSets(ex, w) {
     var cnt = parseInt(entry.s, 10);
     if (!cnt || cnt < 1 || cnt > 12) cnt = 3;
     var arr = [];
-    for (var i = 0; i < cnt; i++) arr.push({ w: entry.w || "", r: entry.r || "", done: false });
+    for (var i = 0; i < cnt; i++) arr.push({ w: entry.w || "", r: entry.r || "" });
     ex.weeks[w] = arr;
     return arr;
   }
-  ex.weeks[w] = [{ w: "", r: "", done: false }, { w: "", r: "", done: false }, { w: "", r: "", done: false }];
+  ex.weeks[w] = [{ w: "", r: "" }, { w: "", r: "" }, { w: "", r: "" }];
   return ex.weeks[w];
 }
 
@@ -458,6 +556,19 @@ function weekHasData(ex, w) {
     return false;
   }
   return Boolean(entry.w || entry.s || entry.r);
+}
+
+function getExercisePB(ex) {
+  var best = 0;
+  for (var w = 1; w <= 8; w++) {
+    var entry = ex.weeks[w];
+    if (!Array.isArray(entry)) continue;
+    for (var i = 0; i < entry.length; i++) {
+      var val = parseFloat(entry[i].w);
+      if (!isNaN(val) && val > best) best = val;
+    }
+  }
+  return best;
 }
 
 function highestLoggedWeek(c) {
@@ -555,6 +666,7 @@ function renderCard() {
     for (var j = 0; j < tab.exercises.length; j++) {
       var ex = tab.exercises[j];
       var sets = getWeekSets(ex, activeWeek);
+      var pb = getExercisePB(ex);
 
       var prevTxt = "";
       if (activeWeek > 1 && weekHasData(ex, activeWeek - 1)) {
@@ -568,10 +680,9 @@ function renderCard() {
         if (parts.length) prevTxt = "Last W" + (activeWeek - 1) + ": " + parts.join(" · ");
       }
 
-      var setsHtml = "<div class='set-hdr'><div>Done</div><div>Set</div><div>Weight (kg)</div><div>Reps</div><div></div></div>";
+      var setsHtml = "<div class='set-hdr'><div>Set</div><div>Weight (kg)</div><div>Reps</div><div></div></div>";
       for (var s = 0; s < sets.length; s++) {
-        setsHtml += "<div class='set-row" + (sets[s].done ? " done" : "") + "'>" +
-                    "<button type='button' class='chk-btn' onclick='toggleDone(" + j + "," + s + ")'>&#10003;</button>" +
+        setsHtml += "<div class='set-row'>" +
                     "<div class='set-lbl'>" + (s + 1) + "</div>" +
                     "<input type='number' step='0.5' inputmode='decimal' placeholder='kg' value='" + esc(sets[s].w) + "' oninput='updSet(" + j + "," + s + ",\"w\",this.value)'>" +
                     "<input type='text' placeholder='reps' value='" + esc(sets[s].r) + "' oninput='updSet(" + j + "," + s + ",\"r\",this.value)'>" +
@@ -579,10 +690,22 @@ function renderCard() {
                     "</div>";
       }
 
+      var badgeHtml = "";
+      if (prevTxt || pb > 0) {
+        badgeHtml = "<div class='ex-badges'>" +
+                    (prevTxt ? "<span class='ex-prev'>" + prevTxt + "</span>" : "") +
+                    (pb > 0 ? "<span class='ex-pb'>PB: " + pb + "kg</span>" : "") +
+                    "</div>";
+      }
+
       eHtml += "<div class='ex-card'>" +
                "<div class='ex-top'><span class='ex-name'>" + esc(ex.name) + "</span>" +
-               "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button></div>" +
-               (prevTxt ? "<div class='ex-prev'>" + prevTxt + "</div>" : "") +
+               "<div class='ex-ctrls'>" +
+               (j > 0 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",-1)' title='Move up'>&uarr;</button>" : "") +
+               (j < tab.exercises.length - 1 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",1)' title='Move down'>&darr;</button>" : "") +
+               "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button>" +
+               "</div></div>" +
+               badgeHtml +
                setsHtml +
                "<div class='ex-foot'>" +
                "<button type='button' class='add-set-btn' onclick='addSet(" + j + ")'>+ Add Set</button>" +
@@ -593,6 +716,21 @@ function renderCard() {
     }
   }
   document.getElementById("ex-list").innerHTML = eHtml;
+
+  // Render archived 8-week blocks if any exist
+  var archWrap = document.getElementById("archive-wrap");
+  var archList = document.getElementById("archive-list");
+  if (c.archives && c.archives.length > 0) {
+    archWrap.style.display = "block";
+    var aHtml = "";
+    for (var a = c.archives.length - 1; a >= 0; a--) {
+      aHtml += "<div class='arch-item'><span>Block #" + (a + 1) + " (" + esc(c.archives[a].date) + ")</span>" +
+               "<span style='color:var(--muted);'>" + c.archives[a].tabs.length + " split(s)</span></div>";
+    }
+    archList.innerHTML = aHtml;
+  } else {
+    archWrap.style.display = "none";
+  }
 }
 
 function selectTab(idx) { activeTabIdx = idx; renderCard(); }
@@ -606,22 +744,11 @@ function updSet(exIdx, setIdx, field, val) {
   save();
 }
 
-function toggleDone(exIdx, setIdx) {
-  var c = getClient();
-  if (!c) return;
-  var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
-  sets[setIdx].done = !sets[setIdx].done;
-  save(); renderCard();
-}
-
 function bumpLastWeight(exIdx, delta) {
   var c = getClient();
   if (!c) return;
   var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
   var target = sets[sets.length - 1];
-  for (var i = sets.length - 1; i >= 0; i--) {
-    if (!sets[i].done) { target = sets[i]; break; }
-  }
   var cur = parseFloat(target.w) || 0;
   var next = Math.max(0, Math.round((cur + delta) * 10) / 10);
   target.w = String(next);
@@ -633,7 +760,7 @@ function addSet(exIdx) {
   if (!c) return;
   var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
   var last = sets.length ? sets[sets.length - 1] : { w: "", r: "" };
-  sets.push({ w: last.w || "", r: last.r || "", done: false });
+  sets.push({ w: last.w || "", r: last.r || "" });
   save(); renderCard();
 }
 
@@ -643,6 +770,18 @@ function rmSet(exIdx, setIdx) {
   var sets = getWeekSets(c.tabs[activeTabIdx].exercises[exIdx], activeWeek);
   if (sets.length <= 1) return;
   sets.splice(setIdx, 1);
+  save(); renderCard();
+}
+
+function moveEx(exIdx, dir) {
+  var c = getClient();
+  if (!c) return;
+  var list = c.tabs[activeTabIdx].exercises;
+  var to = exIdx + dir;
+  if (to < 0 || to >= list.length) return;
+  var tmp = list[exIdx];
+  list[exIdx] = list[to];
+  list[to] = tmp;
   save(); renderCard();
 }
 
@@ -711,7 +850,8 @@ document.getElementById("m-confirm").onclick = function() {
     var nc = {
       id: "c_" + Date.now(),
       name: cName,
-      tabs: [{ name: tName || "Day 1", exercises: [] }]
+      tabs: [{ name: tName || "Day 1", exercises: [] }],
+      archives: []
     };
     clients.unshift(nc);
     save(); closeModal(); openClient(nc.id);
@@ -734,6 +874,7 @@ document.getElementById("btn-open-new-client").onclick = function() { openModal(
 document.getElementById("btn-rename-tab").onclick = function() { openModal("rename-tab"); };
 
 document.getElementById("btn-back").onclick = function() {
+  stopTimer();
   activeClientId = null;
   document.getElementById("view-card").style.display = "none";
   document.getElementById("view-list").style.display = "block";
@@ -780,7 +921,7 @@ document.getElementById("btn-copy-prev").onclick = function() {
   for (var i = 0; i < exs.length; i++) {
     var prevSets = getWeekSets(exs[i], activeWeek - 1);
     exs[i].weeks[activeWeek] = prevSets.map(function(s) {
-      return { w: s.w, r: s.r, done: false };
+      return { w: s.w, r: s.r };
     });
   }
   save(); renderCard();
@@ -789,7 +930,14 @@ document.getElementById("btn-copy-prev").onclick = function() {
 document.getElementById("btn-new-block").onclick = function() {
   var c = getClient();
   if (!c) return;
-  if (!confirm("Clear Weeks 1–8 weights/reps to start a fresh 8-week block (keeps exercise names)?")) return;
+  if (!confirm("Archive this 8-week block and reset Weeks 1–8 for a fresh block (keeps exercise names)?")) return;
+  if (!c.archives) c.archives = [];
+  var today = new Date();
+  var dt = today.getDate() + "/" + (today.getMonth() + 1) + "/" + today.getFullYear();
+  c.archives.push({
+    date: dt,
+    tabs: JSON.parse(JSON.stringify(c.tabs))
+  });
   for (var t = 0; t < c.tabs.length; t++) {
     for (var e = 0; e < c.tabs[t].exercises.length; e++) {
       c.tabs[t].exercises[e].weeks = {};
