@@ -453,7 +453,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.2</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.3</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -511,7 +511,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.2";
+var APP_VERSION = "v1.3";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -584,6 +584,210 @@ function initials(name) {
   var p = String(name || "").trim().split(/\s+/);
   if (!p[0]) return "?";
   return (p[0][0] + (p[1] ? p[1][0] : "")).toUpperCase();
+}
+
+// Secret Trial Data Generator (Code: TRIALRUN)
+function buildTrialClients() {
+  function mkEx(name, maxWk, baseW, stepW, repsArr) {
+    var wks = {};
+    for (var w = 1; w <= maxWk; w++) {
+      var sets = [];
+      for (var s = 0; s < repsArr.length; s++) {
+        var wt = baseW > 0 ? Math.round((baseW + (w - 1) * stepW + s * 2.5) * 2) / 2 : 0;
+        sets.push({ w: wt > 0 ? String(wt) : "", r: String(repsArr[s]) });
+      }
+      wks[w] = sets;
+    }
+    return { name: name, weeks: wks };
+  }
+
+  var roster = [
+    {
+      id: "trial_1",
+      name: "Sarah Mitchell",
+      tabs: [
+        { name: "Leg Day", exercises: [
+          mkEx("Barbell Back Squat", 6, 55, 2.5, [10, 8, 6, 6]),
+          mkEx("Romanian Deadlift", 6, 50, 2.5, [10, 10, 8]),
+          mkEx("Bulgarian Split Squat", 6, 12, 1, [12, 10, 10]),
+          mkEx("Seated Leg Curl", 6, 35, 2.5, [15, 12, 12])
+        ]},
+        { name: "Upper Body", exercises: [
+          mkEx("Incline Dumbbell Press", 6, 14, 1, [12, 10, 8]),
+          mkEx("Lat Pulldown", 6, 40, 2.5, [12, 10, 10]),
+          mkEx("Dumbbell Lateral Raise", 6, 6, 0.5, [15, 15, 12])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_2",
+      name: "Liam Henderson",
+      tabs: [
+        { name: "Push", exercises: [
+          mkEx("Flat Barbell Bench Press", 8, 80, 2.5, [8, 6, 5, 4]),
+          mkEx("Seated Overhead Press", 8, 45, 2.5, [10, 8, 8]),
+          mkEx("Cable Chest Fly", 8, 15, 1.25, [15, 12, 12]),
+          mkEx("Rope Tricep Pushdown", 8, 22.5, 2.5, [15, 12, 10, 10])
+        ]},
+        { name: "Pull", exercises: [
+          mkEx("Weighted Pull-Up", 8, 10, 1.25, [8, 7, 6]),
+          mkEx("Chest-Supported Row", 8, 60, 2.5, [10, 10, 8]),
+          mkEx("Face Pull", 8, 20, 2.5, [15, 15, 15]),
+          mkEx("EZ-Bar Preacher Curl", 8, 25, 1.25, [12, 10, 8])
+        ]},
+        { name: "Legs", exercises: [
+          mkEx("Hack Squat", 8, 100, 5, [10, 8, 8]),
+          mkEx("Lying Hamstring Curl", 8, 45, 2.5, [12, 10, 10]),
+          mkEx("Standing Calf Raise", 8, 70, 5, [15, 15, 12])
+        ]}
+      ],
+      archives: [
+        { date: "14/10/2026", tabs: [{ name: "Push", exercises: [] }, { name: "Pull", exercises: [] }, { name: "Legs", exercises: [] }] }
+      ]
+    },
+    {
+      id: "trial_3",
+      name: "Chloe Robertson",
+      tabs: [
+        { name: "Full Body A", exercises: [
+          mkEx("Goblet Squat", 2, 16, 2, [12, 12, 12]),
+          mkEx("Dumbbell Bench Press", 2, 10, 1, [12, 10, 10]),
+          mkEx("Seated Cable Row", 2, 30, 2.5, [12, 12, 10]),
+          mkEx("Plank Hold (sec)", 2, 0, 0, [45, 45, 60])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_4",
+      name: "Marcus Thompson",
+      tabs: [
+        { name: "Chest & Tris", exercises: [
+          mkEx("Incline Barbell Press", 5, 70, 2.5, [10, 8, 6]),
+          mkEx("Machine Chest Press", 5, 65, 5, [12, 10, 8]),
+          mkEx("Dips (Bodyweight)", 5, 0, 0, [12, 10, 9]),
+          mkEx("Overhead Cable Extension", 5, 20, 2.5, [15, 12, 12])
+        ]},
+        { name: "Back & Bis", exercises: [
+          mkEx("Deadlift", 5, 120, 5, [5, 5, 3]),
+          mkEx("Single-Arm Dumbbell Row", 5, 30, 2, [10, 10, 10]),
+          mkEx("Wide-Grip Pulldown", 5, 55, 2.5, [12, 10, 8]),
+          mkEx("Incline Dumbbell Curl", 5, 12, 1, [12, 10, 10])
+        ]},
+        { name: "Shoulders", exercises: [
+          mkEx("Dumbbell Shoulder Press", 5, 22, 2, [10, 8, 8]),
+          mkEx("Cable Lateral Raise", 5, 7.5, 1.25, [15, 15, 12, 12]),
+          mkEx("Reverse Pec Deck", 5, 40, 2.5, [15, 15, 12])
+        ]},
+        { name: "Leg Day", exercises: [
+          mkEx("Leg Press", 5, 160, 10, [12, 10, 8]),
+          mkEx("Leg Extension", 5, 50, 5, [15, 12, 12])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_5",
+      name: "Olivia Chen",
+      tabs: [
+        { name: "Lower Glute Focus", exercises: [
+          mkEx("Barbell Hip Thrust", 7, 85, 5, [12, 10, 8, 8]),
+          mkEx("Sumo Deadlift", 7, 70, 2.5, [8, 8, 6]),
+          mkEx("Cable Kickback", 7, 12.5, 1.25, [15, 15, 12]),
+          mkEx("Walking Lunges", 7, 10, 1, [20, 20, 16]),
+          mkEx("Hip Abduction Machine", 7, 45, 5, [20, 15, 15])
+        ]},
+        { name: "Upper Tone", exercises: [
+          mkEx("Assisted Pull-Up", 7, 25, -2.5, [10, 8, 8]),
+          mkEx("Push-Ups", 7, 0, 0, [15, 12, 10])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_6",
+      name: "Daniel Patel",
+      tabs: [
+        { name: "Upper Strength", exercises: [
+          mkEx("Bench Press", 4, 92.5, 2.5, [5, 5, 5, 5, 5]),
+          mkEx("Pendlay Row", 4, 75, 2.5, [6, 6, 6, 6]),
+          mkEx("Standing Overhead Press", 4, 52.5, 2.5, [6, 6, 5])
+        ]},
+        { name: "Lower Strength", exercises: [
+          mkEx("Low-Bar Squat", 4, 115, 5, [5, 5, 5, 5]),
+          mkEx("Trap Bar Deadlift", 4, 130, 5, [5, 5, 4])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_7",
+      name: "Hannah Stewart",
+      tabs: [
+        { name: "Full Body", exercises: [
+          mkEx("Kettlebell Swing", 1, 16, 0, [15, 15, 15]),
+          mkEx("TRX Row", 1, 0, 0, [12, 12, 10]),
+          mkEx("Step-Ups", 1, 8, 0, [10, 10]),
+          mkEx("Dead Bug", 1, 0, 0, [12, 12])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_8",
+      name: "Samira Al-Mansoor",
+      tabs: [
+        { name: "Upper Body", exercises: [
+          mkEx("Dumbbell Floor Press", 3, 12, 1, [12, 10, 10]),
+          mkEx("Lat Pulldown Neutral Grip", 3, 35, 2.5, [12, 12, 10]),
+          mkEx("Seated Dumbbell Curl", 3, 8, 1, [12, 10])
+        ]},
+        { name: "Lower & Core", exercises: [
+          mkEx("Box Squat", 3, 40, 2.5, [10, 10, 8]),
+          mkEx("Dumbbell RDL", 3, 14, 2, [12, 10, 10]),
+          mkEx("Pallof Press", 3, 10, 1.25, [12, 12, 12])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_9",
+      name: "Jack O'Connor",
+      tabs: [
+        { name: "Athletic Conditioning", exercises: [
+          mkEx("Front Squat", 6, 75, 2.5, [8, 6, 6]),
+          mkEx("Push Press", 6, 55, 2.5, [6, 6, 5]),
+          mkEx("Chin-Ups", 6, 5, 2.5, [10, 8, 8]),
+          mkEx("Sled Push (m)", 6, 60, 10, [20, 20, 20, 20])
+        ]}
+      ],
+      archives: []
+    },
+    {
+      id: "trial_10",
+      name: "Tessa van der Berg",
+      tabs: [
+        { name: "Leg Day", exercises: [
+          mkEx("Smith Machine Squat", 4, 50, 2.5, [12, 10, 8]),
+          mkEx("45-Degree Back Extension", 4, 10, 2.5, [15, 12, 12]),
+          mkEx("Seated Calf Raise", 4, 30, 2.5, [15, 15, 15])
+        ]},
+        { name: "Back Day", exercises: [
+          mkEx("Straight-Arm Pulldown", 4, 20, 2.5, [15, 12, 12]),
+          mkEx("Machine High Row", 4, 45, 5, [12, 10, 10])
+        ]},
+        { name: "Shoulders & Arms", exercises: [
+          mkEx("Machine Shoulder Press", 4, 25, 2.5, [12, 10, 8]),
+          mkEx("Hammer Curl", 4, 10, 1, [12, 12, 10]),
+          mkEx("Tricep Dip Machine", 4, 40, 5, [12, 12, 10])
+        ]}
+      ],
+      archives: []
+    }
+  ];
+
+  return roster;
 }
 
 // Rest Timer (iOS Safari Audio Unlock + Visual Flash)
@@ -1050,8 +1254,24 @@ document.getElementById("btn-bk-copy").onclick = function() {
 
 document.getElementById("btn-bk-rest").onclick = function() {
   var msg = document.getElementById("bk-msg");
+  var rawIn = document.getElementById("bk-box").value.trim();
+
+  if (rawIn.toUpperCase() === "TRIALRUN") {
+    clients = buildTrialClients();
+    save();
+    stopTimer();
+    activeClientId = null;
+    document.getElementById("view-card").style.display = "none";
+    document.getElementById("view-list").style.display = "flex";
+    document.getElementById("btn-back").style.display = "none";
+    renderClientList();
+    msg.style.color = "var(--ok)";
+    msg.textContent = "Loaded 10 trial client cards (TRIALRUN)";
+    return;
+  }
+
   try {
-    var arr = JSON.parse(document.getElementById("bk-box").value.trim());
+    var arr = JSON.parse(rawIn);
     if (Array.isArray(arr)) {
       clients = arr;
       save();
