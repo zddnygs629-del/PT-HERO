@@ -74,6 +74,20 @@ body {
 }
 .back-btn:active { transform: scale(0.97); }
 
+/* Greeting Banner */
+.greet-wrap {
+  padding-bottom: 14px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.greet-date {
+  font-size: 0.72rem; font-weight: 800; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--accent); margin-bottom: 3px;
+}
+.greet-title {
+  font-size: 1.42rem; font-weight: 800; letter-spacing: -0.025em;
+  margin: 0; line-height: 1.2;
+}
+
 /* Cards & Buttons */
 .card {
   background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
@@ -355,6 +369,11 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <!-- VIEW 1: CLIENT LIST -->
   <div id="view-list">
     <div class="card">
+      <div class="greet-wrap">
+        <div class="greet-date" id="today-date"></div>
+        <h1 class="greet-title" id="craig-greeting">Good morning, Craig</h1>
+      </div>
+
       <div class="card-head">
         <h2 class="card-title">Clients</h2>
         <button type="button" class="btn btn-dark btn-sm" id="btn-open-new-client" style="width:auto;">+ New Client</button>
@@ -434,7 +453,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.1</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.2</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -492,7 +511,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.1";
+var APP_VERSION = "v1.2";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -520,6 +539,20 @@ if ("serviceWorker" in navigator) {
     document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Offline Ready • " + APP_VERSION;
   }).catch(function() {});
 }
+
+// Live Date & Time-Based Greeting for Craig
+function updateGreeting() {
+  var now = new Date();
+  var hr = now.getHours();
+  var salutation = hr < 12 ? "Good morning, Craig" : (hr < 18 ? "Good afternoon, Craig" : "Good evening, Craig");
+  var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+  document.getElementById("today-date").textContent = now.toLocaleDateString("en-NZ", opts);
+  document.getElementById("craig-greeting").textContent = salutation;
+}
+updateGreeting();
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden) updateGreeting();
+});
 
 var STORE_KEY = "edge_pt_clients_v1";
 var clients = [];
@@ -693,6 +726,7 @@ function highestLoggedWeek(c) {
 }
 
 function renderClientList() {
+  updateGreeting();
   var searchWrap = document.getElementById("search-wrap");
   searchWrap.style.display = clients.length >= 4 ? "block" : "none";
   if (clients.length < 4) document.getElementById("search-in").value = "";
