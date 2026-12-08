@@ -100,14 +100,79 @@ body {
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--text);
-  margin-bottom: 7px;
 }
-.splash-sub {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+
+/* Handwritten Creator Signature */
+.splash-credit {
+  position: absolute;
+  bottom: calc(28px + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
   color: var(--muted);
+  pointer-events: none;
+}
+.splash-credit-lbl {
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: sigLabelIn 0.4s ease forwards 0.28s;
+}
+@keyframes sigLabelIn {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 0.72; transform: translateY(0); }
+}
+.sig-svg {
+  width: 178px;
+  height: 44px;
+  overflow: visible;
+  color: var(--text);
+  opacity: 0.82;
+}
+.sig-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sig-w {
+  stroke-width: 2.35;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: drawInk 0.58s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 0.35s;
+}
+.sig-ill {
+  stroke-width: 2.1;
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: drawInk 0.68s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 0.85s;
+}
+.sig-dot {
+  stroke-width: 2.9;
+  stroke-dasharray: 6;
+  stroke-dashoffset: 6;
+  animation: drawInk 0.14s ease-out forwards 1.45s;
+}
+.sig-m {
+  stroke-width: 2.25;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  animation: drawInk 0.54s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 1.54s;
+}
+.sig-flourish {
+  stroke-width: 1.55;
+  stroke-dasharray: 185;
+  stroke-dashoffset: 185;
+  opacity: 0.7;
+  animation: drawInk 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.02s;
+}
+@keyframes drawInk {
+  to { stroke-dashoffset: 0; }
 }
 
 /* Home Screen Watermark */
@@ -697,7 +762,21 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <div class="splash-card">
     <div class="splash-ef">EF</div>
     <div class="splash-title">Trainer Portal</div>
-    <div class="splash-sub">Strength &amp; Performance Log</div>
+  </div>
+  <div class="splash-credit" aria-hidden="true">
+    <span class="splash-credit-lbl">Designed &amp; Developed by</span>
+    <svg class="sig-svg" viewBox="0 0 260 62">
+      <!-- Calligraphic "W" -->
+      <path class="sig-stroke sig-w" d="M 14 14 C 12 31, 14 48, 21 48 C 28 48, 33 26, 37 22 C 40 26, 43 48, 51 48 C 59 48, 66 20, 72 11"/>
+      <!-- Flowing "illiams" -->
+      <path class="sig-stroke sig-ill" d="M 65 36 C 67 31, 69 29, 71 29 C 72 34, 71 45, 76 45 C 81 45, 89 15, 92 10 C 89 23, 86 45, 92 45 C 98 45, 106 15, 109 10 C 106 23, 103 45, 109 45 C 113 45, 117 31, 119 29 C 118 35, 118 45, 123 45 C 128 45, 133 30, 138 30 C 134 30, 130 37, 131 43 C 132 46, 138 44, 141 34 C 141 39, 142 45, 146 45 C 150 45, 154 31, 156 30 C 156 35, 155 45, 158 45 C 161 45, 165 30, 168 30 C 170 30, 169 45, 172 45 C 175 45, 179 30, 182 30 C 184 30, 183 45, 188 45 C 193 45, 200 32, 203 29 C 199 31, 198 36, 203 39 C 207 42, 204 47, 196 46"/>
+      <!-- Dot on the "i" -->
+      <path class="sig-stroke sig-dot" d="M 72 21 L 72.5 21.5"/>
+      <!-- Signature "Media" -->
+      <path class="sig-stroke sig-m" d="M 103 58 C 106 47, 111 41, 114 41 C 116 45, 115 54, 118 54 C 121 54, 125 43, 128 43 C 130 46, 129 54, 133 54 C 137 54, 142 48, 143 45 C 141 44, 138 48, 139 52 C 140 55, 146 54, 152 46 C 155 41, 157 36, 158 34 C 155 42, 153 54, 157 54 C 160 54, 163 46, 165 45 C 165 49, 165 54, 169 54 C 173 54, 178 46, 181 46 C 178 46, 175 50, 176 53 C 177 55, 181 53, 183 48 C 183 52, 185 55, 193 52"/>
+      <!-- Underline Swash -->
+      <path class="sig-stroke sig-flourish" d="M 88 60 C 132 57, 185 56, 232 58"/>
+    </svg>
   </div>
 </div>
 
@@ -835,7 +914,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.0</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.1</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -915,9 +994,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v3.0";
+var APP_VERSION = "v3.1";
 
-// Startup Splash Sequence (2.3s auto-fade or immediate tap-to-skip)
+// Startup Splash Sequence (2.75s auto-fade for signature reveal or immediate tap-to-skip)
 (function initStartupSplash() {
   var splash = document.getElementById("startup-splash");
   if (!splash) return;
@@ -936,7 +1015,7 @@ var APP_VERSION = "v3.0";
     }, 450);
   }
 
-  timer = setTimeout(dismissSplash, 2300);
+  timer = setTimeout(dismissSplash, 2750);
   splash.addEventListener("click", dismissSplash);
   splash.addEventListener("touchstart", dismissSplash, { passive: true });
 })();
