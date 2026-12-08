@@ -20,7 +20,7 @@
   --del: #dc2626; --del-soft: rgba(220,38,38,0.10);
   --shadow: 0 8px 24px rgba(15,23,42,0.05);
   --wm-color: rgba(15, 23, 42, 0.045);
-  --splash-bg: rgba(242, 244, 248, 0.72);
+  --splash-bg: rgba(242, 244, 248, 0.78);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -33,7 +33,7 @@
     --del: #f87171; --del-soft: rgba(248,113,113,0.15);
     --shadow: 0 8px 24px rgba(0,0,0,0.35);
     --wm-color: rgba(255, 255, 255, 0.04);
-    --splash-bg: rgba(9, 11, 15, 0.76);
+    --splash-bg: rgba(9, 11, 15, 0.80);
   }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
@@ -58,8 +58,8 @@ body {
   inset: 0;
   z-index: 9999;
   background: var(--splash-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -80,70 +80,34 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: splashPop 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: splashPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes splashPop {
-  from { opacity: 0; transform: scale(0.93) translateY(8px); }
+  from { opacity: 0; transform: scale(0.95) translateY(6px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
-.splash-logo {
-  width: 82px;
-  height: 82px;
-  border-radius: 24px;
-  background: linear-gradient(145deg, #27272a 0%, #09090b 100%);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.05rem;
+.splash-ef {
+  font-size: clamp(6.2rem, 26vw, 7.6rem);
   font-weight: 900;
-  letter-spacing: -0.04em;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  margin-bottom: 18px;
-}
-.splash-brand {
-  font-size: 1.48rem;
-  font-weight: 900;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.06em;
+  line-height: 0.88;
   color: var(--text);
-  line-height: 1.15;
-  margin-bottom: 5px;
+  margin-bottom: 14px;
 }
-.splash-portal {
-  font-size: 0.78rem;
+.splash-title {
+  font-size: clamp(1.38rem, 5.4vw, 1.65rem);
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 7px;
+}
+.splash-sub {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--accent);
-}
-.splash-bar-track {
-  width: 112px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--border);
-  overflow: hidden;
-  margin-top: 22px;
-}
-.splash-bar-fill {
-  height: 100%;
-  width: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transform-origin: left center;
-  animation: splashProgress 2.3s linear forwards;
-}
-@keyframes splashProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.splash-hint {
-  position: absolute;
-  bottom: calc(26px + env(safe-area-inset-bottom));
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
   color: var(--muted);
-  opacity: 0.75;
 }
 
 /* Home Screen Watermark */
@@ -731,14 +695,10 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 <!-- STARTUP FROSTED-GLASS SPLASH SEQUENCE -->
 <div class="splash-overlay" id="startup-splash" role="button" aria-label="Skip startup splash">
   <div class="splash-card">
-    <div class="splash-logo">EF</div>
-    <div class="splash-brand">Edge Fitness &amp; Strength</div>
-    <div class="splash-portal">Trainer Portal</div>
-    <div class="splash-bar-track">
-      <div class="splash-bar-fill"></div>
-    </div>
+    <div class="splash-ef">EF</div>
+    <div class="splash-title">Trainer Portal</div>
+    <div class="splash-sub">Strength &amp; Performance Log</div>
   </div>
-  <div class="splash-hint">Tap anywhere to continue</div>
 </div>
 
 <div class="wrap">
@@ -875,7 +835,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.7</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.0</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -955,7 +915,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.7";
+var APP_VERSION = "v3.0";
 
 // Startup Splash Sequence (2.3s auto-fade or immediate tap-to-skip)
 (function initStartupSplash() {
