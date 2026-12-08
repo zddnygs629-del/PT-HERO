@@ -378,37 +378,40 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .ss-group .ex-card { margin-bottom: 8px; }
 .ex-top {
-  display: flex; justify-content: space-between; align-items: center; gap: 6px;
-  margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  margin-bottom: 7px;
 }
-.ex-title-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+.ex-title-wrap {
+  display: flex; align-items: flex-start; gap: 6px; min-width: 0; flex: 1;
+}
 .ss-pill {
   background: var(--ss-soft); color: var(--ss); border: 1px solid var(--ss-border);
   font-size: 0.64rem; font-weight: 900; padding: 2px 6px; border-radius: 6px;
-  letter-spacing: 0.04em; flex-shrink: 0;
+  letter-spacing: 0.04em; flex-shrink: 0; margin-top: 2px;
 }
 .ex-name-btn {
   background: none; border: none; padding: 0; margin: 0;
-  font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em;
+  font-size: 0.98rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25;
   color: var(--text); text-align: left; cursor: pointer; font-family: inherit;
   display: inline-flex; align-items: center; gap: 5px; min-width: 0;
+  word-break: break-word;
 }
 .ex-name-btn .pencil { font-size: 0.7rem; color: var(--muted); opacity: 0.55; flex-shrink: 0; }
-.ex-ctrls { display: flex; align-items: center; gap: 3px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+.ex-ctrls { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 .mv-btn {
   background: none; border: none; color: var(--muted); font-size: 0.85rem;
   font-weight: 800; padding: 3px 5px; cursor: pointer;
 }
 .ss-link-btn {
   background: var(--alt); border: 1px solid var(--border); color: var(--ss);
-  font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 7px;
-  cursor: pointer; font-family: inherit;
+  font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+  cursor: pointer; font-family: inherit; white-space: nowrap;
 }
 .ss-link-btn.active-link {
   background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
 }
 
-/* Exercise Mode Pill */
+/* Exercise Mode & Linking Action Row */
 .ex-meta-row {
   display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
   margin-bottom: 8px;
@@ -762,7 +765,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.5</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.6</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -842,7 +845,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.5";
+var APP_VERSION = "v2.6";
 
 (function() {
   var style = document.createElement("style");
@@ -1249,24 +1252,10 @@ function renderSingleExCard(ex, j, list, ssLabel) {
   var modeLabel = mode === "assisted" ? "Assisted" : (mode === "bodyweight" ? "Bodyweight" : "Weighted");
   var modeCls = mode === "assisted" ? "mode-pill asst" : (mode === "bodyweight" ? "mode-pill bw" : "mode-pill");
 
-  var metaHtml = "<div class='ex-meta-row'>" +
-                 "<button type='button' class='" + modeCls + "' onclick='cycleExMode(" + j + ")' title='Tap to switch Weighted / Bodyweight / Assisted'>" + modeLabel + "</button>" +
-                 "</div>";
-
-  var badgeHtml = "";
-  if (prevTxt || pbLabel) {
-    badgeHtml = "<div class='ex-badges'>" +
-                (prevTxt ? "<span class='ex-prev'>" + prevTxt + "</span>" : "") +
-                (pbLabel ? "<span class='ex-pb'>" + pbLabel + "</span>" : "") +
-                "</div>";
-  }
-
   var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
   var isLinked = Boolean(ex.ssWithNext || (j > 0 && list[j - 1] && list[j - 1].ssWithNext));
   var linkBtnsHtml = "";
 
-  // Show "+ Superset / + Tri-Set / + Giant Set" whenever this exercise isn't linked downward yet
-  // and merging with the exercise/group below stays within the 4-exercise limit.
   if (!ex.ssWithNext && j < totalLen - 1) {
     var curBounds = getChainBounds(list, j);
     var nextBounds = getChainBounds(list, j + 1);
@@ -1277,9 +1266,21 @@ function renderSingleExCard(ex, j, list, ssLabel) {
     }
   }
 
-  // Always show individual "Unlink" when this exercise is part of any linked group
   if (isLinked) {
     linkBtnsHtml += "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
+  }
+
+  var metaHtml = "<div class='ex-meta-row'>" +
+                 "<button type='button' class='" + modeCls + "' onclick='cycleExMode(" + j + ")' title='Tap to switch Weighted / Bodyweight / Assisted'>" + modeLabel + "</button>" +
+                 linkBtnsHtml +
+                 "</div>";
+
+  var badgeHtml = "";
+  if (prevTxt || pbLabel) {
+    badgeHtml = "<div class='ex-badges'>" +
+                (prevTxt ? "<span class='ex-prev'>" + prevTxt + "</span>" : "") +
+                (pbLabel ? "<span class='ex-pb'>" + pbLabel + "</span>" : "") +
+                "</div>";
   }
 
   var nudgeHtml = "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -2.5)'>-2.5kg</button>" +
@@ -1291,7 +1292,6 @@ function renderSingleExCard(ex, j, list, ssLabel) {
          "<button type='button' class='ex-name-btn' onclick='openRenameExModal(" + j + ")' title='Tap to rename exercise'>" +
          "<span>" + esc(ex.name) + "</span><span class='pencil'>&#9998;</span></button></div>" +
          "<div class='ex-ctrls'>" +
-         linkBtnsHtml +
          (j > 0 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",-1)' title='Move up'>&uarr;</button>" : "") +
          (j < totalLen - 1 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",1)' title='Move down'>&darr;</button>" : "") +
          "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button>" +
