@@ -142,6 +142,48 @@ body {
   font-weight: 800; padding: 5px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
 }
 
+/* Client Search Bar */
+.search-wrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+.search-wrap input {
+  padding-left: 36px;
+  padding-right: 34px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+}
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--alt);
+  border: none;
+  color: var(--muted);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
 /* Client Roster Cards */
 .client-list {
   display: flex;
@@ -235,7 +277,7 @@ body {
   padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
 }
 
-input[type="text"], input[type="number"], textarea {
+input[type="text"], input[type="number"], input[type="search"], textarea {
   width: 100%; padding: 11px 13px; font-size: 0.94rem; font-weight: 600;
   border-radius: 12px; border: 1px solid var(--border); background: var(--alt);
   color: var(--text); font-family: inherit; -webkit-appearance: none;
@@ -306,7 +348,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   font-size: 0.74rem; font-weight: 700; color: var(--accent);
 }
 
-/* Exercise Cards & Multi-Exercise Superset / Tri-Set Grouping */
+/* Exercise Cards & Multi-Exercise Superset / Tri-Set / Giant Set Grouping */
 .ss-group {
   border: 1.5px solid var(--ss-border);
   background: var(--ss-soft);
@@ -363,7 +405,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   cursor: pointer; font-family: inherit; margin-right: 2px;
 }
 .ss-link-btn.active-link {
-  background: var(--ss-soft); border-color: var(--ss-border);
+  background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
 }
 
 /* Exercise Mode Pill */
@@ -625,10 +667,22 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
         <div class="greet-wrap">
           <div>
             <div class="greet-date" id="home-date"></div>
-            <h1 class="greet-title" id="home-greeting">Good Morning, Coach!</h1>
+            <h1 class="greet-title" id="home-greeting">Good Morning, Craig!</h1>
           </div>
           <span class="wk-pill" id="home-client-count">0 Clients</span>
         </div>
+      </div>
+
+      <!-- Search Bar (Appears automatically when 5+ clients are added) -->
+      <div class="search-wrap" id="client-search-wrap" style="display:none;">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input type="text" id="client-search-in" placeholder="Search clients..." autocomplete="off" autocorrect="off" spellcheck="false">
+        <button type="button" class="search-clear" id="client-search-clear" aria-label="Clear search">&times;</button>
       </div>
 
       <div class="client-list" id="client-roster-list"></div>
@@ -654,26 +708,37 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <!-- Muscle Group / Day Tabs -->
       <div class="tabs-scroll" id="day-tabs"></div>
 
-      <!-- 8-Week Selector -->
-      <div class="wk-grid" id="wk-grid"></div>
-
-      <div class="toolbar">
-        <button type="button" class="heading-rename" id="btn-rename-tab" title="Tap to rename split">
-          <span id="wk-heading">Week 1</span>
-          <span class="wk-date-tag" id="wk-date-tag"></span>
-          <span class="pencil">&#9998;</span>
-        </button>
-        <div style="display:flex; gap:6px;">
-          <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
-          <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
+      <!-- Empty State When Client Has No Split Tabs Yet -->
+      <div id="no-tabs-wrap" style="display:none; padding: 14px 4px 4px;">
+        <div class="empty" style="padding: 18px 8px 14px;">
+          No split tabs created for <strong id="no-tabs-client-name">this client</strong> yet. Create their first muscle group or workout day to start logging.
         </div>
+        <button type="button" class="btn btn-primary" onclick="openModal('add-tab')">+ Create First Split Tab</button>
       </div>
 
-      <div id="ex-list"></div>
+      <!-- Active Split Workspace -->
+      <div id="split-workspace">
+        <!-- 8-Week Selector -->
+        <div class="wk-grid" id="wk-grid"></div>
 
-      <div class="add-ex-row">
-        <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat, Bench Press)...">
-        <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+        <div class="toolbar">
+          <button type="button" class="heading-rename" id="btn-rename-tab" title="Tap to rename split">
+            <span id="wk-heading">Week 1</span>
+            <span class="wk-date-tag" id="wk-date-tag"></span>
+            <span class="pencil">&#9998;</span>
+          </button>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
+            <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
+          </div>
+        </div>
+
+        <div id="ex-list"></div>
+
+        <div class="add-ex-row">
+          <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat, Bench Press)...">
+          <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+        </div>
       </div>
     </div>
 
@@ -697,13 +762,14 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.2</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.4</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
 <div class="modal-backdrop" id="modal-bg">
   <div class="modal-sheet">
     <h3 class="modal-title" id="modal-title">Add Client</h3>
+    <p class="modal-desc" id="modal-desc" style="display:none;"></p>
     <div id="modal-client-wrap" style="display:none;">
       <input type="text" id="m-client-in" placeholder="Client Full Name (e.g. Sarah)">
     </div>
@@ -776,7 +842,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.2";
+var APP_VERSION = "v2.4";
 
 (function() {
   var style = document.createElement("style");
@@ -815,7 +881,7 @@ if ("serviceWorker" in navigator) {
 function updateGreeting() {
   var now = new Date();
   var hr = now.getHours();
-  var salutation = hr < 12 ? "Good Morning, Coach!" : (hr < 18 ? "Good Afternoon, Coach!" : "Good Evening, Coach!");
+  var salutation = hr < 12 ? "Good Morning, Craig!" : (hr < 18 ? "Good Afternoon, Craig!" : "Good Evening, Craig!");
   var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
   var dateStr = now.toLocaleDateString("en-NZ", opts);
   var dEl = document.getElementById("home-date");
@@ -836,6 +902,7 @@ var currentView = "home";
 var activeClientIdx = 0;
 var activeTabIdx = 0;
 var activeWeek = 1;
+var clientSearchQuery = "";
 var modalMode = "";
 var renameExIdx = -1;
 var focusedSetMap = {};
@@ -854,7 +921,7 @@ function normalizeClientsArray(parsed) {
       if (item && typeof item === "object" && Array.isArray(item.tabs)) {
         clean.push({
           name: item.name || ("Client " + (i + 1)),
-          tabs: item.tabs.length > 0 ? item.tabs : [{ name: "Upper Body", weekDates: {}, exercises: [] }],
+          tabs: item.tabs,
           archives: Array.isArray(item.archives) ? item.archives : []
         });
       }
@@ -864,7 +931,7 @@ function normalizeClientsArray(parsed) {
   if (parsed && typeof parsed === "object" && Array.isArray(parsed.tabs)) {
     return [{
       name: parsed.name || "Client 1",
-      tabs: parsed.tabs.length > 0 ? parsed.tabs : [{ name: "Upper Body", weekDates: {}, exercises: [] }],
+      tabs: parsed.tabs,
       archives: Array.isArray(parsed.archives) ? parsed.archives : []
     }];
   }
@@ -949,18 +1016,51 @@ function clientHighestWeek(cl) {
   return maxW;
 }
 
-function openClient(idx) {
+function openClient(idx, promptFirstSplit) {
   activeClientIdx = idx;
   activeTabIdx = 0;
   activeWeek = clientHighestWeek(clients[idx]);
   focusedSetMap = {};
   showView("card");
   renderCard();
+  if (promptFirstSplit) {
+    openModal("add-tab", "Create First Split Tab for " + clients[idx].name);
+  }
 }
+
+document.getElementById("client-search-in").addEventListener("input", function() {
+  clientSearchQuery = this.value;
+  var clr = document.getElementById("client-search-clear");
+  if (clr) clr.style.display = clientSearchQuery.length > 0 ? "flex" : "none";
+  renderHome();
+});
+
+document.getElementById("client-search-clear").addEventListener("click", function() {
+  clientSearchQuery = "";
+  var sIn = document.getElementById("client-search-in");
+  if (sIn) {
+    sIn.value = "";
+    sIn.focus();
+  }
+  this.style.display = "none";
+  renderHome();
+});
 
 function renderHome() {
   updateGreeting();
   document.getElementById("home-client-count").textContent = clients.length + (clients.length === 1 ? " Client" : " Clients");
+
+  var searchWrap = document.getElementById("client-search-wrap");
+  if (clients.length >= 5) {
+    searchWrap.style.display = "block";
+  } else {
+    searchWrap.style.display = "none";
+    if (clientSearchQuery) {
+      clientSearchQuery = "";
+      document.getElementById("client-search-in").value = "";
+      document.getElementById("client-search-clear").style.display = "none";
+    }
+  }
 
   var listEl = document.getElementById("client-roster-list");
   if (clients.length === 0) {
@@ -968,19 +1068,29 @@ function renderHome() {
     return;
   }
 
+  var q = clientSearchQuery.trim().toLowerCase();
   var html = "";
+  var matchCount = 0;
   for (var i = 0; i < clients.length; i++) {
     var cl = clients[i];
+    if (q && String(cl.name || "").toLowerCase().indexOf(q) === -1) continue;
+    matchCount++;
     var splitCount = cl.tabs ? cl.tabs.length : 0;
-    var wk = clientHighestWeek(cl);
+    var metaTxt = splitCount === 0
+      ? "No splits yet &bull; Tap to set up"
+      : (splitCount + " split" + (splitCount === 1 ? "" : "s") + " &bull; Active Week " + clientHighestWeek(cl) + " / 8");
     html += "<button type='button' class='client-card-btn' onclick='openClient(" + i + ")'>" +
             "<div class='client-avatar'>" + esc(initialsOf(cl.name)) + "</div>" +
             "<div class='client-info'>" +
             "<div class='client-name'>" + esc(cl.name) + "</div>" +
-            "<div class='client-meta'>" + splitCount + " split" + (splitCount === 1 ? "" : "s") + " &bull; Active Week " + wk + " / 8</div>" +
+            "<div class='client-meta'>" + metaTxt + "</div>" +
             "</div>" +
             "<div class='client-arrow'>&rarr;</div>" +
             "</button>";
+  }
+
+  if (matchCount === 0) {
+    html = "<div class='card' style='background: rgba(255,255,255,0.88); backdrop-filter: blur(6px);'><div class='empty' style='padding:16px 8px;'>No clients match <strong>\"" + esc(clientSearchQuery.trim()) + "\"</strong>.</div></div>";
   }
   listEl.innerHTML = html;
 }
@@ -1066,7 +1176,41 @@ function focusSet(exIdx, setIdx) {
   focusedSetMap[exIdx] = setIdx;
 }
 
-function renderSingleExCard(ex, j, totalLen, ssLabel) {
+// Enforce maximum of 4 exercises per linked chain
+function sanitizeChains(list) {
+  if (!Array.isArray(list)) return;
+  var run = 0;
+  for (var i = 0; i < list.length; i++) {
+    if (i === list.length - 1) {
+      list[i].ssWithNext = false;
+      break;
+    }
+    if (list[i].ssWithNext) {
+      run++;
+      if (run >= 4) {
+        list[i].ssWithNext = false;
+        run = 0;
+      }
+    } else {
+      run = 0;
+    }
+  }
+}
+
+function getChainBounds(list, idx) {
+  var start = idx;
+  while (start > 0 && list[start - 1] && list[start - 1].ssWithNext) {
+    start--;
+  }
+  var end = idx;
+  while (end < list.length - 1 && list[end] && list[end].ssWithNext) {
+    end++;
+  }
+  return { start: start, end: end, len: end - start + 1 };
+}
+
+function renderSingleExCard(ex, j, list, ssLabel) {
+  var totalLen = list.length;
   var sets = getWeekSets(ex, activeWeek);
   var mode = ex.mode || "weighted";
   var pbLabel = getExercisePB(ex);
@@ -1118,12 +1262,16 @@ function renderSingleExCard(ex, j, totalLen, ssLabel) {
   }
 
   var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
+  var isLinked = Boolean(ex.ssWithNext || (j > 0 && list[j - 1] && list[j - 1].ssWithNext));
   var linkBtn = "";
-  if (j < totalLen - 1) {
-    if (ex.ssWithNext) {
-      linkBtn = "<button type='button' class='ss-link-btn active-link' onclick='toggleSuperset(" + j + ")' title='Break link to next exercise'>&times; Link</button>";
-    } else {
-      linkBtn = "<button type='button' class='ss-link-btn' onclick='toggleSuperset(" + j + ")' title='Link with next exercise'>+ Superset</button>";
+
+  if (isLinked) {
+    linkBtn = "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
+  } else if (j < totalLen - 1) {
+    var nextBounds = getChainBounds(list, j + 1);
+    if (nextBounds.len < 4) {
+      var nextLabel = nextBounds.len === 1 ? "+ Superset" : (nextBounds.len === 2 ? "+ Tri-Set" : "+ Giant Set");
+      linkBtn = "<button type='button' class='ss-link-btn' onclick='linkWithNext(" + j + ")' title='Link with next exercise (max 4)'>" + nextLabel + "</button>";
     }
   }
 
@@ -1152,6 +1300,7 @@ function renderSingleExCard(ex, j, totalLen, ssLabel) {
 function renderCard() {
   var cl = clients[activeClientIdx];
   if (!cl) { showView("home"); return; }
+  if (!Array.isArray(cl.tabs)) cl.tabs = [];
   if (activeTabIdx >= cl.tabs.length) activeTabIdx = 0;
 
   document.getElementById("active-client-name").textContent = cl.name;
@@ -1163,69 +1312,82 @@ function renderCard() {
   tHtml += "<button type='button' class='day-tab-add' onclick='openModal(\"add-tab\")'>+ Tab</button>";
   document.getElementById("day-tabs").innerHTML = tHtml;
 
-  var tab = cl.tabs[activeTabIdx];
+  var noTabsWrap = document.getElementById("no-tabs-wrap");
+  var workspace = document.getElementById("split-workspace");
 
-  var wHtml = "";
-  for (var w = 1; w <= 8; w++) {
-    var hasData = false;
-    if (tab) {
-      for (var e = 0; e < tab.exercises.length; e++) {
-        if (weekHasData(tab.exercises[e], w)) { hasData = true; break; }
-      }
-    }
-    wHtml += "<button type='button' class='wk-btn" + (w === activeWeek ? " active" : (hasData ? " has-data" : "")) + "' onclick='selectWeek(" + w + ")'>W" + w + "<span class='wk-dot'></span></button>";
-  }
-  document.getElementById("wk-grid").innerHTML = wHtml;
-
-  document.getElementById("wk-heading").textContent = (tab ? tab.name + " · " : "") + "Week " + activeWeek;
-  var stampedDate = (tab && tab.weekDates && tab.weekDates[activeWeek]) ? ("· " + tab.weekDates[activeWeek]) : "";
-  document.getElementById("wk-date-tag").textContent = stampedDate;
-
-  var copyBtn = document.getElementById("btn-copy-prev");
-  if (activeWeek > 1 && tab && tab.exercises.length > 0) {
-    copyBtn.style.display = "inline-block";
-    copyBtn.textContent = "Copy W" + (activeWeek - 1);
+  if (cl.tabs.length === 0) {
+    document.getElementById("no-tabs-client-name").textContent = cl.name;
+    noTabsWrap.style.display = "block";
+    workspace.style.display = "none";
   } else {
-    copyBtn.style.display = "none";
-  }
+    noTabsWrap.style.display = "none";
+    workspace.style.display = "block";
 
-  var eHtml = "";
-  if (!tab || tab.exercises.length === 0) {
-    eHtml = "<div class='empty'>Add exercises below for <strong>" + esc(cl.name) + "</strong> — they carry across Weeks 1–8 automatically.</div>";
-  } else {
-    var list = tab.exercises;
-    var j = 0;
-    var letters = ["A", "B", "C", "D", "E", "F"];
-    while (j < list.length) {
-      if (list[j].ssWithNext && j + 1 < list.length) {
-        var endIdx = j;
-        while (endIdx < list.length - 1 && list[endIdx].ssWithNext) {
-          endIdx++;
+    var tab = cl.tabs[activeTabIdx];
+    sanitizeChains(tab.exercises);
+
+    var wHtml = "";
+    for (var w = 1; w <= 8; w++) {
+      var hasData = false;
+      if (tab) {
+        for (var e = 0; e < tab.exercises.length; e++) {
+          if (weekHasData(tab.exercises[e], w)) { hasData = true; break; }
         }
-        var chainLen = endIdx - j + 1;
-        var groupTitle = chainLen === 2 ? "Superset Pair" : (chainLen === 3 ? "Tri-Set (3 Exercises)" : "Giant Set (" + chainLen + " Exercises)");
-        var pillPrefix = chainLen === 2 ? "SS" : (chainLen === 3 ? "TS" : "GS");
+      }
+      wHtml += "<button type='button' class='wk-btn" + (w === activeWeek ? " active" : (hasData ? " has-data" : "")) + "' onclick='selectWeek(" + w + ")'>W" + w + "<span class='wk-dot'></span></button>";
+    }
+    document.getElementById("wk-grid").innerHTML = wHtml;
 
-        eHtml += "<div class='ss-group'>" +
-                 "<div class='ss-banner'><span>&#9889; " + groupTitle + "</span>" +
-                 "<button type='button' class='ss-unlink-btn' onclick='unlinkChain(" + j + "," + endIdx + ")'>Unlink All</button></div>";
+    document.getElementById("wk-heading").textContent = (tab ? tab.name + " · " : "") + "Week " + activeWeek;
+    var stampedDate = (tab && tab.weekDates && tab.weekDates[activeWeek]) ? ("· " + tab.weekDates[activeWeek]) : "";
+    document.getElementById("wk-date-tag").textContent = stampedDate;
 
-        for (var k = j; k <= endIdx; k++) {
-          var stepTag = pillPrefix + (letters[k - j] || (k - j + 1));
-          eHtml += renderSingleExCard(list[k], k, list.length, stepTag);
-          if (k < endIdx) {
-            eHtml += "<div class='ss-connector'>&darr; No Rest &bull; Straight Into &darr;</div>";
+    var copyBtn = document.getElementById("btn-copy-prev");
+    if (activeWeek > 1 && tab && tab.exercises.length > 0) {
+      copyBtn.style.display = "inline-block";
+      copyBtn.textContent = "Copy W" + (activeWeek - 1);
+    } else {
+      copyBtn.style.display = "none";
+    }
+
+    var eHtml = "";
+    if (!tab || tab.exercises.length === 0) {
+      eHtml = "<div class='empty'>Add exercises below for <strong>" + esc(cl.name) + "</strong> — they carry across Weeks 1–8 automatically.</div>";
+    } else {
+      var list = tab.exercises;
+      var j = 0;
+      var letters = ["A", "B", "C", "D"];
+      while (j < list.length) {
+        if (list[j].ssWithNext && j + 1 < list.length) {
+          var endIdx = j;
+          while (endIdx < list.length - 1 && list[endIdx].ssWithNext && (endIdx - j + 1) < 4) {
+            endIdx++;
           }
+          var chainLen = endIdx - j + 1;
+          var groupTitle = chainLen === 2 ? "Superset Pair" : (chainLen === 3 ? "Tri-Set (3 Exercises)" : "Giant Set (4 Exercises)");
+          var pillPrefix = chainLen === 2 ? "SS" : (chainLen === 3 ? "TS" : "GS");
+
+          eHtml += "<div class='ss-group'>" +
+                   "<div class='ss-banner'><span>&#9889; " + groupTitle + "</span>" +
+                   "<button type='button' class='ss-unlink-btn' onclick='unlinkChain(" + j + "," + endIdx + ")'>Unlink All</button></div>";
+
+          for (var k = j; k <= endIdx; k++) {
+            var stepTag = pillPrefix + (letters[k - j] || (k - j + 1));
+            eHtml += renderSingleExCard(list[k], k, list, stepTag);
+            if (k < endIdx) {
+              eHtml += "<div class='ss-connector'>&darr; No Rest &bull; Straight Into &darr;</div>";
+            }
+          }
+          eHtml += "</div>";
+          j = endIdx + 1;
+        } else {
+          eHtml += renderSingleExCard(list[j], j, list, "");
+          j += 1;
         }
-        eHtml += "</div>";
-        j = endIdx + 1;
-      } else {
-        eHtml += renderSingleExCard(list[j], j, list.length, "");
-        j += 1;
       }
     }
+    document.getElementById("ex-list").innerHTML = eHtml;
   }
-  document.getElementById("ex-list").innerHTML = eHtml;
 
   var archWrap = document.getElementById("archive-wrap");
   var archList = document.getElementById("archive-list");
@@ -1507,11 +1669,9 @@ function buildReportPngBlob(data) {
 
     var fontStack = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
 
-    // Page background
     ctx.fillStyle = "#f1f5f9";
     ctx.fillRect(0, 0, W, H);
 
-    // Top Dark Hero Banner
     var heroGrad = ctx.createLinearGradient(0, 0, W, headerH);
     heroGrad.addColorStop(0, "#111827");
     heroGrad.addColorStop(0.65, "#1f2937");
@@ -1519,7 +1679,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = heroGrad;
     ctx.fillRect(0, 0, W, headerH);
 
-    // Subtle EF Watermark in Hero
     ctx.save();
     ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
     ctx.font = "900 185px " + fontStack;
@@ -1527,13 +1686,11 @@ function buildReportPngBlob(data) {
     ctx.fillText("EF", W - 32, 185);
     ctx.restore();
 
-    // Brand Eyebrow
     ctx.textAlign = "left";
     ctx.font = "800 17px " + fontStack;
     ctx.fillStyle = "#93c5fd";
     ctx.fillText("EDGE FITNESS & STRENGTH  •  8-WEEK PROGRESS REPORT", PAD, 54);
 
-    // Client Name & Block Title
     ctx.font = "900 38px " + fontStack;
     ctx.fillStyle = "#ffffff";
     ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 102);
@@ -1542,7 +1699,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "#94a3b8";
     ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 134);
 
-    // 3 KPI Tiles
     var kpiGap = 16;
     var kpiW = (innerW - kpiGap * 2) / 3;
     var kpiY = 158;
@@ -1574,7 +1730,6 @@ function buildReportPngBlob(data) {
 
     var curY = headerH + 28;
 
-    // Biggest Strength Jump Spotlight
     if (data.bestWin) {
       drawRoundRect(ctx, PAD, curY, innerW, 88, 18);
       ctx.fillStyle = "#fef3c7";
@@ -1609,7 +1764,6 @@ function buildReportPngBlob(data) {
       curY += 108;
     }
 
-    // Exercise Rows per Split
     for (var sp = 0; sp < data.splits.length; sp++) {
       var split = data.splits[sp];
 
@@ -1686,7 +1840,6 @@ function buildReportPngBlob(data) {
       curY += 90;
     }
 
-    // Footer Branding
     ctx.textAlign = "center";
     ctx.font = "700 15px " + fontStack;
     ctx.fillStyle = "#64748b";
@@ -1790,10 +1943,24 @@ function selectWeek(w) {
   renderCard();
 }
 
-function toggleSuperset(exIdx) {
+function linkWithNext(exIdx) {
+  var list = clients[activeClientIdx].tabs[activeTabIdx].exercises;
+  if (!list[exIdx] || exIdx >= list.length - 1) return;
+  var nextBounds = getChainBounds(list, exIdx + 1);
+  if (nextBounds.len >= 4) return;
+  list[exIdx].ssWithNext = true;
+  sanitizeChains(list);
+  save(); renderCard();
+}
+
+function unlinkExercise(exIdx) {
   var list = clients[activeClientIdx].tabs[activeTabIdx].exercises;
   if (!list[exIdx]) return;
-  list[exIdx].ssWithNext = !list[exIdx].ssWithNext;
+  if (exIdx > 0 && list[exIdx - 1]) {
+    list[exIdx - 1].ssWithNext = false;
+  }
+  list[exIdx].ssWithNext = false;
+  sanitizeChains(list);
   save(); renderCard();
 }
 
@@ -1864,6 +2031,7 @@ function moveEx(exIdx, dir) {
   var tmp = list[exIdx];
   list[exIdx] = list[to];
   list[to] = tmp;
+  sanitizeChains(list);
   focusedSetMap = {};
   save(); renderCard();
 }
@@ -1873,6 +2041,7 @@ function delExercise(exIdx) {
   var list = clients[activeClientIdx].tabs[activeTabIdx].exercises;
   if (exIdx > 0 && list[exIdx - 1]) list[exIdx - 1].ssWithNext = false;
   list.splice(exIdx, 1);
+  sanitizeChains(list);
   focusedSetMap = {};
   save(); renderCard();
 }
@@ -1882,10 +2051,11 @@ function esc(s) {
 }
 
 // Modal Logic (Clients, Splits & Rename Exercise)
-function openModal(mode) {
+function openModal(mode, customTitle) {
   modalMode = mode;
   var bg = document.getElementById("modal-bg");
   var title = document.getElementById("modal-title");
+  var desc = document.getElementById("modal-desc");
   var clientWrap = document.getElementById("modal-client-wrap");
   var tabWrap = document.getElementById("modal-tab-wrap");
   var exWrap = document.getElementById("modal-ex-wrap");
@@ -1893,29 +2063,34 @@ function openModal(mode) {
   var tIn = document.getElementById("m-tab-in");
   var eIn = document.getElementById("m-ex-in");
 
+  desc.style.display = "none";
   clientWrap.style.display = "none";
   tabWrap.style.display = "none";
   exWrap.style.display = "none";
 
   if (mode === "add-client") {
-    title.textContent = "Add New Client";
+    title.textContent = customTitle || "Add New Client";
     clientWrap.style.display = "block";
     cIn.value = "";
   } else if (mode === "rename-client") {
-    title.textContent = "Rename Client";
+    title.textContent = customTitle || "Rename Client";
     clientWrap.style.display = "block";
     cIn.value = clients[activeClientIdx] ? clients[activeClientIdx].name : "";
   } else if (mode === "add-tab") {
-    title.textContent = "Add Muscle Group / Split";
+    title.textContent = customTitle || "Add Muscle Group / Split";
+    if (customTitle) {
+      desc.textContent = "Pick a preset split below or type a custom workout day name to get started.";
+      desc.style.display = "block";
+    }
     tabWrap.style.display = "block";
     tIn.value = "";
   } else if (mode === "rename-tab") {
-    title.textContent = "Rename Muscle Group / Split";
+    title.textContent = customTitle || "Rename Muscle Group / Split";
     tabWrap.style.display = "block";
     tIn.value = clients[activeClientIdx].tabs[activeTabIdx] ? clients[activeClientIdx].tabs[activeTabIdx].name : "";
   } else if (mode === "rename-ex") {
     var ex = clients[activeClientIdx].tabs[activeTabIdx].exercises[renameExIdx];
-    title.textContent = "Rename Exercise";
+    title.textContent = customTitle || "Rename Exercise";
     exWrap.style.display = "block";
     eIn.value = ex ? ex.name : "";
   }
@@ -1958,14 +2133,11 @@ function submitModal() {
     if (!cName) return;
     clients.push({
       name: cName,
-      tabs: [
-        { name: "Upper Body", weekDates: {}, exercises: [] },
-        { name: "Lower Body", weekDates: {}, exercises: [] }
-      ],
+      tabs: [],
       archives: []
     });
     save(); closeModal();
-    openClient(clients.length - 1);
+    openClient(clients.length - 1, true);
   } else if (modalMode === "rename-client") {
     if (!cName || !clients[activeClientIdx]) return;
     clients[activeClientIdx].name = cName;
@@ -2245,7 +2417,7 @@ document.getElementById("btn-open-review").onclick = function() {
 
 document.getElementById("btn-del-tab").onclick = function() {
   var cl = clients[activeClientIdx];
-  if (cl.tabs.length <= 1) { alert("Each client needs at least one split tab."); return; }
+  if (!cl || !cl.tabs[activeTabIdx]) return;
   if (!confirm("Remove the '" + cl.tabs[activeTabIdx].name + "' tab?")) return;
   cl.tabs.splice(activeTabIdx, 1);
   activeTabIdx = 0;
@@ -2255,7 +2427,7 @@ document.getElementById("btn-del-tab").onclick = function() {
 document.getElementById("btn-add-ex").onclick = function() {
   var inp = document.getElementById("new-ex-name");
   var name = inp.value.trim();
-  if (!name) return;
+  if (!name || !clients[activeClientIdx].tabs[activeTabIdx]) return;
   clients[activeClientIdx].tabs[activeTabIdx].exercises.push({
     name: name,
     weeks: {},
@@ -2269,6 +2441,7 @@ document.getElementById("btn-add-ex").onclick = function() {
 document.getElementById("btn-copy-prev").onclick = function() {
   if (activeWeek <= 1) return;
   var tab = clients[activeClientIdx].tabs[activeTabIdx];
+  if (!tab) return;
   var exs = tab.exercises;
 
   var hasExisting = false;
@@ -2292,6 +2465,10 @@ document.getElementById("btn-copy-prev").onclick = function() {
 
 document.getElementById("btn-new-block").onclick = function() {
   var cl = clients[activeClientIdx];
+  if (!cl || cl.tabs.length === 0) {
+    alert("Add at least one split tab and log workouts before archiving a block.");
+    return;
+  }
   if (!confirm("Archive this 8-week block for " + cl.name + ", view their Final Review, and reset Weeks 1–8 for a fresh block?")) return;
   if (!cl.archives) cl.archives = [];
   var today = new Date();
