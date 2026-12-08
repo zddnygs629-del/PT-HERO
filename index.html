@@ -647,7 +647,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.8</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.9</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT, SPLITS & RENAME EXERCISE) -->
@@ -720,7 +720,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.8";
+var APP_VERSION = "v1.9";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -774,7 +774,7 @@ var lastShareText = "";
 // Timestamp-based Rest Timer state
 var timerInt = null;
 var timerEndTime = 0;
-var audioCtx = null;
+var chimeAudio = null;
 
 try {
   var raw = localStorage.getItem(STORE_KEY);
@@ -943,49 +943,70 @@ function buildTrialClients() {
   ];
 }
 
-// Screen-Lock-Safe Timestamp Rest Timer (iOS Safari Audio Unlock + Visual Flash)
+// Screen-Lock-Safe Timestamp Rest Timer (HTML5 Audio Chime + Visual Flash)
+function buildChimeWav() {
+  var sampleRate = 22050;
+  var duration = 0.55;
+  var numSamples = Math.floor(sampleRate * duration);
+  var buffer = new ArrayBuffer(44 + numSamples * 2);
+  var view = new DataView(buffer);
+
+  function writeStr(offset, str) {
+    for (var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  }
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + numSamples * 2, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true);
+  view.setUint16(32, 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, numSamples * 2, true);
+
+  for (var i = 0; i < numSamples; i++) {
+    var t = i / sampleRate;
+    var freq = t < 0.22 ? 880 : 1174.66;
+    var localT = t < 0.22 ? t : (t - 0.22);
+    var env = Math.exp(-localT * 9);
+    var sample = Math.sin(2 * Math.PI * freq * t) * env * 0.85;
+    view.setInt16(44 + i * 2, Math.max(-1, Math.min(1, sample)) * 32767, true);
+  }
+
+  var bytes = new Uint8Array(buffer);
+  var bin = "";
+  for (var b = 0; b < bytes.length; b++) bin += String.fromCharCode(bytes[b]);
+  return "data:audio/wav;base64," + btoa(bin);
+}
+
 function unlockAudio() {
   try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-    var osc = audioCtx.createOscillator();
-    var gain = audioCtx.createGain();
-    gain.gain.value = 0.001;
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + 0.02);
+    if (!chimeAudio) {
+      chimeAudio = new Audio(buildChimeWav());
+      chimeAudio.preload = "auto";
+    }
+    chimeAudio.muted = true;
+    var p = chimeAudio.play();
+    if (p && p.then) {
+      p.then(function() {
+        chimeAudio.pause();
+        chimeAudio.currentTime = 0;
+        chimeAudio.muted = false;
+      }).catch(function() { chimeAudio.muted = false; });
+    }
   } catch (e) {}
 }
 
 function beep() {
   try {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume();
-
-    var now = audioCtx.currentTime;
-    var tones = [
-      { freq: 65, type: "sine", start: 0, dur: 0.45, vol: 0.6 },
-      { freq: 880, type: "triangle", start: 0, dur: 0.32, vol: 0.45 },
-      { freq: 1174.66, type: "triangle", start: 0.16, dur: 0.36, vol: 0.45 }
-    ];
-    for (var i = 0; i < tones.length; i++) {
-      var t = tones[i];
-      var osc = audioCtx.createOscillator();
-      var gain = audioCtx.createGain();
-      osc.type = t.type;
-      osc.frequency.setValueAtTime(t.freq, now + t.start);
-      gain.gain.setValueAtTime(t.vol, now + t.start);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + t.start + t.dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now + t.start);
-      osc.stop(now + t.start + t.dur + 0.02);
-    }
+    if (!chimeAudio) chimeAudio = new Audio(buildChimeWav());
+    chimeAudio.muted = false;
+    chimeAudio.currentTime = 0;
+    chimeAudio.play().catch(function() {});
   } catch (e) {}
 }
 
@@ -1413,7 +1434,6 @@ function openReview(clientName, tabsSource, labelTitle) {
       var ex = tab.exercises[e];
       var mode = ex.mode || "weighted";
 
-      // Build weekly summary using each week's TOP set (ignoring lighter warm-up sets)
       var weeklyTops = [];
       for (var w = 1; w <= 8; w++) {
         var sets = ex.weeks[w];
@@ -1654,7 +1674,6 @@ function updSet(exIdx, setIdx, field, val) {
   var sets = getWeekSets(tab.exercises[exIdx], activeWeek);
   sets[setIdx][field] = val;
 
-  // Auto-stamp the date when a week is first logged
   if (String(val || "").trim() !== "") {
     if (!tab.weekDates) tab.weekDates = {};
     if (!tab.weekDates[activeWeek]) {
@@ -2110,7 +2129,6 @@ document.getElementById("btn-copy-prev").onclick = function() {
   var tab = c.tabs[activeTabIdx];
   var exs = tab.exercises;
 
-  // Warn if target week already has numbers logged
   var hasExisting = false;
   for (var k = 0; k < exs.length; k++) {
     if (weekHasData(exs[k], activeWeek)) { hasExisting = true; break; }
