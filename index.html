@@ -102,83 +102,105 @@ body {
   color: var(--text);
 }
 
-/* Handwritten Creator Signature */
+/* Geometric Line-Draw Studio Logo Lockup */
 .splash-credit {
   position: absolute;
-  bottom: calc(28px + env(safe-area-inset-bottom));
+  bottom: calc(30px + env(safe-area-inset-bottom));
   left: 0;
   right: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  color: var(--muted);
+  gap: 8px;
   pointer-events: none;
 }
 .splash-credit-lbl {
-  font-size: 0.56rem;
+  font-size: 0.54rem;
   font-weight: 800;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: var(--muted);
   opacity: 0;
-  animation: sigLabelIn 0.4s ease forwards 0.25s;
+  animation: wmFadeUp 0.38s ease forwards 0.2s;
 }
-@keyframes sigLabelIn {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 0.72; transform: translateY(0); }
+.wm-lockup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.sig-svg {
-  width: 248px;
-  height: 44px;
-  overflow: visible;
+.wm-badge-svg {
+  width: 34px;
+  height: 34px;
   color: var(--text);
-  opacity: 0.88;
+  flex-shrink: 0;
 }
-.sig-stroke {
+.wm-frame {
   fill: none;
   stroke: currentColor;
+  stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  opacity: 0.28;
+  animation: drawLogoStroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.25s;
 }
-.sig-w {
-  stroke-width: 2.35;
-  stroke-dasharray: 220;
-  stroke-dashoffset: 220;
-  animation: drawInk 0.5s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 0.3s;
+.wm-monogram {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: drawLogoStroke 0.72s cubic-bezier(0.25, 0.1, 0.25, 1) forwards 0.38s;
 }
-.sig-illiams {
-  stroke-width: 2.1;
-  stroke-dasharray: 480;
-  stroke-dashoffset: 480;
-  animation: drawInk 0.75s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 0.75s;
+.wm-accent-dot {
+  fill: var(--accent);
+  opacity: 0;
+  transform-origin: center;
+  animation: wmDotPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.98s;
 }
-.sig-dot-w {
-  stroke-width: 2.9;
-  stroke-dasharray: 6;
-  stroke-dashoffset: 6;
-  animation: drawInk 0.12s ease-out forwards 1.45s;
+.wm-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1;
 }
-.sig-media {
-  stroke-width: 2.15;
-  stroke-dasharray: 440;
-  stroke-dashoffset: 440;
-  animation: drawInk 0.65s cubic-bezier(0.32, 0.04, 0.25, 1) forwards 1.52s;
+.wm-word-main {
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+  opacity: 0;
+  animation: wmTrackIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.62s;
 }
-.sig-dot-m {
-  stroke-width: 2.9;
-  stroke-dasharray: 6;
-  stroke-dashoffset: 6;
-  animation: drawInk 0.12s ease-out forwards 2.12s;
+.wm-word-sub {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 3px;
+  opacity: 0;
+  animation: wmFadeUp 0.42s ease forwards 0.82s;
 }
-.sig-flourish {
-  stroke-width: 1.5;
-  stroke-dasharray: 320;
-  stroke-dashoffset: 320;
-  opacity: 0.55;
-  animation: drawInk 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards 2.18s;
-}
-@keyframes drawInk {
+@keyframes drawLogoStroke {
   to { stroke-dashoffset: 0; }
+}
+@keyframes wmDotPop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes wmTrackIn {
+  from { opacity: 0; letter-spacing: 0.28em; transform: translateX(-4px); }
+  to { opacity: 1; letter-spacing: 0.14em; transform: translateX(0); }
+}
+@keyframes wmFadeUp {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 0.85; transform: translateY(0); }
 }
 
 /* Home Screen Watermark */
@@ -771,20 +793,20 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
   <div class="splash-credit" aria-hidden="true">
     <span class="splash-credit-lbl">Designed &amp; Developed by</span>
-    <svg class="sig-svg" viewBox="0 0 340 58">
-      <!-- Capital "W" -->
-      <path class="sig-stroke sig-w" d="M 16 14 C 15 29, 17 44, 23 44 C 29 44, 33 25, 37 22 C 40 25, 43 44, 50 44 C 57 44, 62 20, 66 12"/>
-      <!-- Legible flowing "illiams" -->
-      <path class="sig-stroke sig-illiams" d="M 65 35 C 67 30, 69 28, 70 28 C 70 34, 70 43, 74 43 C 79 43, 86 16, 88 12 C 85 23, 83 43, 89 43 C 95 43, 102 16, 104 12 C 101 23, 99 43, 105 43 C 109 43, 113 30, 114 28 C 114 34, 114 43, 118 43 C 122 43, 127 29, 132 29 C 127 29, 123 36, 124 41 C 125 44, 131 42, 134 31 C 134 37, 135 43, 139 43 C 142 43, 145 29, 148 29 C 150 29, 149 43, 152 43 C 155 43, 158 29, 161 29 C 163 29, 162 43, 165 43 C 168 43, 171 29, 174 29 C 176 29, 175 43, 180 43 C 184 43, 189 31, 192 28 C 188 29, 187 33, 191 36 C 195 39, 193 44, 185 43"/>
-      <!-- Dot on "i" in Williams -->
-      <path class="sig-stroke sig-dot-w" d="M 70.5 21 L 71 21.5"/>
-      <!-- Legible flowing "Media" -->
-      <path class="sig-stroke sig-media" d="M 212 43 C 215 28, 220 14, 223 14 C 225 18, 226 32, 229 32 C 232 32, 238 17, 241 14 C 243 18, 241 43, 246 43 C 250 43, 255 34, 258 31 C 259 29, 256 27, 253 30 C 250 33, 251 43, 258 43 C 263 43, 268 35, 271 31 C 267 30, 263 35, 264 41 C 265 44, 272 42, 277 27 C 279 20, 281 13, 282 11 C 279 22, 277 43, 282 43 C 285 43, 288 32, 290 29 C 290 35, 290 43, 294 43 C 298 43, 303 30, 308 30 C 303 30, 299 36, 300 41 C 301 44, 307 42, 310 32 C 310 38, 312 43, 320 41"/>
-      <!-- Dot on "i" in Media -->
-      <path class="sig-stroke sig-dot-m" d="M 290.5 21.5 L 291 22"/>
-      <!-- Subtle Underline Swash -->
-      <path class="sig-stroke sig-flourish" d="M 38 51 C 125 48, 232 48, 316 50"/>
-    </svg>
+    <div class="wm-lockup">
+      <svg class="wm-badge-svg" viewBox="0 0 36 36">
+        <!-- Precision Rounded Square Frame Trace -->
+        <rect class="wm-frame" x="2" y="2" width="32" height="32" rx="8"/>
+        <!-- Continuous Interlocking WM Geometric Ribbon -->
+        <path class="wm-monogram" d="M 7.5 11.5 L 11.2 24.5 L 15.2 14.5 L 18 21.5 L 20.8 14.5 L 24.8 24.5 L 28.5 11.5"/>
+        <!-- Accent Spark Dot -->
+        <circle class="wm-accent-dot" cx="18" cy="10.2" r="1.65"/>
+      </svg>
+      <div class="wm-wordmark-wrap">
+        <span class="wm-word-main">Williams</span>
+        <span class="wm-word-sub">Media</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -922,7 +944,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.2</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.3</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -1002,9 +1024,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v3.2";
+var APP_VERSION = "v3.3";
 
-// Startup Splash Sequence (2.8s auto-fade for signature reveal or immediate tap-to-skip)
+// Startup Splash Sequence (2.4s auto-fade or immediate tap-to-skip)
 (function initStartupSplash() {
   var splash = document.getElementById("startup-splash");
   if (!splash) return;
@@ -1023,7 +1045,7 @@ var APP_VERSION = "v3.2";
     }, 450);
   }
 
-  timer = setTimeout(dismissSplash, 2800);
+  timer = setTimeout(dismissSplash, 2400);
   splash.addEventListener("click", dismissSplash);
   splash.addEventListener("touchstart", dismissSplash, { passive: true });
 })();
