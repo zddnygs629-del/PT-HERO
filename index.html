@@ -221,7 +221,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .heading-rename .pencil { font-size: 0.74rem; color: var(--muted); opacity: 0.65; }
 
-/* Exercise Cards & Superset Grouping */
+/* Exercise Cards & Multi-Exercise Superset / Tri-Set Grouping */
 .ss-group {
   border: 1.5px solid var(--ss-border);
   background: var(--ss-soft);
@@ -237,7 +237,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .ss-unlink-btn {
   background: rgba(124,58,237,0.12); border: none; color: var(--ss); font-size: 0.7rem;
-  font-weight: 800; cursor: pointer; padding: 2px 6px; border-radius: 6px;
+  font-weight: 800; cursor: pointer; padding: 3px 8px; border-radius: 6px;
   font-family: inherit;
 }
 .ss-connector {
@@ -270,6 +270,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   background: var(--alt); border: 1px solid var(--border); color: var(--ss);
   font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 7px;
   cursor: pointer; font-family: inherit; margin-right: 2px;
+}
+.ss-link-btn.active-link {
+  background: var(--ss-soft); border-color: var(--ss-border);
 }
 .ex-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
 .ex-prev {
@@ -569,7 +572,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.5</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.6</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -627,7 +630,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.5";
+var APP_VERSION = "v1.6";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -732,7 +735,7 @@ function buildTrialClients() {
       tabs: [
         { name: "Leg Day", exercises: [
           mkEx("Barbell Back Squat", 6, 55, 2.5, [10, 8, 6, 6], false),
-          mkEx("Romanian Deadlift", 6, 50, 2.5, [10, 10, 8], false),
+          mkEx("Romanian Deadlift", 6, 50, 2.5, [10, 10, 8], true),
           mkEx("Bulgarian Split Squat", 6, 12, 1, [12, 10, 10], true),
           mkEx("Seated Leg Curl", 6, 35, 2.5, [15, 12, 12], false)
         ]},
@@ -750,7 +753,7 @@ function buildTrialClients() {
       tabs: [
         { name: "Push", exercises: [
           mkEx("Flat Barbell Bench Press", 8, 80, 2.5, [8, 6, 5, 4], false),
-          mkEx("Seated Overhead Press", 8, 45, 2.5, [10, 8, 8], false),
+          mkEx("Seated Overhead Press", 8, 45, 2.5, [10, 8, 8], true),
           mkEx("Cable Chest Fly", 8, 15, 1.25, [15, 12, 12], true),
           mkEx("Rope Tricep Pushdown", 8, 22.5, 2.5, [15, 12, 10, 10], false)
         ]},
@@ -804,7 +807,7 @@ function buildTrialClients() {
           mkEx("Incline Dumbbell Curl", 5, 12, 1, [12, 10, 10], false)
         ]},
         { name: "Shoulders", exercises: [
-          mkEx("Dumbbell Shoulder Press", 5, 22, 2, [10, 8, 8], false),
+          mkEx("Dumbbell Shoulder Press", 5, 22, 2, [10, 8, 8], true),
           mkEx("Cable Lateral Raise", 5, 7.5, 1.25, [15, 15, 12, 12], true),
           mkEx("Reverse Pec Deck", 5, 40, 2.5, [15, 15, 12], false)
         ]},
@@ -1097,7 +1100,7 @@ function openClient(id) {
   renderCard();
 }
 
-function renderSingleExCard(ex, j, totalLen, inSuperset) {
+function renderSingleExCard(ex, j, totalLen, ssLabel) {
   var sets = getWeekSets(ex, activeWeek);
   var pb = getExercisePB(ex);
 
@@ -1131,10 +1134,15 @@ function renderSingleExCard(ex, j, totalLen, inSuperset) {
                 "</div>";
   }
 
-  var ssPill = inSuperset ? "<span class='ss-pill'>SS</span>" : "";
-  var linkBtn = (!inSuperset && j < totalLen - 1)
-    ? "<button type='button' class='ss-link-btn' onclick='toggleSuperset(" + j + ")' title='Link with next exercise as Superset'>+ Superset</button>"
-    : "";
+  var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
+  var linkBtn = "";
+  if (j < totalLen - 1) {
+    if (ex.ssWithNext) {
+      linkBtn = "<button type='button' class='ss-link-btn active-link' onclick='toggleSuperset(" + j + ")' title='Break link to next exercise'>&times; Link</button>";
+    } else {
+      linkBtn = "<button type='button' class='ss-link-btn' onclick='toggleSuperset(" + j + ")' title='Link with next exercise'>+ Superset</button>";
+    }
+  }
 
   return "<div class='ex-card'>" +
          "<div class='ex-top'>" +
@@ -1199,18 +1207,32 @@ function renderCard() {
   } else {
     var list = tab.exercises;
     var j = 0;
+    var letters = ["A", "B", "C", "D", "E", "F"];
     while (j < list.length) {
       if (list[j].ssWithNext && j + 1 < list.length) {
+        var endIdx = j;
+        while (endIdx < list.length - 1 && list[endIdx].ssWithNext) {
+          endIdx++;
+        }
+        var chainLen = endIdx - j + 1;
+        var groupTitle = chainLen === 2 ? "Superset Pair" : (chainLen === 3 ? "Tri-Set (3 Exercises)" : "Giant Set (" + chainLen + " Exercises)");
+        var pillPrefix = chainLen === 2 ? "SS" : (chainLen === 3 ? "TS" : "GS");
+
         eHtml += "<div class='ss-group'>" +
-                 "<div class='ss-banner'><span>&#9889; Superset Pair</span>" +
-                 "<button type='button' class='ss-unlink-btn' onclick='toggleSuperset(" + j + ")'>Unlink</button></div>" +
-                 renderSingleExCard(list[j], j, list.length, true) +
-                 "<div class='ss-connector'>&darr; No Rest &bull; Straight Into &darr;</div>" +
-                 renderSingleExCard(list[j + 1], j + 1, list.length, true) +
-                 "</div>";
-        j += 2;
+                 "<div class='ss-banner'><span>&#9889; " + groupTitle + "</span>" +
+                 "<button type='button' class='ss-unlink-btn' onclick='unlinkChain(" + j + "," + endIdx + ")'>Unlink All</button></div>";
+
+        for (var k = j; k <= endIdx; k++) {
+          var stepTag = pillPrefix + (letters[k - j] || (k - j + 1));
+          eHtml += renderSingleExCard(list[k], k, list.length, stepTag);
+          if (k < endIdx) {
+            eHtml += "<div class='ss-connector'>&darr; No Rest &bull; Straight Into &darr;</div>";
+          }
+        }
+        eHtml += "</div>";
+        j = endIdx + 1;
       } else {
-        eHtml += renderSingleExCard(list[j], j, list.length, false);
+        eHtml += renderSingleExCard(list[j], j, list.length, "");
         j += 1;
       }
     }
@@ -1372,7 +1394,16 @@ function toggleSuperset(exIdx) {
   var list = c.tabs[activeTabIdx].exercises;
   if (!list[exIdx]) return;
   list[exIdx].ssWithNext = !list[exIdx].ssWithNext;
-  if (list[exIdx + 1]) list[exIdx + 1].ssWithNext = false;
+  save(); renderCard();
+}
+
+function unlinkChain(startIdx, endIdx) {
+  var c = getClient();
+  if (!c) return;
+  var list = c.tabs[activeTabIdx].exercises;
+  for (var i = startIdx; i <= endIdx; i++) {
+    if (list[i]) list[i].ssWithNext = false;
+  }
   save(); renderCard();
 }
 
@@ -1418,6 +1449,8 @@ function moveEx(exIdx, dir) {
   var list = c.tabs[activeTabIdx].exercises;
   var to = exIdx + dir;
   if (to < 0 || to >= list.length) return;
+  if (exIdx > 0 && list[exIdx - 1]) list[exIdx - 1].ssWithNext = false;
+  if (to > 0 && list[to - 1]) list[to - 1].ssWithNext = false;
   list[exIdx].ssWithNext = false;
   list[to].ssWithNext = false;
   var tmp = list[exIdx];
