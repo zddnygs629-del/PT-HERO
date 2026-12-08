@@ -1,4 +1,4 @@
-const CACHE_NAME = "edge-trainer-portal-v2.7";
+const CACHE_NAME = "edge-trainer-portal-v3.0";
 const ASSETS = [
   "./",
   "./index.html"
