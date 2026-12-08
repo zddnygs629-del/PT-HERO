@@ -1,49 +1,37 @@
-var CACHE_NAME = "edge-trainer-portal-v2.2";
-var ASSETS = [
+const CACHE_NAME = "edge-trainer-portal-v2.4";
+const ASSETS = [
   "./",
-  "./index.html",
-  "./sw.js"
+  "./index.html"
 ];
 
-self.addEventListener("install", function(event) {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(ASSETS);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
   );
 });
 
-self.addEventListener("activate", function(event) {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.map(function(key) {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(function() {
-      return self.clients.claim();
-    })
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
   );
 });
 
-self.addEventListener("fetch", function(event) {
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
   event.respondWith(
-    fetch(event.request).then(function(networkRes) {
-      if (networkRes && networkRes.status === 200 && event.request.method === "GET") {
-        var copy = networkRes.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(event.request, copy);
-        });
-      }
-      return networkRes;
-    }).catch(function() {
-      return caches.match(event.request).then(function(cached) {
-        return cached || caches.match("./index.html");
-      });
-    })
+    fetch(event.request)
+      .then((response) => {
+        const copy = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return response;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
