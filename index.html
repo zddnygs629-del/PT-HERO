@@ -572,7 +572,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.6</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v1.7</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENT & SPLITS) -->
@@ -612,6 +612,11 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     </div>
     <div class="bk-msg" id="bk-msg"></div>
 
+    <!-- One-Tap App Update -->
+    <div style="margin-top:12px;">
+      <button type="button" class="btn btn-neutral" id="btn-force-update" style="width:100%;">Check for App Update</button>
+    </div>
+
     <!-- Hard Reset Safeguard -->
     <div class="danger-zone">
       <button type="button" class="btn btn-del" id="btn-show-reset" style="width:100%;">Hard Reset All Data...</button>
@@ -630,7 +635,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v1.6";
+var APP_VERSION = "v1.7";
 
 // Dynamic Home Screen Icon
 (function() {
@@ -1545,7 +1550,7 @@ document.getElementById("m-confirm").onclick = function() {
   }
 };
 
-// Settings / Backup & Hard Reset Modal
+// Settings / Backup, Force Update & Hard Reset Modal
 function resetDangerUI() {
   document.getElementById("reset-box").style.display = "none";
   document.getElementById("btn-show-reset").style.display = "block";
@@ -1608,6 +1613,38 @@ document.getElementById("btn-bk-rest").onclick = function() {
     msg.style.color = "var(--del)";
     msg.textContent = "Invalid backup code";
   }
+};
+
+document.getElementById("btn-force-update").onclick = function() {
+  var btn = this;
+  var msg = document.getElementById("bk-msg");
+  btn.disabled = true;
+  btn.textContent = "Updating...";
+  msg.style.color = "var(--accent)";
+  msg.textContent = "Clearing cached files (client data is safe)...";
+
+  var tasks = [];
+  if ("serviceWorker" in navigator) {
+    tasks.push(
+      navigator.serviceWorker.getRegistrations().then(function(regs) {
+        return Promise.all(regs.map(function(r) { return r.unregister(); }));
+      })
+    );
+  }
+  if ("caches" in window) {
+    tasks.push(
+      caches.keys().then(function(keys) {
+        return Promise.all(keys.map(function(k) { return caches.delete(k); }));
+      })
+    );
+  }
+
+  Promise.all(tasks).finally(function() {
+    setTimeout(function() {
+      var cleanUrl = window.location.href.split("?")[0].split("#")[0];
+      window.location.replace(cleanUrl + "?v=" + Date.now());
+    }, 350);
+  });
 };
 
 document.getElementById("btn-show-reset").onclick = function() {
