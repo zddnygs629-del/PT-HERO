@@ -394,15 +394,15 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   display: inline-flex; align-items: center; gap: 5px; min-width: 0;
 }
 .ex-name-btn .pencil { font-size: 0.7rem; color: var(--muted); opacity: 0.55; flex-shrink: 0; }
-.ex-ctrls { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.ex-ctrls { display: flex; align-items: center; gap: 3px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
 .mv-btn {
   background: none; border: none; color: var(--muted); font-size: 0.85rem;
-  font-weight: 800; padding: 3px 6px; cursor: pointer;
+  font-weight: 800; padding: 3px 5px; cursor: pointer;
 }
 .ss-link-btn {
   background: var(--alt); border: 1px solid var(--border); color: var(--ss);
   font-size: 0.68rem; font-weight: 800; padding: 3px 7px; border-radius: 7px;
-  cursor: pointer; font-family: inherit; margin-right: 2px;
+  cursor: pointer; font-family: inherit;
 }
 .ss-link-btn.active-link {
   background: var(--del-soft); border-color: rgba(220,38,38,0.25); color: var(--del);
@@ -471,7 +471,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 }
 .ex-del {
   background: none; border: none; color: var(--muted); font-size: 1.1rem;
-  font-weight: 800; padding: 2px 6px; cursor: pointer;
+  font-weight: 800; padding: 2px 5px; cursor: pointer;
 }
 
 .add-ex-row {
@@ -762,7 +762,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.4</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v2.5</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -842,7 +842,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v2.4";
+var APP_VERSION = "v2.5";
 
 (function() {
   var style = document.createElement("style");
@@ -1176,7 +1176,7 @@ function focusSet(exIdx, setIdx) {
   focusedSetMap[exIdx] = setIdx;
 }
 
-// Enforce maximum of 4 exercises per linked chain
+// Enforce maximum of 4 exercises per linked chain (3 consecutive links)
 function sanitizeChains(list) {
   if (!Array.isArray(list)) return;
   var run = 0;
@@ -1263,16 +1263,23 @@ function renderSingleExCard(ex, j, list, ssLabel) {
 
   var ssPill = ssLabel ? "<span class='ss-pill'>" + ssLabel + "</span>" : "";
   var isLinked = Boolean(ex.ssWithNext || (j > 0 && list[j - 1] && list[j - 1].ssWithNext));
-  var linkBtn = "";
+  var linkBtnsHtml = "";
 
-  if (isLinked) {
-    linkBtn = "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
-  } else if (j < totalLen - 1) {
+  // Show "+ Superset / + Tri-Set / + Giant Set" whenever this exercise isn't linked downward yet
+  // and merging with the exercise/group below stays within the 4-exercise limit.
+  if (!ex.ssWithNext && j < totalLen - 1) {
+    var curBounds = getChainBounds(list, j);
     var nextBounds = getChainBounds(list, j + 1);
-    if (nextBounds.len < 4) {
-      var nextLabel = nextBounds.len === 1 ? "+ Superset" : (nextBounds.len === 2 ? "+ Tri-Set" : "+ Giant Set");
-      linkBtn = "<button type='button' class='ss-link-btn' onclick='linkWithNext(" + j + ")' title='Link with next exercise (max 4)'>" + nextLabel + "</button>";
+    var combinedLen = curBounds.len + nextBounds.len;
+    if (combinedLen <= 4) {
+      var addLabel = combinedLen === 2 ? "+ Superset" : (combinedLen === 3 ? "+ Tri-Set" : "+ Giant Set");
+      linkBtnsHtml += "<button type='button' class='ss-link-btn' onclick='linkWithNext(" + j + ")' title='Link with next exercise (max 4)'>" + addLabel + "</button>";
     }
+  }
+
+  // Always show individual "Unlink" when this exercise is part of any linked group
+  if (isLinked) {
+    linkBtnsHtml += "<button type='button' class='ss-link-btn active-link' onclick='unlinkExercise(" + j + ")' title='Disconnect this exercise from group'>Unlink</button>";
   }
 
   var nudgeHtml = "<button type='button' class='nudge-btn' onclick='bumpActiveWeight(" + j + ", -2.5)'>-2.5kg</button>" +
@@ -1284,7 +1291,7 @@ function renderSingleExCard(ex, j, list, ssLabel) {
          "<button type='button' class='ex-name-btn' onclick='openRenameExModal(" + j + ")' title='Tap to rename exercise'>" +
          "<span>" + esc(ex.name) + "</span><span class='pencil'>&#9998;</span></button></div>" +
          "<div class='ex-ctrls'>" +
-         linkBtn +
+         linkBtnsHtml +
          (j > 0 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",-1)' title='Move up'>&uarr;</button>" : "") +
          (j < totalLen - 1 ? "<button type='button' class='mv-btn' onclick='moveEx(" + j + ",1)' title='Move down'>&darr;</button>" : "") +
          "<button type='button' class='ex-del' onclick='delExercise(" + j + ")'>&times;</button>" +
@@ -1946,8 +1953,9 @@ function selectWeek(w) {
 function linkWithNext(exIdx) {
   var list = clients[activeClientIdx].tabs[activeTabIdx].exercises;
   if (!list[exIdx] || exIdx >= list.length - 1) return;
+  var curBounds = getChainBounds(list, exIdx);
   var nextBounds = getChainBounds(list, exIdx + 1);
-  if (nextBounds.len >= 4) return;
+  if (curBounds.len + nextBounds.len > 4) return;
   list[exIdx].ssWithNext = true;
   sanitizeChains(list);
   save(); renderCard();
