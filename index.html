@@ -69,7 +69,7 @@ body {
   cursor: pointer;
   user-select: none;
   opacity: 1;
-  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.55s ease;
 }
 .splash-overlay.fade-out {
   opacity: 0;
@@ -80,11 +80,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: splashPop 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes splashPop {
-  from { opacity: 0; transform: scale(0.95) translateY(6px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  animation: smoothReveal 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .splash-ef {
   font-size: clamp(6.2rem, 26vw, 7.6rem);
@@ -102,10 +98,10 @@ body {
   color: var(--text);
 }
 
-/* Geometric Line-Draw Studio Logo Lockup */
+/* Minimal Modern Studio Logo Lockup */
 .splash-credit {
   position: absolute;
-  bottom: calc(30px + env(safe-area-inset-bottom));
+  bottom: calc(32px + env(safe-area-inset-bottom));
   left: 0;
   right: 0;
   display: flex;
@@ -121,45 +117,30 @@ body {
   text-transform: uppercase;
   color: var(--muted);
   opacity: 0;
-  animation: wmFadeUp 0.38s ease forwards 0.2s;
+  animation: smoothReveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.15s;
 }
 .wm-lockup {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.wm-badge-svg {
-  width: 34px;
-  height: 34px;
+.wm-mark-svg {
+  width: 32px;
+  height: 22px;
   color: var(--text);
   flex-shrink: 0;
-}
-.wm-frame {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  opacity: 0.28;
-  animation: drawLogoStroke 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.25s;
+  overflow: visible;
 }
 .wm-monogram {
   fill: none;
   stroke: currentColor;
-  stroke-width: 2.75;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
-  stroke-dasharray: 140;
-  stroke-dashoffset: 140;
-  animation: drawLogoStroke 0.72s cubic-bezier(0.25, 0.1, 0.25, 1) forwards 0.38s;
-}
-.wm-accent-dot {
-  fill: var(--accent);
+  stroke-dasharray: 84;
+  stroke-dashoffset: 84;
   opacity: 0;
-  transform-origin: center;
-  animation: wmDotPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) forwards 0.98s;
+  animation: drawSmoothMark 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
 }
 .wm-wordmark-wrap {
   display: flex;
@@ -167,40 +148,46 @@ body {
   align-items: flex-start;
   text-align: left;
   line-height: 1;
+  opacity: 0;
+  animation: smoothReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.38s;
 }
 .wm-word-main {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 900;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--text);
-  opacity: 0;
-  animation: wmTrackIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.62s;
 }
 .wm-word-sub {
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 800;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--muted);
   margin-top: 3px;
-  opacity: 0;
-  animation: wmFadeUp 0.42s ease forwards 0.82s;
 }
-@keyframes drawLogoStroke {
-  to { stroke-dashoffset: 0; }
+@keyframes drawSmoothMark {
+  0% {
+    stroke-dashoffset: 84;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
 }
-@keyframes wmDotPop {
-  from { opacity: 0; transform: scale(0.2); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes wmTrackIn {
-  from { opacity: 0; letter-spacing: 0.28em; transform: translateX(-4px); }
-  to { opacity: 1; letter-spacing: 0.14em; transform: translateX(0); }
-}
-@keyframes wmFadeUp {
-  from { opacity: 0; transform: translateY(3px); }
-  to { opacity: 0.85; transform: translateY(0); }
+@keyframes smoothReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Home Screen Watermark */
@@ -794,13 +781,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   <div class="splash-credit" aria-hidden="true">
     <span class="splash-credit-lbl">Designed &amp; Developed by</span>
     <div class="wm-lockup">
-      <svg class="wm-badge-svg" viewBox="0 0 36 36">
-        <!-- Precision Rounded Square Frame Trace -->
-        <rect class="wm-frame" x="2" y="2" width="32" height="32" rx="8"/>
-        <!-- Continuous Interlocking WM Geometric Ribbon -->
-        <path class="wm-monogram" d="M 7.5 11.5 L 11.2 24.5 L 15.2 14.5 L 18 21.5 L 20.8 14.5 L 24.8 24.5 L 28.5 11.5"/>
-        <!-- Accent Spark Dot -->
-        <circle class="wm-accent-dot" cx="18" cy="10.2" r="1.65"/>
+      <svg class="wm-mark-svg" viewBox="0 0 32 22">
+        <path class="wm-monogram" d="M 2 3 L 7.2 19 L 13.2 6.5 L 16 13.5 L 18.8 6.5 L 24.8 19 L 30 3"/>
       </svg>
       <div class="wm-wordmark-wrap">
         <span class="wm-word-main">Williams</span>
@@ -944,7 +926,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
     <div id="review-content"></div>
   </div>
 
-  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.3</div>
+  <div class="footer" id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.4</div>
 </div>
 
 <!-- BOTTOM SHEET MODAL (CLIENTS, SPLITS & RENAME EXERCISE) -->
@@ -1024,9 +1006,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v3.3";
+var APP_VERSION = "v3.4";
 
-// Startup Splash Sequence (2.4s auto-fade or immediate tap-to-skip)
+// Startup Splash Sequence (2.4s smooth fade or immediate tap-to-skip)
 (function initStartupSplash() {
   var splash = document.getElementById("startup-splash");
   if (!splash) return;
@@ -1042,7 +1024,7 @@ var APP_VERSION = "v3.3";
       if (splash && splash.parentNode) {
         splash.parentNode.removeChild(splash);
       }
-    }, 450);
+    }, 580);
   }
 
   timer = setTimeout(dismissSplash, 2400);
