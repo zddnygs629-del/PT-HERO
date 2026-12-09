@@ -44,12 +44,62 @@ body {
   display: flex; flex-direction: column; align-items: center;
   min-height: 100dvh;
 }
+body.sandbox-active {
+  padding-top: calc(50px + env(safe-area-inset-top));
+}
 .wrap {
   width: 100%; max-width: 560px; flex: 1;
   display: flex; flex-direction: column;
 }
 #view-home, #view-card, #view-review {
   flex: 1; display: flex; flex-direction: column; justify-content: flex-start;
+}
+
+/* Sandbox Environment Top Bar */
+.sandbox-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: #d97706;
+  color: #ffffff;
+  padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.16);
+}
+.sandbox-bar.active {
+  display: flex;
+}
+.sandbox-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fef08a;
+  flex-shrink: 0;
+}
+.sandbox-exit-btn {
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: inherit;
+}
+.sandbox-exit-btn:active {
+  transform: scale(0.95);
 }
 
 /* Startup Frosted-Glass Splash Sequence */
@@ -780,6 +830,13 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </head>
 <body>
 
+<!-- PERSISTENT SANDBOX ENVIRONMENT BANNER -->
+<div class="sandbox-bar" id="sandbox-bar" role="status" aria-live="polite">
+  <span class="sandbox-dot" aria-hidden="true"></span>
+  <span>SANDBOX ENVIRONMENT</span>
+  <button type="button" class="sandbox-exit-btn" id="btn-exit-sandbox">Exit &amp; Clear</button>
+</div>
+
 <!-- STARTUP FROSTED-GLASS SPLASH SEQUENCE -->
 <div class="splash-overlay" id="startup-splash" role="button" aria-label="Skip startup splash">
   <div class="splash-card">
@@ -935,7 +992,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 
   <div class="footer">
-    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.5</span>
+    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.6</span>
     <span class="footer-credit">Designed &amp; Developed by Williams Media</span>
   </div>
 </div>
@@ -1017,7 +1074,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v3.5";
+var APP_VERSION = "v3.6";
 
 // Startup Splash Sequence (2.4s smooth fade or immediate tap-to-skip)
 (function initStartupSplash() {
@@ -1095,7 +1152,9 @@ document.addEventListener("visibilitychange", function() {
 });
 
 var STORE_KEY = "edge_pt_clients_v1";
+var SANDBOX_KEY = "edge_pt_sandbox_v1";
 var clients = [];
+var isSandboxMode = false;
 
 var currentView = "home";
 var activeClientIdx = 0;
@@ -1107,17 +1166,56 @@ var renameExIdx = -1;
 var focusedSetMap = {};
 var lastReportData = null;
 
+function setSandboxState(flag) {
+  isSandboxMode = Boolean(flag);
+  try {
+    if (isSandboxMode) localStorage.setItem(SANDBOX_KEY, "1");
+    else localStorage.removeItem(SANDBOX_KEY);
+  } catch (e) {}
+  var bar = document.getElementById("sandbox-bar");
+  if (bar) {
+    if (isSandboxMode) {
+      bar.classList.add("active");
+      document.body.classList.add("sandbox-active");
+    } else {
+      bar.classList.remove("active");
+      document.body.classList.remove("sandbox-active");
+    }
+  }
+}
+
+document.getElementById("btn-exit-sandbox").onclick = function() {
+  if (!confirm("Exit Sandbox Environment and clear all test clients from this device?")) return;
+  clients = [];
+  activeClientIdx = 0;
+  activeTabIdx = 0;
+  activeWeek = 1;
+  focusedSetMap = {};
+  setSandboxState(false);
+  save();
+  showView("home");
+};
+
 function save() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(clients)); } catch (e) {}
 }
 
-function normalizeClientsArray(parsed) {
+function parseBackupPayload(parsed) {
   if (!parsed) return null;
-  if (Array.isArray(parsed)) {
+  var sandboxFlag = false;
+  var listSource = parsed;
+
+  if (!Array.isArray(parsed) && typeof parsed === "object" && Array.isArray(parsed.clients)) {
+    sandboxFlag = Boolean(parsed.sandbox);
+    listSource = parsed.clients;
+  }
+
+  if (Array.isArray(listSource)) {
     var clean = [];
-    for (var i = 0; i < parsed.length; i++) {
-      var item = parsed[i];
+    for (var i = 0; i < listSource.length; i++) {
+      var item = listSource[i];
       if (item && typeof item === "object" && Array.isArray(item.tabs)) {
+        if (item.sandbox) sandboxFlag = true;
         clean.push({
           name: item.name || ("Client " + (i + 1)),
           tabs: item.tabs,
@@ -1125,25 +1223,35 @@ function normalizeClientsArray(parsed) {
         });
       }
     }
-    return clean.length > 0 ? clean : null;
+    return clean.length > 0 ? { clients: clean, sandbox: sandboxFlag } : null;
   }
-  if (parsed && typeof parsed === "object" && Array.isArray(parsed.tabs)) {
-    return [{
-      name: parsed.name || "Client 1",
-      tabs: parsed.tabs,
-      archives: Array.isArray(parsed.archives) ? parsed.archives : []
-    }];
+  if (listSource && typeof listSource === "object" && Array.isArray(listSource.tabs)) {
+    return {
+      clients: [{
+        name: listSource.name || "Client 1",
+        tabs: listSource.tabs,
+        archives: Array.isArray(listSource.archives) ? listSource.archives : []
+      }],
+      sandbox: Boolean(listSource.sandbox)
+    };
   }
   return null;
 }
 
 (function initLoadAndRecover() {
   try {
+    if (localStorage.getItem(SANDBOX_KEY) === "1") {
+      setSandboxState(true);
+    }
+  } catch (e) {}
+
+  try {
     var raw = localStorage.getItem(STORE_KEY);
     if (raw) {
-      var norm = normalizeClientsArray(JSON.parse(raw));
-      if (norm) {
-        clients = norm;
+      var res = parseBackupPayload(JSON.parse(raw));
+      if (res) {
+        clients = res.clients;
+        if (res.sandbox) setSandboxState(true);
         return;
       }
     }
@@ -1154,9 +1262,10 @@ function normalizeClientsArray(parsed) {
     for (var i = 0; i < legacyKeys.length; i++) {
       var val = localStorage.getItem(legacyKeys[i]);
       if (!val) continue;
-      var recovered = normalizeClientsArray(JSON.parse(val));
-      if (recovered && recovered.length > 0) {
-        clients = recovered;
+      var recovered = parseBackupPayload(JSON.parse(val));
+      if (recovered && recovered.clients.length > 0) {
+        clients = recovered.clients;
+        if (recovered.sandbox) setSandboxState(true);
         save();
         var banner = document.getElementById("rec-banner");
         var txt = document.getElementById("rec-banner-txt");
@@ -2408,11 +2517,12 @@ document.getElementById("bk-modal-bg").onclick = function(e) {
 function restoreFromStorageKey(k) {
   var msg = document.getElementById("bk-msg");
   try {
-    var norm = normalizeClientsArray(JSON.parse(localStorage.getItem(k)));
-    if (norm) {
-      clients = norm;
+    var res = parseBackupPayload(JSON.parse(localStorage.getItem(k)));
+    if (res) {
+      clients = res.clients;
       activeClientIdx = 0;
       activeTabIdx = 0;
+      setSandboxState(res.sandbox);
       save();
       showView("home");
       msg.style.color = "var(--ok)";
@@ -2435,13 +2545,13 @@ document.getElementById("btn-scan-storage").onclick = function() {
     for (var i = 0; i < localStorage.length; i++) {
       var k = localStorage.key(i);
       var rawVal = localStorage.getItem(k) || "";
-      var norm = null;
-      try { norm = normalizeClientsArray(JSON.parse(rawVal)); } catch (e) {}
-      if (norm) {
+      var res = null;
+      try { res = parseBackupPayload(JSON.parse(rawVal)); } catch (e) {}
+      if (res) {
         found++;
         html += "<div class='rec-item'>" +
                 "<div><div>" + esc(k) + "</div>" +
-                "<div style='font-size:0.68rem; color:var(--muted);'>" + norm.length + " client profile(s)</div></div>" +
+                "<div style='font-size:0.68rem; color:var(--muted);'>" + res.clients.length + " client profile(s)</div></div>" +
                 "<button type='button' class='btn btn-soft btn-sm' onclick='restoreFromStorageKey(\"" + esc(k) + "\")'>Restore</button>" +
                 "</div>";
       }
@@ -2483,11 +2593,12 @@ document.getElementById("bk-file-in").onchange = function(e) {
   var reader = new FileReader();
   reader.onload = function(ev) {
     try {
-      var norm = normalizeClientsArray(JSON.parse(ev.target.result));
-      if (norm) {
-        clients = norm;
+      var res = parseBackupPayload(JSON.parse(ev.target.result));
+      if (res) {
+        clients = res.clients;
         activeClientIdx = 0;
         activeTabIdx = 0;
+        setSandboxState(res.sandbox);
         save();
         showView("home");
         msg.style.color = "var(--ok)";
@@ -2517,15 +2628,18 @@ document.getElementById("btn-bk-rest").onclick = function() {
   var rawIn = document.getElementById("bk-box").value.trim();
 
   try {
-    var norm = normalizeClientsArray(JSON.parse(rawIn));
-    if (norm) {
-      clients = norm;
+    var res = parseBackupPayload(JSON.parse(rawIn));
+    if (res) {
+      clients = res.clients;
       activeClientIdx = 0;
       activeTabIdx = 0;
+      setSandboxState(res.sandbox);
       save();
       showView("home");
       msg.style.color = "var(--ok)";
-      msg.textContent = "Restored " + clients.length + " client(s)";
+      msg.textContent = res.sandbox
+        ? ("Loaded " + clients.length + " sandbox client(s)")
+        : ("Restored " + clients.length + " client(s)");
     } else { throw new Error(); }
   } catch (e) {
     msg.style.color = "var(--del)";
@@ -2583,6 +2697,7 @@ document.getElementById("btn-exec-reset").onclick = function() {
   activeTabIdx = 0;
   activeWeek = 1;
   focusedSetMap = {};
+  setSandboxState(false);
   save();
   document.getElementById("bk-box").value = "";
   document.getElementById("bk-modal-bg").className = "modal-backdrop";
@@ -2609,6 +2724,7 @@ document.getElementById("btn-del-client").onclick = function() {
   if (!confirm("Delete '" + cl.name + "' and all their workout logs?")) return;
   clients.splice(activeClientIdx, 1);
   activeClientIdx = 0;
+  if (clients.length === 0 && isSandboxMode) setSandboxState(false);
   save();
   showView("home");
 };
