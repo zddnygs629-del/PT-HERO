@@ -940,9 +940,9 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
       <!-- Empty State When Client Has No Split Tabs Yet -->
       <div id="no-tabs-wrap" style="display:none; padding: 14px 4px 4px;">
         <div class="empty" style="padding: 18px 8px 14px;">
-          No split tabs created for <strong id="no-tabs-client-name">this client</strong> yet. Create their first muscle group or workout day to start logging.
+          No splits created for <strong id="no-tabs-client-name">this client</strong> yet. Create their first muscle group or workout day to start logging.
         </div>
-        <button type="button" class="btn btn-primary" onclick="openModal('add-tab')">+ Create First Split Tab</button>
+        <button type="button" class="btn btn-primary" onclick="openModal('add-tab')">+ Create First Split</button>
       </div>
 
       <!-- Active Split Workspace -->
@@ -958,7 +958,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
           </button>
           <div style="display:flex; gap:6px;">
             <button type="button" class="btn btn-soft btn-sm" id="btn-copy-prev" style="display:none;">Copy Prev Week</button>
-            <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Tab</button>
+            <button type="button" class="btn btn-del btn-sm" id="btn-del-tab">Remove Split</button>
           </div>
         </div>
 
@@ -992,7 +992,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
   </div>
 
   <div class="footer">
-    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.6</span>
+    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v3.6.1</span>
     <span class="footer-credit">Designed &amp; Developed by Williams Media</span>
   </div>
 </div>
@@ -1074,7 +1074,7 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); border-color: tr
 </div>
 
 <script>
-var APP_VERSION = "v3.6";
+var APP_VERSION = "v3.6.1";
 
 // Startup Splash Sequence (2.4s smooth fade or immediate tap-to-skip)
 (function initStartupSplash() {
@@ -1332,7 +1332,7 @@ function openClient(idx, promptFirstSplit) {
   showView("card");
   renderCard();
   if (promptFirstSplit) {
-    openModal("add-tab", "Create First Split Tab for " + clients[idx].name);
+    openModal("add-tab", "Create First Split for " + clients[idx].name);
   }
 }
 
@@ -1621,7 +1621,7 @@ function renderCard() {
   for (var i = 0; i < cl.tabs.length; i++) {
     tHtml += "<button type='button' class='day-tab" + (i === activeTabIdx ? " active" : "") + "' onclick='selectTab(" + i + ")'>" + esc(cl.tabs[i].name) + "</button>";
   }
-  tHtml += "<button type='button' class='day-tab-add' onclick='openModal(\"add-tab\")'>+ Tab</button>";
+  tHtml += "<button type='button' class='day-tab-add' onclick='openModal(\"add-tab\")'>+ Split</button>";
   document.getElementById("day-tabs").innerHTML = tHtml;
 
   var noTabsWrap = document.getElementById("no-tabs-wrap");
@@ -2738,7 +2738,7 @@ document.getElementById("btn-open-review").onclick = function() {
 document.getElementById("btn-del-tab").onclick = function() {
   var cl = clients[activeClientIdx];
   if (!cl || !cl.tabs[activeTabIdx]) return;
-  if (!confirm("Remove the '" + cl.tabs[activeTabIdx].name + "' tab?")) return;
+  if (!confirm("Remove the '" + cl.tabs[activeTabIdx].name + "' split?")) return;
   cl.tabs.splice(activeTabIdx, 1);
   activeTabIdx = 0;
   save(); renderCard();
@@ -2786,7 +2786,7 @@ document.getElementById("btn-copy-prev").onclick = function() {
 document.getElementById("btn-new-block").onclick = function() {
   var cl = clients[activeClientIdx];
   if (!cl || cl.tabs.length === 0) {
-    alert("Add at least one split tab and log workouts before archiving a block.");
+    alert("Add at least one split and log workouts before archiving a block.");
     return;
   }
   if (!confirm("Archive this 8-week block for " + cl.name + ", view their Final Review, and reset Weeks 1–8 for a fresh block?")) return;
