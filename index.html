@@ -487,30 +487,55 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 }
 .arch-item:active { border-color: var(--accent); }
 
-/* 8-Week Final Progress Review Dashboard */
+/* 8-Week Final Progress Review — Dark-Mode Athletic Telemetry */
+.rev-shell {
+  background: #090c12;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+  margin-bottom: 14px;
+}
 .rev-hero {
-  background: linear-gradient(145deg, #0f172a 0%, #1e293b 58%, #0066cc 100%);
-  color: #ffffff; border-radius: 22px; padding: 20px; margin-bottom: 14px;
-  box-shadow: 0 14px 32px rgba(0, 102, 204, 0.22);
+  position: relative;
+  background: radial-gradient(circle at 92% 10%, rgba(59, 130, 246, 0.26), transparent 52%),
+              linear-gradient(155deg, #0d121d 0%, #090c12 100%);
+  padding: 20px 18px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .rev-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.rev-eyebrow { font-size: 0.66rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: #93c5fd; margin-bottom: 4px; }
-.rev-title { font-size: 1.42rem; font-weight: 900; letter-spacing: -0.025em; margin: 0 0 4px; }
-.rev-sub-client { font-size: 0.8rem; font-weight: 700; color: rgba(255,255,255,0.80); margin: 0 0 14px; }
+.rev-brand-pill {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.32);
+  border-radius: 999px; padding: 4px 10px 4px 5px; margin-bottom: 9px;
+}
+.rev-ef-tag {
+  background: #2563eb; color: #fff; font-size: 0.62rem; font-weight: 900;
+  padding: 2px 6px; border-radius: 999px; letter-spacing: 0.02em;
+}
+.rev-eyebrow { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; }
+.rev-title { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.025em; margin: 0 0 3px; color: #ffffff; }
+.rev-sub-client { font-size: 0.79rem; font-weight: 600; color: #94a3b8; margin: 0 0 15px; }
 .share-btn {
-  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-  color: #ffffff; border-radius: 11px; padding: 8px 13px; font-size: 0.75rem;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #ffffff; border-radius: 12px; padding: 9px 14px; font-size: 0.76rem;
   font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.38);
 }
 .share-btn:active { transform: scale(0.96); }
 .share-btn:disabled { opacity: 0.6; cursor: wait; }
 .rev-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .kpi-box {
-  background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 14px; padding: 10px 6px; text-align: center;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px; padding: 11px 6px; text-align: center;
 }
-.kpi-num { font-size: 1.24rem; font-weight: 900; line-height: 1.1; }
-.kpi-lbl { font-size: 0.62rem; font-weight: 700; color: rgba(255,255,255,0.82); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+.kpi-num { font-size: 1.26rem; font-weight: 900; line-height: 1.1; color: #ffffff; }
+.kpi-num.emerald { color: #4ade80; }
+.kpi-lbl { font-size: 0.6rem; font-weight: 700; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.rev-body { padding: 16px; }
 
 /* Side-by-Side Spotlight Cards (Most Improved & Next Focus Exercise) */
 .spotlight-grid {
@@ -522,59 +547,72 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .spot-card {
   border-radius: 16px; padding: 12px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
 }
-.spot-card.win { background: var(--gold-soft); border: 1px solid var(--gold-border); }
-.spot-card.focus { background: var(--focus-soft); border: 1px solid var(--focus-border); }
-.spot-eyebrow { font-size: 0.64rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; }
-.spot-card.win .spot-eyebrow { color: var(--gold); }
-.spot-card.focus .spot-eyebrow { color: var(--focus); }
-.spot-name { font-size: 0.94rem; font-weight: 800; color: var(--text); line-height: 1.25; }
-.spot-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
-.spot-sub { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-.spot-pill {
-  font-size: 0.72rem; font-weight: 900; padding: 3px 8px; border-radius: 8px; white-space: nowrap;
+.spot-card.win {
+  background: linear-gradient(155deg, rgba(245, 158, 11, 0.14), rgba(18, 23, 34, 0.95));
+  border: 1px solid rgba(251, 191, 36, 0.34);
 }
-.spot-card.win .spot-pill { background: var(--gold); color: #fff; }
-.spot-card.focus .spot-pill { background: var(--focus); color: #fff; }
+.spot-card.focus {
+  background: linear-gradient(155deg, rgba(59, 130, 246, 0.14), rgba(18, 23, 34, 0.95));
+  border: 1px solid rgba(96, 165, 250, 0.34);
+}
+.spot-eyebrow { font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.07em; }
+.spot-card.win .spot-eyebrow { color: #fbbf24; }
+.spot-card.focus .spot-eyebrow { color: #60a5fa; }
+.spot-name { font-size: 0.95rem; font-weight: 800; color: #f8fafc; line-height: 1.25; }
+.spot-foot { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 2px; }
+.spot-sub { font-size: 0.72rem; font-weight: 600; color: #94a3b8; }
+.spot-pill {
+  font-size: 0.7rem; font-weight: 900; padding: 3px 8px; border-radius: 7px; white-space: nowrap;
+}
+.spot-card.win .spot-pill { background: #f59e0b; color: #090c12; }
+.spot-card.focus .spot-pill { background: #3b82f6; color: #ffffff; }
 
 /* Comment from Craig Box */
 .craig-comment-box {
-  background: var(--alt); border: 1px solid var(--border); border-radius: 16px;
+  background: #121722; border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 16px;
   padding: 12px; margin-bottom: 14px;
 }
 .craig-comment-hdr {
   display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px;
 }
 .craig-comment-lbl {
-  font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+  font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: #60a5fa;
 }
-.craig-comment-hint { font-size: 0.68rem; font-weight: 600; color: var(--muted); }
+.craig-comment-hint { font-size: 0.67rem; font-weight: 600; color: #64748b; }
 .craig-comment-box textarea {
-  background: var(--surface); font-size: 0.86rem; font-weight: 500; line-height: 1.4; min-height: 66px; resize: vertical;
+  background: #0b0f17; border: 1px solid rgba(255, 255, 255, 0.09); color: #f8fafc;
+  font-size: 0.86rem; font-weight: 500; line-height: 1.4; min-height: 66px; resize: vertical;
 }
+.craig-comment-box textarea::placeholder { color: #475569; }
+.craig-comment-box textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18); }
 
 .rev-split-hdr {
-  font-size: 0.73rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.07em;
-  color: var(--muted); margin: 14px 0 8px;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 0.7rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.09em;
+  color: #93c5fd; margin: 16px 0 8px;
+}
+.rev-split-hdr::after {
+  content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.08);
 }
 .prog-row {
-  background: var(--alt); border: 1px solid var(--border); border-radius: 14px;
-  padding: 12px; margin-bottom: 9px;
+  background: #121722; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px;
+  padding: 12px; margin-bottom: 8px;
 }
 .prog-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-.prog-name { font-size: 0.92rem; font-weight: 800; }
+.prog-name { font-size: 0.92rem; font-weight: 800; color: #f8fafc; }
 .prog-delta {
-  font-size: 0.73rem; font-weight: 800; padding: 3px 8px; border-radius: 8px;
-  background: var(--ok-soft); color: var(--ok); white-space: nowrap;
+  font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 7px;
+  background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.28); white-space: nowrap;
 }
-.prog-delta.flat { background: var(--brand-soft); color: var(--muted); }
+.prog-delta.flat { background: rgba(255, 255, 255, 0.06); color: #94a3b8; border-color: transparent; }
 .prog-nums {
-  display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700;
-  color: var(--muted); margin-bottom: 7px; flex-wrap: wrap; gap: 4px;
+  display: flex; justify-content: space-between; font-size: 0.74rem; font-weight: 600;
+  color: #94a3b8; margin-bottom: 8px; flex-wrap: wrap; gap: 4px;
 }
-.prog-nums strong { color: var(--text); }
-.bar-track { height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; display: flex; }
-.bar-base { height: 100%; background: var(--muted); opacity: 0.42; }
-.bar-gain { height: 100%; background: var(--ok); }
+.prog-nums strong { color: #e2e8f0; }
+.bar-track { height: 6px; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; display: flex; }
+.bar-base { height: 100%; background: #475569; }
+.bar-gain { height: 100%; background: linear-gradient(90deg, #16a34a, #4ade80); }
 
 .bk-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .bk-msg { font-size: 0.74rem; font-weight: 700; text-align: center; margin-top: 8px; min-height: 16px; color: var(--ok); }
@@ -802,7 +840,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   </div>
 
   <div class="footer">
-    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.0.0</span>
+    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.1.0</span>
     <span class="footer-credit">Designed &amp; Developed by Williams Media</span>
   </div>
 </div>
@@ -892,7 +930,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 </div>
 
 <script>
-var APP_VERSION = "v4.0.0";
+var APP_VERSION = "v4.1.0";
 
 // Startup Splash Sequence (2.3s smooth fade or immediate tap-to-skip)
 (function initStartupSplash() {
@@ -1765,7 +1803,7 @@ function renderCard() {
   }
 }
 
-// 8-Week Final Progress Tracker & Review Builder
+// 8-Week Final Progress Tracker & Dark-Mode Athletic Telemetry Review Builder
 function openReview(tabsSource, labelTitle, initialComment) {
   var cl = clients[activeClientIdx];
   var clientName = cl ? cl.name : "Client";
@@ -1904,7 +1942,6 @@ function openReview(tabsSource, labelTitle, initialComment) {
           baseRatio = peak.weight > 0 ? Math.max(15, Math.min(100, Math.round((first.weight / peak.weight) * 100))) : 100;
           gainRatio = Math.max(0, 100 - baseRatio);
         } else if (diff === 0 && (peak.reps || 0) > (first.reps || 0)) {
-          // Count Rep-PR gains when weight stays flat
           var repJump = Math.round(((peak.reps || 0) - (first.reps || 0)) * 10) / 10;
           var repJumpPct = (first.reps || 0) > 0 ? Math.round((repJump / first.reps) * 100) : 5;
           isImproved = true;
@@ -1927,7 +1964,6 @@ function openReview(tabsSource, labelTitle, initialComment) {
         }
       }
 
-      // Track lowest progress exercise (preferring exercises logged across 2+ weeks)
       if (weeklyTops.length >= 2) {
         if (!nextFocus || pctGain < nextFocus.pct) {
           nextFocus = {
@@ -1942,7 +1978,7 @@ function openReview(tabsSource, labelTitle, initialComment) {
       rowsHtml += "<div class='prog-row'>" +
                   "<div class='prog-top'><span class='prog-name'>" + esc(ex.name) + "</span>" +
                   "<span class='prog-delta num-tabular" + (!isImproved ? " flat" : "") + "'>" + deltaTxt + "</span></div>" +
-                  "<div class='prog-nums num-tabular'><span>Start Top Set: <strong>" + startStr + "</strong></span><span>Peak Top Set: <strong>" + peakStr + "</strong>" + e1rmLine + "</span></div>" +
+                  "<div class='prog-nums num-tabular'><span>Start: <strong>" + startStr + "</strong></span><span>Peak: <strong>" + peakStr + "</strong>" + e1rmLine + "</span></div>" +
                   "<div class='bar-track'><div class='bar-base' style='width:" + baseRatio + "%'></div><div class='bar-gain' style='width:" + gainRatio + "%'></div></div>" +
                   "</div>";
 
@@ -1966,7 +2002,6 @@ function openReview(tabsSource, labelTitle, initialComment) {
     }
   }
 
-  // Fallback for Next Focus Exercise if only single-week exercises exist and multiple exercises are tracked
   if (!nextFocus && totalTracked > 1 && structuredSplits.length > 0) {
     var lastSplit = structuredSplits[structuredSplits.length - 1];
     var lastItem = lastSplit.items[lastSplit.items.length - 1];
@@ -2022,11 +2057,13 @@ function openReview(tabsSource, labelTitle, initialComment) {
                        "<textarea id='craig-report-note' placeholder='Add a coaching takeaway or goal for the next block (optional)...' oninput='updateCraigNote(this.value)'>" + esc(savedComment) + "</textarea>" +
                        "</div>";
 
-  var bodyHtml = splitSectionsHtml || "<div class='empty'>Log sets across a few weeks first, then open <strong>Block Review</strong> to generate this client's report card.</div>";
+  var bodyHtml = splitSectionsHtml || "<div class='empty' style='color:#94a3b8;'>Log sets across a few weeks first, then open <strong>Block Review</strong> to generate this client's report card.</div>";
 
-  var fullHtml = "<div class='rev-hero'>" +
+  var fullHtml = "<div class='rev-shell'>" +
+                 "<div class='rev-hero'>" +
                  "<div class='rev-top-bar'>" +
-                 "<div><div class='rev-eyebrow'>Edge Fitness &amp; Strength &bull; 8-Week Report</div>" +
+                 "<div>" +
+                 "<div class='rev-brand-pill'><span class='rev-ef-tag'>EF</span><span class='rev-eyebrow'>Edge Fitness &amp; Strength &bull; 8-Week Report</span></div>" +
                  "<h2 class='rev-title'>" + esc(clientName) + "</h2>" +
                  "<div class='rev-sub-client'>" + esc(labelTitle) + "</div></div>" +
                  "<button type='button' class='share-btn' id='btn-share-review' onclick='shareReviewReport()'>Share PNG</button>" +
@@ -2034,9 +2071,10 @@ function openReview(tabsSource, labelTitle, initialComment) {
                  "<div class='rev-kpis num-tabular'>" +
                  "<div class='kpi-box'><div class='kpi-num'>" + weeksDone + "/8</div><div class='kpi-lbl'>Weeks Active</div></div>" +
                  "<div class='kpi-box'><div class='kpi-num'>" + totalSets + "</div><div class='kpi-lbl'>Sets Logged</div></div>" +
-                 "<div class='kpi-box'><div class='kpi-num'>" + improvedCount + "/" + totalTracked + "</div><div class='kpi-lbl'>Exercises Improved</div></div>" +
+                 "<div class='kpi-box'><div class='kpi-num emerald'>" + improvedCount + "/" + totalTracked + "</div><div class='kpi-lbl'>Exercises Improved</div></div>" +
                  "</div></div>" +
-                 "<div class='card'>" + spotHtml + commentBoxHtml + bodyHtml + "</div>";
+                 "<div class='rev-body'>" + spotHtml + commentBoxHtml + bodyHtml + "</div>" +
+                 "</div>";
 
   document.getElementById("review-content").innerHTML = fullHtml;
   showView("review");
@@ -2054,7 +2092,7 @@ function updateCraigNote(val) {
   save();
 }
 
-// Canvas Drawing Helpers for Flagship 8-Week Client PNG Report Card
+// Canvas Drawing Helpers for Dark-Mode Athletic Telemetry PNG Report Card
 function drawRoundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -2100,32 +2138,36 @@ function wrapCanvasLines(ctx, text, maxWidth, maxLines) {
 
 function buildReportPngBlob(data) {
   return new Promise(function(resolve) {
-    var W = 900;
-    var PAD = 44;
+    var W = 920;
+    var PAD = 42;
     var innerW = W - PAD * 2;
+    var colGap = 14;
+    var colW = (innerW - colGap) / 2;
     var fontStack = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
 
     // Measure optional Comment from Craig height in advance
     var measureCv = document.createElement("canvas");
     var mCtx = measureCv.getContext("2d");
-    mCtx.font = "500 18px " + fontStack;
+    mCtx.font = "500 17px " + fontStack;
     var cleanNote = String(data.craigNote || "").trim();
     var noteLines = cleanNote ? wrapCanvasLines(mCtx, cleanNote, innerW - 56, 5) : [];
-    var noteBoxH = noteLines.length > 0 ? (78 + noteLines.length * 26) : 0;
+    var noteBoxH = noteLines.length > 0 ? (74 + noteLines.length * 25) : 0;
 
-    var headerH = 268;
-    var bodyH = 32;
+    var headerH = 266;
+    var bodyH = 28;
     if (data.bestWin || data.nextFocus) bodyH += 126;
 
+    // Two-column compact grid calculation per split
     for (var s = 0; s < data.splits.length; s++) {
-      bodyH += 46;
-      bodyH += data.splits[s].items.length * 102;
-      bodyH += 14;
+      bodyH += 44;
+      var rowPairs = Math.ceil(data.splits[s].items.length / 2);
+      bodyH += rowPairs * 102;
+      bodyH += 12;
     }
     if (data.splits.length === 0) bodyH += 90;
     if (noteBoxH > 0) bodyH += noteBoxH + 18;
 
-    var footerH = 74;
+    var footerH = 66;
     var H = headerH + bodyH + footerH;
 
     var scale = 2;
@@ -2135,250 +2177,284 @@ function buildReportPngBlob(data) {
     var ctx = cv.getContext("2d");
     ctx.scale(scale, scale);
 
-    ctx.fillStyle = "#eef1f6";
+    // Full Obsidian Athletic Telemetry Background
+    ctx.fillStyle = "#090c12";
     ctx.fillRect(0, 0, W, H);
 
+    // Subtle radial glow in hero header
     var heroGrad = ctx.createLinearGradient(0, 0, W, headerH);
-    heroGrad.addColorStop(0, "#0b0f19");
-    heroGrad.addColorStop(0.62, "#182234");
-    heroGrad.addColorStop(1, "#005bb5");
+    heroGrad.addColorStop(0, "#101624");
+    heroGrad.addColorStop(0.65, "#0d1320");
+    heroGrad.addColorStop(1, "#0b254a");
     ctx.fillStyle = heroGrad;
     ctx.fillRect(0, 0, W, headerH);
 
+    // Header bottom hairline
+    ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+    ctx.fillRect(0, headerH - 1, W, 1);
+
+    // Subtle Giant EF Watermark in Hero
     ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
-    ctx.font = "900 185px " + fontStack;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
+    ctx.font = "900 190px " + fontStack;
     ctx.textAlign = "right";
-    ctx.fillText("EF", W - 32, 185);
+    ctx.fillText("EF", W - 30, 188);
     ctx.restore();
 
-    ctx.textAlign = "left";
-    ctx.font = "800 16px " + fontStack;
-    ctx.fillStyle = "#93c5fd";
-    ctx.fillText("EDGE FITNESS & STRENGTH  •  8-WEEK PROGRESS REPORT", PAD, 54);
+    // EF Badge + Eyebrow Pill
+    drawRoundRect(ctx, PAD, 32, 36, 24, 7);
+    ctx.fillStyle = "#2563eb";
+    ctx.fill();
+    ctx.textAlign = "center";
+    ctx.font = "900 13px " + fontStack;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("EF", PAD + 18, 49);
 
+    ctx.textAlign = "left";
+    ctx.font = "800 14px " + fontStack;
+    ctx.fillStyle = "#93c5fd";
+    ctx.fillText("EDGE FITNESS & STRENGTH  •  8-WEEK PROGRESS REPORT", PAD + 46, 49);
+
+    // Client Name & Block Subtitle
     ctx.font = "900 40px " + fontStack;
     ctx.fillStyle = "#ffffff";
-    ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 103);
+    ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 100);
 
-    ctx.font = "600 19px " + fontStack;
-    ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
-    ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 134);
+    ctx.font = "600 18px " + fontStack;
+    ctx.fillStyle = "#94a3b8";
+    ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 130);
 
-    var kpiGap = 16;
+    // 3 Telemetry KPI Boxes
+    var kpiGap = 14;
     var kpiW = (innerW - kpiGap * 2) / 3;
-    var kpiY = 160;
+    var kpiY = 156;
     var kpiH = 84;
     var kpis = [
-      { num: data.weeksDone + "/8", lbl: "WEEKS ACTIVE" },
-      { num: String(data.totalSets), lbl: "SETS LOGGED" },
-      { num: data.improvedCount + "/" + data.totalTracked, lbl: "EXERCISES IMPROVED" }
+      { num: data.weeksDone + "/8", lbl: "WEEKS ACTIVE", color: "#ffffff" },
+      { num: String(data.totalSets), lbl: "SETS LOGGED", color: "#ffffff" },
+      { num: data.improvedCount + "/" + data.totalTracked, lbl: "EXERCISES IMPROVED", color: "#4ade80" }
     ];
 
     for (var k = 0; k < kpis.length; k++) {
       var kx = PAD + k * (kpiW + kpiGap);
       drawRoundRect(ctx, kx, kpiY, kpiW, kpiH, 16);
-      ctx.fillStyle = "rgba(255,255,255,0.10)";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
       ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.font = "900 30px " + fontStack;
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = kpis[k].color;
       ctx.fillText(kpis[k].num, kx + kpiW / 2, kpiY + 42);
 
       ctx.font = "700 12px " + fontStack;
-      ctx.fillStyle = "#e2e8f0";
+      ctx.fillStyle = "#94a3b8";
       ctx.fillText(kpis[k].lbl, kx + kpiW / 2, kpiY + 66);
     }
 
-    var curY = headerH + 26;
+    var curY = headerH + 24;
 
     // Side-by-Side Spotlight Cards (Most Improved & Next Focus Exercise)
     if (data.bestWin || data.nextFocus) {
       var hasBoth = Boolean(data.bestWin && data.nextFocus);
-      var cardGap = 16;
-      var sW = hasBoth ? (innerW - cardGap) / 2 : innerW;
+      var sW = hasBoth ? colW : innerW;
       var sH = 104;
 
       if (data.bestWin) {
-        drawRoundRect(ctx, PAD, curY, sW, sH, 18);
-        ctx.fillStyle = "#fef3c7";
+        drawRoundRect(ctx, PAD, curY, sW, sH, 16);
+        var winGrad = ctx.createLinearGradient(PAD, curY, PAD + sW, curY + sH);
+        winGrad.addColorStop(0, "rgba(245, 158, 11, 0.18)");
+        winGrad.addColorStop(1, "#121722");
+        ctx.fillStyle = winGrad;
         ctx.fill();
-        ctx.strokeStyle = "#f59e0b";
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.36)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = "900 13px " + fontStack;
-        ctx.fillStyle = "#b45309";
-        ctx.fillText("MOST IMPROVED", PAD + 20, curY + 29);
+        ctx.font = "900 12px " + fontStack;
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText("MOST IMPROVED", PAD + 18, curY + 28);
 
         ctx.font = "800 20px " + fontStack;
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(fitCanvasText(ctx, data.bestWin.name, sW - 40), PAD + 20, curY + 57);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(fitCanvasText(ctx, data.bestWin.name, sW - 36), PAD + 18, curY + 56);
 
-        ctx.font = "700 15px " + fontStack;
-        ctx.fillStyle = "#78350f";
-        ctx.fillText(fitCanvasText(ctx, data.bestWin.summary, sW - 125), PAD + 20, curY + 84);
+        ctx.font = "600 15px " + fontStack;
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(fitCanvasText(ctx, data.bestWin.summary, sW - 118), PAD + 18, curY + 84);
 
         var wBadgeTxt = "+" + data.bestWin.pct + "%";
-        ctx.font = "900 15px " + fontStack;
-        var wbW = ctx.measureText(wBadgeTxt).width + 20;
-        drawRoundRect(ctx, PAD + sW - wbW - 18, curY + 63, wbW, 28, 8);
-        ctx.fillStyle = "#d97706";
+        ctx.font = "900 14px " + fontStack;
+        var wbW = ctx.measureText(wBadgeTxt).width + 18;
+        drawRoundRect(ctx, PAD + sW - wbW - 16, curY + 64, wbW, 26, 7);
+        ctx.fillStyle = "#f59e0b";
         ctx.fill();
         ctx.textAlign = "center";
-        ctx.fillStyle = "#ffffff";
-        ctx.fillText(wBadgeTxt, PAD + sW - wbW / 2 - 18, curY + 82);
+        ctx.fillStyle = "#090c12";
+        ctx.fillText(wBadgeTxt, PAD + sW - wbW / 2 - 16, curY + 82);
       }
 
       if (data.nextFocus) {
-        var fx = hasBoth ? (PAD + sW + cardGap) : PAD;
-        drawRoundRect(ctx, fx, curY, sW, sH, 18);
-        ctx.fillStyle = "#eff6ff";
+        var fx = hasBoth ? (PAD + sW + colGap) : PAD;
+        drawRoundRect(ctx, fx, curY, sW, sH, 16);
+        var focGrad = ctx.createLinearGradient(fx, curY, fx + sW, curY + sH);
+        focGrad.addColorStop(0, "rgba(59, 130, 246, 0.18)");
+        focGrad.addColorStop(1, "#121722");
+        ctx.fillStyle = focGrad;
         ctx.fill();
-        ctx.strokeStyle = "#3b82f6";
+        ctx.strokeStyle = "rgba(96, 165, 250, 0.36)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
         ctx.textAlign = "left";
-        ctx.font = "900 13px " + fontStack;
-        ctx.fillStyle = "#1d4ed8";
-        ctx.fillText("NEXT FOCUS EXERCISE", fx + 20, curY + 29);
+        ctx.font = "900 12px " + fontStack;
+        ctx.fillStyle = "#60a5fa";
+        ctx.fillText("NEXT FOCUS EXERCISE", fx + 18, curY + 28);
 
         ctx.font = "800 20px " + fontStack;
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(fitCanvasText(ctx, data.nextFocus.name, sW - 40), fx + 20, curY + 57);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(fitCanvasText(ctx, data.nextFocus.name, sW - 36), fx + 18, curY + 56);
 
-        ctx.font = "700 15px " + fontStack;
-        ctx.fillStyle = "#1e3a8a";
-        ctx.fillText(fitCanvasText(ctx, data.nextFocus.summary, sW - 125), fx + 20, curY + 84);
+        ctx.font = "600 15px " + fontStack;
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillText(fitCanvasText(ctx, data.nextFocus.summary, sW - 118), fx + 18, curY + 84);
 
         var fBadgeTxt = data.nextFocus.badge;
-        ctx.font = "900 15px " + fontStack;
-        var fbW = ctx.measureText(fBadgeTxt).width + 20;
-        drawRoundRect(ctx, fx + sW - fbW - 18, curY + 63, fbW, 28, 8);
+        ctx.font = "900 14px " + fontStack;
+        var fbW = ctx.measureText(fBadgeTxt).width + 18;
+        drawRoundRect(ctx, fx + sW - fbW - 16, curY + 64, fbW, 26, 7);
         ctx.fillStyle = "#2563eb";
         ctx.fill();
         ctx.textAlign = "center";
         ctx.fillStyle = "#ffffff";
-        ctx.fillText(fBadgeTxt, fx + sW - fbW / 2 - 18, curY + 82);
+        ctx.fillText(fBadgeTxt, fx + sW - fbW / 2 - 16, curY + 82);
       }
 
       curY += sH + 22;
     }
 
+    // Two-Column Exercise Telemetry Cards per Split
     for (var sp = 0; sp < data.splits.length; sp++) {
       var split = data.splits[sp];
 
       ctx.textAlign = "left";
-      ctx.font = "900 16px " + fontStack;
-      ctx.fillStyle = "#475569";
-      ctx.fillText(split.splitName.toUpperCase(), PAD + 4, curY + 26);
-      curY += 42;
+      ctx.font = "900 14px " + fontStack;
+      ctx.fillStyle = "#93c5fd";
+      var hdrTxt = split.splitName.toUpperCase();
+      ctx.fillText(hdrTxt, PAD + 2, curY + 24);
+
+      var hdrW = ctx.measureText(hdrTxt).width;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.fillRect(PAD + hdrW + 14, curY + 19, innerW - hdrW - 14, 1);
+      curY += 40;
 
       for (var it = 0; it < split.items.length; it++) {
         var item = split.items[it];
+        var isRightCol = (it % 2 === 1);
+        var cardX = isRightCol ? (PAD + colW + colGap) : PAD;
         var cardH = 88;
-        drawRoundRect(ctx, PAD, curY, innerW, cardH, 16);
-        ctx.fillStyle = "#ffffff";
+
+        drawRoundRect(ctx, cardX, curY, colW, cardH, 14);
+        ctx.fillStyle = "#121722";
         ctx.fill();
-        ctx.strokeStyle = "rgba(15,23,42,0.08)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.07)";
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        ctx.font = "800 15px " + fontStack;
+        ctx.font = "800 13px " + fontStack;
         var dTxtW = ctx.measureText(item.deltaTxt).width;
-        var pillW = dTxtW + 24;
-        var pillH = 28;
-        var pillX = PAD + innerW - pillW - 18;
-        var pillY = curY + 14;
+        var pillW = dTxtW + 18;
+        var pillH = 24;
+        var pillX = cardX + colW - pillW - 14;
+        var pillY = curY + 13;
 
-        drawRoundRect(ctx, pillX, pillY, pillW, pillH, 8);
-        ctx.fillStyle = item.isImproved ? "#dcfce7" : "#f1f5f9";
+        drawRoundRect(ctx, pillX, pillY, pillW, pillH, 6);
+        ctx.fillStyle = item.isImproved ? "rgba(34, 197, 94, 0.16)" : "rgba(255, 255, 255, 0.06)";
         ctx.fill();
 
         ctx.textAlign = "center";
-        ctx.fillStyle = item.isImproved ? "#15803d" : "#64748b";
-        ctx.fillText(item.deltaTxt, pillX + pillW / 2, pillY + 19);
+        ctx.fillStyle = item.isImproved ? "#4ade80" : "#94a3b8";
+        ctx.fillText(item.deltaTxt, pillX + pillW / 2, pillY + 17);
 
         ctx.textAlign = "left";
-        ctx.font = "800 20px " + fontStack;
-        ctx.fillStyle = "#0f172a";
-        ctx.fillText(fitCanvasText(ctx, item.name, innerW - pillW - 46), PAD + 18, curY + 34);
+        ctx.font = "800 17px " + fontStack;
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillText(fitCanvasText(ctx, item.name, colW - pillW - 34), cardX + 15, curY + 31);
 
-        ctx.font = "600 16px " + fontStack;
-        ctx.fillStyle = "#475569";
-        var subStats = "Start: " + item.startStr + "   →   Peak: " + item.peakStr;
-        ctx.fillText(fitCanvasText(ctx, subStats, innerW - 36), PAD + 18, curY + 60);
+        ctx.font = "600 14px " + fontStack;
+        ctx.fillStyle = "#94a3b8";
+        var subStats = item.startStr + "  →  " + item.peakStr;
+        ctx.fillText(fitCanvasText(ctx, subStats, colW - 30), cardX + 15, curY + 56);
 
-        var barX = PAD + 18;
-        var barY = curY + 71;
-        var barW = innerW - 36;
-        var barH = 7;
-        drawRoundRect(ctx, barX, barY, barW, barH, 4);
-        ctx.fillStyle = "#e2e8f0";
+        var barX = cardX + 15;
+        var barY = curY + 69;
+        var barW = colW - 30;
+        var barH = 6;
+        drawRoundRect(ctx, barX, barY, barW, barH, 3);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
         ctx.fill();
 
         var baseW = Math.round(barW * (item.baseRatio / 100));
         var gainW = Math.round(barW * (item.gainRatio / 100));
         if (baseW > 0) {
-          ctx.fillStyle = "#94a3b8";
+          ctx.fillStyle = "#475569";
           ctx.fillRect(barX, barY, baseW, barH);
         }
         if (gainW > 0) {
-          ctx.fillStyle = "#16a34a";
+          ctx.fillStyle = "#22c55e";
           ctx.fillRect(barX + baseW, barY, gainW, barH);
         }
 
-        curY += 102;
+        if (isRightCol || it === split.items.length - 1) {
+          curY += 102;
+        }
       }
-      curY += 14;
+      curY += 12;
     }
 
     if (data.splits.length === 0) {
       ctx.textAlign = "center";
       ctx.font = "600 18px " + fontStack;
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = "#94a3b8";
       ctx.fillText("No logged sets in this block yet.", W / 2, curY + 42);
       curY += 90;
     }
 
     // Comment from Craig Callout Card (only rendered when text is present)
     if (noteLines.length > 0) {
-      drawRoundRect(ctx, PAD, curY, innerW, noteBoxH, 18);
-      ctx.fillStyle = "#ffffff";
+      drawRoundRect(ctx, PAD, curY, innerW, noteBoxH, 16);
+      ctx.fillStyle = "#121722";
       ctx.fill();
-      ctx.strokeStyle = "rgba(0, 113, 227, 0.25)";
+      ctx.strokeStyle = "rgba(59, 130, 246, 0.30)";
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Left accent bar
-      drawRoundRect(ctx, PAD + 14, curY + 16, 5, noteBoxH - 32, 3);
-      ctx.fillStyle = "#0071e3";
+      drawRoundRect(ctx, PAD + 14, curY + 15, 4, noteBoxH - 30, 2);
+      ctx.fillStyle = "#3b82f6";
       ctx.fill();
 
       ctx.textAlign = "left";
-      ctx.font = "900 13px " + fontStack;
-      ctx.fillStyle = "#0071e3";
-      ctx.fillText("COMMENT FROM CRAIG", PAD + 32, curY + 32);
+      ctx.font = "900 12px " + fontStack;
+      ctx.fillStyle = "#60a5fa";
+      ctx.fillText("COMMENT FROM CRAIG", PAD + 30, curY + 30);
 
-      ctx.font = "500 18px " + fontStack;
-      ctx.fillStyle = "#1e293b";
+      ctx.font = "500 17px " + fontStack;
+      ctx.fillStyle = "#e2e8f0";
       for (var nl = 0; nl < noteLines.length; nl++) {
-        ctx.fillText(noteLines[nl], PAD + 32, curY + 60 + nl * 26);
+        ctx.fillText(noteLines[nl], PAD + 30, curY + 57 + nl * 25);
       }
 
       curY += noteBoxH + 18;
     }
 
+    // Pure Edge Fitness & Strength Footer (No Williams Media credit on report card)
     ctx.textAlign = "center";
-    ctx.font = "700 15px " + fontStack;
+    ctx.font = "700 14px " + fontStack;
     ctx.fillStyle = "#64748b";
-    ctx.fillText("Edge Fitness & Strength  •  8-Week Client Progress Summary", W / 2, H - 30);
+    ctx.fillText("Edge Fitness & Strength  •  8-Week Client Progress Summary", W / 2, H - 26);
 
     cv.toBlob(function(blob) {
       resolve(blob);
