@@ -55,7 +55,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 body.sandbox-active {
-  padding-top: calc(50px + env(safe-area-inset-top));
+  padding-top: calc(52px + env(safe-area-inset-top));
 }
 .num-tabular {
   font-variant-numeric: tabular-nums;
@@ -74,11 +74,15 @@ body.sandbox-active {
   background: linear-gradient(90deg, #b45309, #d97706); color: #ffffff;
   padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
   display: none; align-items: center; justify-content: center; gap: 10px;
-  font-size: 0.68rem; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 0.66rem; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
   box-shadow: 0 2px 12px rgba(0,0,0,0.18);
 }
 .sandbox-bar.active { display: flex; }
 .sandbox-dot { width: 7px; height: 7px; border-radius: 50%; background: #fef08a; flex-shrink: 0; }
+.sandbox-ver-pill {
+  background: rgba(255, 255, 255, 0.20); border-radius: 999px;
+  padding: 2px 7px; font-size: 0.58rem; font-weight: 800; letter-spacing: 0.05em;
+}
 .sandbox-exit-btn {
   background: rgba(0, 0, 0, 0.24); border: 1px solid rgba(255, 255, 255, 0.32);
   color: #ffffff; border-radius: 999px; padding: 2px 9px;
@@ -155,19 +159,17 @@ body.sandbox-active {
 .wm-sub { font-size: clamp(0.9rem, 3.8vw, 1.3rem); font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wm-color); margin-top: 10px; }
 .home-fg { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
 
-/* Header */
+/* Header (Boxless EF Typography Mark) */
 .header {
   position: relative; z-index: 2;
   display: flex; justify-content: space-between; align-items: center; gap: 10px;
   margin-bottom: 16px; padding: 0 2px;
 }
-.brand-row { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+.brand-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
 .brand-mark {
-  width: 40px; height: 40px; border-radius: 12px;
-  background: linear-gradient(145deg, #27272a, #09090b); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 0.96rem; letter-spacing: -0.03em; flex-shrink: 0;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  font-weight: 900; font-size: 1.75rem; letter-spacing: -0.07em; line-height: 1;
+  color: var(--text); flex-shrink: 0; padding-right: 2px;
 }
 .brand-main { font-size: 1.12rem; font-weight: 800; letter-spacing: -0.025em; color: var(--brand); line-height: 1.15; }
 .brand-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
@@ -463,19 +465,78 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 }
 .ex-del { background: none; border: none; color: var(--muted); font-size: 1.1rem; font-weight: 800; padding: 2px 5px; cursor: pointer; }
 
-/* Exercise Autocomplete Suggestion Bar */
-.ex-suggest-bar {
-  display: flex; gap: 6px; overflow-x: auto; padding: 8px 0 2px; margin-top: 8px; scrollbar-width: none;
+/* Upward Floating Exercise Autocomplete Popover */
+.add-ex-wrap {
+  position: relative;
+  margin-top: 10px;
 }
-.ex-suggest-bar::-webkit-scrollbar { display: none; }
-.ex-sug-chip {
-  background: var(--accent-soft); border: 1px solid rgba(0, 113, 227, 0.22); color: var(--accent);
-  border-radius: 999px; padding: 5px 11px; font-size: 0.73rem; font-weight: 700;
-  white-space: nowrap; cursor: pointer; font-family: inherit; flex-shrink: 0;
+.ex-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14), 0 8px 24px rgba(0, 0, 0, 0.10);
+  max-height: 264px;
+  overflow-y: auto;
+  z-index: 60;
+  display: none;
+  padding: 6px;
 }
-.ex-sug-chip:active { transform: scale(0.95); background: var(--accent); color: #fff; }
+.ex-popover.open {
+  display: block;
+  animation: popUp 0.16s var(--ease-out);
+}
+@keyframes popUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ex-pop-item {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+.ex-pop-item:active {
+  background: var(--alt);
+}
+.ex-pop-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ex-pop-badge {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ex-pop-badge.logged {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+.ex-pop-badge.library {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
 
-.add-ex-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.add-ex-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .empty { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 28px 10px; line-height: 1.5; }
 
 /* Block Footer & Archives */
@@ -619,11 +680,25 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 .footer { position: relative; z-index: 2; font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 6px; line-height: 1.45; }
 .footer-credit { display: block; font-size: 0.62rem; font-weight: 500; letter-spacing: 0.04em; opacity: 0.55; margin-top: 2px; }
 
-/* Storage Status & Recovery List inside Settings */
+/* Storage Status & Sandbox Tools inside Settings */
 .persist-pill {
   display: flex; align-items: center; justify-content: space-between;
   background: var(--alt); border: 1px solid var(--border); border-radius: 12px;
   padding: 9px 12px; margin-bottom: 10px; font-size: 0.74rem; font-weight: 700;
+}
+.sandbox-tools-box {
+  background: rgba(217, 119, 6, 0.09); border: 1px solid rgba(217, 119, 6, 0.30);
+  border-radius: 14px; padding: 11px; margin-top: 12px; display: none;
+}
+.sandbox-tools-title {
+  font-size: 0.68rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em;
+  color: #b45309; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center;
+}
+@media (prefers-color-scheme: dark) {
+  .sandbox-tools-title { color: #fbbf24; }
+}
+.sandbox-stat-line {
+  font-size: 0.71rem; font-weight: 700; color: var(--muted); margin-bottom: 8px;
 }
 .rec-list { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .rec-item {
@@ -678,6 +753,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 <div class="sandbox-bar" id="sandbox-bar" role="status" aria-live="polite">
   <span class="sandbox-dot" aria-hidden="true"></span>
   <span>SANDBOX ENVIRONMENT</span>
+  <span class="sandbox-ver-pill" id="sandbox-ver-pill">v4.2.0</span>
   <button type="button" class="sandbox-exit-btn" id="btn-exit-sandbox">Exit &amp; Clear</button>
 </div>
 
@@ -809,12 +885,13 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 
         <div id="ex-list"></div>
 
-        <!-- Exercise Autocomplete Suggestions -->
-        <div class="ex-suggest-bar" id="ex-suggest-bar" style="display:none;"></div>
-
-        <div class="add-ex-row">
-          <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat, Bench Press)..." autocomplete="off">
-          <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+        <!-- Add Exercise Row with Upward Floating Autocomplete Popover -->
+        <div class="add-ex-wrap" id="add-ex-wrap">
+          <div class="ex-popover" id="ex-popover" role="listbox" aria-label="Exercise suggestions"></div>
+          <div class="add-ex-row">
+            <input type="text" id="new-ex-name" placeholder="Add exercise (e.g. Barbell Squat, Bench Press)..." autocomplete="off" autocorrect="off" spellcheck="false">
+            <button type="button" class="btn btn-primary" id="btn-add-ex" style="width:auto;">+ Add</button>
+          </div>
         </div>
       </div>
     </div>
@@ -840,7 +917,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   </div>
 
   <div class="footer">
-    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.1.0</span>
+    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.2.0</span>
     <span class="footer-credit">Designed &amp; Developed by Williams Media</span>
   </div>
 </div>
@@ -877,7 +954,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   </div>
 </div>
 
-<!-- BOTTOM SHEET MODAL (BACKUP / TRANSFER, STORAGE SHIELD & HARD RESET) -->
+<!-- BOTTOM SHEET MODAL (BACKUP / TRANSFER, SANDBOX TOOLS & HARD RESET) -->
 <div class="modal-backdrop" id="bk-modal-bg">
   <div class="modal-sheet">
     <h3 class="modal-title">Backup, Storage &amp; Transfer</h3>
@@ -900,6 +977,20 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
       <button type="button" class="btn btn-neutral" id="btn-bk-rest">Restore Code</button>
     </div>
     <div class="bk-msg" id="bk-msg"></div>
+
+    <!-- Sandbox-Only Testing Utilities -->
+    <div class="sandbox-tools-box" id="sandbox-tools-box">
+      <div class="sandbox-tools-title">
+        <span>Sandbox Test Tools</span>
+        <span id="sb-sync-pill" class="num-tabular" style="font-size:0.63rem; color:var(--ok);">Synced OK</span>
+      </div>
+      <div class="sandbox-stat-line num-tabular" id="sb-storage-stats">localStorage: 0 KB &bull; IndexedDB: 0 KB</div>
+      <div class="bk-row" style="margin-top:0;">
+        <button type="button" class="btn btn-soft btn-sm" id="btn-sb-seed">Load Sample Clients</button>
+        <button type="button" class="btn btn-neutral btn-sm" id="btn-sb-sim-wipe">Simulate Storage Wipe</button>
+      </div>
+      <button type="button" class="btn btn-del btn-sm" id="btn-sb-quick-reset" style="width:100%; margin-top:7px;">Quick Reset Sandbox (Stay in Sandbox)</button>
+    </div>
 
     <!-- Scan Old Storage Keys for Data Recovery -->
     <div style="margin-top:12px;">
@@ -930,7 +1021,21 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 </div>
 
 <script>
-var APP_VERSION = "v4.1.0";
+var APP_VERSION = "v4.2.0";
+
+// Built-in Starter Exercise Library for Upward Autocomplete Dropdown
+var STARTER_EXERCISE_LIBRARY = [
+  "Barbell Back Squat", "Front Squat", "Bulgarian Split Squat", "Romanian Deadlift", "Conventional Deadlift",
+  "Leg Press", "Hack Squat", "Lying Leg Curl", "Seated Leg Curl", "Leg Extension", "Hip Thrust", "Calf Raise",
+  "Barbell Bench Press", "Incline Barbell Press", "Dumbbell Bench Press", "Incline Dumbbell Press",
+  "Machine Chest Press", "Cable Chest Fly", "Machine Flys", "Push-Ups", "Dips",
+  "Overhead Barbell Press", "Dumbbell Shoulder Press", "Lateral Raise", "Cable Lateral Raise", "Rear Delt Fly", "Face Pull",
+  "Pull-Ups", "Assisted Pull-Ups", "Lat Pulldown", "Seated Cable Row", "Chest Supported Row", "Barbell Row",
+  "Single-Arm Dumbbell Row", "Straight-Arm Pulldown", "Shrugs",
+  "Barbell Bicep Curl", "Dumbbell Bicep Curl", "Hammer Curls", "Preacher Curl", "Cable Curl",
+  "Tricep Rope Pushdown", "Overhead Tricep Extension", "Skull Crushers", "Close-Grip Bench Press",
+  "Plank", "Cable Crunch", "Hanging Leg Raise", "Ab Wheel Rollout"
+];
 
 // Startup Splash Sequence (2.3s smooth fade or immediate tap-to-skip)
 (function initStartupSplash() {
@@ -974,30 +1079,14 @@ var APP_VERSION = "v4.1.0";
 })();
 
 document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Trainer Portal • " + APP_VERSION;
+var sbVerEl = document.getElementById("sandbox-ver-pill");
+if (sbVerEl) sbVerEl.textContent = APP_VERSION;
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").then(function() {
     document.getElementById("offline-lbl").textContent = "Edge Fitness & Strength • Offline Ready • " + APP_VERSION;
   }).catch(function() {});
 }
-
-// Live Date & Greeting
-function updateGreeting() {
-  var now = new Date();
-  var hr = now.getHours();
-  var salutation = hr < 12 ? "Good Morning, Craig!" : (hr < 18 ? "Good Afternoon, Craig!" : "Good Evening, Craig!");
-  var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
-  var dateStr = now.toLocaleDateString("en-NZ", opts);
-  var dEl = document.getElementById("home-date");
-  var gEl = document.getElementById("home-greeting");
-  if (dEl) dEl.textContent = dateStr;
-  if (gEl) gEl.textContent = salutation;
-}
-updateGreeting();
-
-document.addEventListener("visibilitychange", function() {
-  if (!document.hidden) updateGreeting();
-});
 
 var STORE_KEY = "edge_pt_clients_v1";
 var SANDBOX_KEY = "edge_pt_sandbox_v1";
@@ -1019,6 +1108,24 @@ var modalTargetExIdx = -1;
 var focusedSetMap = {};
 var lastReportData = null;
 var activeReviewContext = { type: "current", archIdx: -1 };
+
+// Live Date & Greeting (Automatically displays Caleb in Sandbox Mode, Craig in Live Mode)
+function updateGreeting() {
+  var now = new Date();
+  var hr = now.getHours();
+  var ownerName = isSandboxMode ? "Caleb" : "Craig";
+  var salutation = hr < 12 ? ("Good Morning, " + ownerName + "!") : (hr < 18 ? ("Good Afternoon, " + ownerName + "!") : ("Good Evening, " + ownerName + "!"));
+  var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+  var dateStr = now.toLocaleDateString("en-NZ", opts);
+  var dEl = document.getElementById("home-date");
+  var gEl = document.getElementById("home-greeting");
+  if (dEl) dEl.textContent = dateStr;
+  if (gEl) gEl.textContent = salutation;
+}
+
+document.addEventListener("visibilitychange", function() {
+  if (!document.hidden) updateGreeting();
+});
 
 // Dual-Layer IndexedDB Mirror for iOS Eviction Resistance
 function writeIdbMirror(dataStr) {
@@ -1085,6 +1192,37 @@ function recordBackupTimestamp() {
   updateBackupStatusUI();
 }
 
+function updateSandboxStorageStats() {
+  var box = document.getElementById("sandbox-tools-box");
+  if (!box) return;
+  if (!isSandboxMode) {
+    box.style.display = "none";
+    return;
+  }
+  box.style.display = "block";
+  var lsBytes = 0;
+  try {
+    lsBytes = (localStorage.getItem(STORE_KEY) || "").length;
+  } catch (e) {}
+  readIdbMirror(function(idbRaw) {
+    var idbBytes = (idbRaw || "").length;
+    var statsEl = document.getElementById("sb-storage-stats");
+    var syncPill = document.getElementById("sb-sync-pill");
+    if (statsEl) {
+      statsEl.textContent = "localStorage: " + (lsBytes / 1024).toFixed(2) + " KB • IndexedDB: " + (idbBytes / 1024).toFixed(2) + " KB";
+    }
+    if (syncPill) {
+      if (lsBytes === idbBytes) {
+        syncPill.textContent = "Synced OK";
+        syncPill.style.color = "var(--ok)";
+      } else {
+        syncPill.textContent = "Mismatch";
+        syncPill.style.color = "#f59e0b";
+      }
+    }
+  });
+}
+
 function updateBackupStatusUI() {
   var pLbl = document.getElementById("persist-status-lbl");
   if (pLbl) {
@@ -1102,16 +1240,16 @@ function updateBackupStatusUI() {
   if (!ts) {
     if (bLbl) bLbl.textContent = "No backup exported yet";
     if (dot) dot.style.display = clients.length > 0 ? "block" : "none";
-    return;
+  } else {
+    var daysAgo = Math.floor((Date.now() - ts) / (1000 * 60 * 60 * 24));
+    if (bLbl) {
+      bLbl.textContent = daysAgo === 0 ? "Backed up today" : ("Backed up " + daysAgo + "d ago");
+    }
+    if (dot) {
+      dot.style.display = (clients.length > 0 && daysAgo >= 7) ? "block" : "none";
+    }
   }
-
-  var daysAgo = Math.floor((Date.now() - ts) / (1000 * 60 * 60 * 24));
-  if (bLbl) {
-    bLbl.textContent = daysAgo === 0 ? "Backed up today" : ("Backed up " + daysAgo + "d ago");
-  }
-  if (dot) {
-    dot.style.display = (clients.length > 0 && daysAgo >= 7) ? "block" : "none";
-  }
+  updateSandboxStorageStats();
 }
 
 function setSandboxState(flag) {
@@ -1130,6 +1268,8 @@ function setSandboxState(flag) {
       document.body.classList.remove("sandbox-active");
     }
   }
+  updateGreeting();
+  updateSandboxStorageStats();
 }
 
 document.getElementById("btn-exit-sandbox").onclick = function() {
@@ -1196,6 +1336,7 @@ function parseBackupPayload(parsed) {
   try {
     if (localStorage.getItem(SANDBOX_KEY) === "1") setSandboxState(true);
   } catch (e) {}
+  updateGreeting();
 
   var loadedFromPrimary = false;
   try {
@@ -1381,10 +1522,13 @@ function renderHome() {
   listEl.innerHTML = html;
 }
 
-// Cross-Client Exercise Autocomplete & History Library
-function getExerciseLibrary() {
+// Upward Floating Exercise Autocomplete Popover (Logged Before + Built-In Library)
+function getCombinedExerciseCandidates() {
   var freq = {};
   var displayMap = {};
+  var seen = {};
+  var loggedList = [];
+
   for (var c = 0; c < clients.length; c++) {
     var cl = clients[c];
     var sources = [cl.tabs || []];
@@ -1407,67 +1551,84 @@ function getExerciseLibrary() {
       }
     }
   }
-  var keys = Object.keys(freq);
-  keys.sort(function(a, b) {
+
+  var loggedKeys = Object.keys(freq);
+  loggedKeys.sort(function(a, b) {
     if (freq[b] !== freq[a]) return freq[b] - freq[a];
     return displayMap[a].localeCompare(displayMap[b]);
   });
-  return keys.map(function(k) { return displayMap[k]; });
+
+  for (var i = 0; i < loggedKeys.length; i++) {
+    var k = loggedKeys[i];
+    seen[k] = true;
+    loggedList.push({ name: displayMap[k], source: "logged" });
+  }
+
+  var libList = [];
+  for (var j = 0; j < STARTER_EXERCISE_LIBRARY.length; j++) {
+    var item = STARTER_EXERCISE_LIBRARY[j];
+    var lk = item.toLowerCase();
+    if (!seen[lk]) {
+      seen[lk] = true;
+      libList.push({ name: item, source: "library" });
+    }
+  }
+
+  return loggedList.concat(libList);
 }
 
-function updateExerciseSuggestions() {
-  var bar = document.getElementById("ex-suggest-bar");
+function renderExercisePopover() {
+  var pop = document.getElementById("ex-popover");
   var inp = document.getElementById("new-ex-name");
-  if (!bar || !inp) return;
+  if (!pop || !inp) return;
 
   var q = inp.value.trim().toLowerCase();
-  var lib = getExerciseLibrary();
-  if (lib.length === 0) {
-    bar.style.display = "none";
+  if (!q) {
+    pop.classList.remove("open");
+    pop.innerHTML = "";
     return;
   }
 
-  var existingInTab = {};
-  var cl = clients[activeClientIdx];
-  if (cl && cl.tabs[activeTabIdx]) {
-    var curExs = cl.tabs[activeTabIdx].exercises || [];
-    for (var i = 0; i < curExs.length; i++) {
-      existingInTab[String(curExs[i].name || "").trim().toLowerCase()] = true;
-    }
-  }
-
+  var all = getCombinedExerciseCandidates();
   var matches = [];
-  for (var j = 0; j < lib.length; j++) {
-    var item = lib[j];
-    var low = item.toLowerCase();
-    if (q) {
-      if (low.indexOf(q) !== -1 && low !== q) matches.push(item);
-    } else if (!existingInTab[low]) {
-      matches.push(item);
+  for (var i = 0; i < all.length; i++) {
+    if (all[i].name.toLowerCase().indexOf(q) !== -1) {
+      matches.push(all[i]);
     }
-    if (matches.length >= 10) break;
+    if (matches.length >= 6) break;
   }
 
   if (matches.length === 0) {
-    bar.style.display = "none";
+    pop.classList.remove("open");
+    pop.innerHTML = "";
     return;
   }
 
   var html = "";
   for (var m = 0; m < matches.length; m++) {
-    html += "<button type='button' class='ex-sug-chip' data-ex-name='" + esc(matches[m]) + "'>+ " + esc(matches[m]) + "</button>";
+    var it = matches[m];
+    var badgeLabel = it.source === "logged" ? "Logged Before" : "Library";
+    html += "<button type='button' class='ex-pop-item' data-ex-name='" + esc(it.name) + "'>" +
+            "<span class='ex-pop-name'>" + esc(it.name) + "</span>" +
+            "<span class='ex-pop-badge " + it.source + "'>" + badgeLabel + "</span>" +
+            "</button>";
   }
-  bar.innerHTML = html;
-  bar.style.display = "flex";
+  pop.innerHTML = html;
+  pop.classList.add("open");
 }
 
-document.getElementById("new-ex-name").addEventListener("input", updateExerciseSuggestions);
-document.getElementById("new-ex-name").addEventListener("focus", updateExerciseSuggestions);
+function hideExercisePopover() {
+  var pop = document.getElementById("ex-popover");
+  if (pop) pop.classList.remove("open");
+}
 
-document.getElementById("ex-suggest-bar").addEventListener("click", function(e) {
-  var chip = e.target.closest(".ex-sug-chip");
-  if (!chip) return;
-  var chosen = chip.getAttribute("data-ex-name");
+document.getElementById("new-ex-name").addEventListener("input", renderExercisePopover);
+document.getElementById("new-ex-name").addEventListener("focus", renderExercisePopover);
+
+document.getElementById("ex-popover").addEventListener("click", function(e) {
+  var btn = e.target.closest(".ex-pop-item");
+  if (!btn) return;
+  var chosen = btn.getAttribute("data-ex-name");
   if (!chosen || !clients[activeClientIdx] || !clients[activeClientIdx].tabs[activeTabIdx]) return;
   clients[activeClientIdx].tabs[activeTabIdx].exercises.push({
     name: chosen,
@@ -1477,7 +1638,15 @@ document.getElementById("ex-suggest-bar").addEventListener("click", function(e) 
     note: ""
   });
   document.getElementById("new-ex-name").value = "";
+  hideExercisePopover();
   save(); renderCard();
+});
+
+document.addEventListener("click", function(e) {
+  var wrap = document.getElementById("add-ex-wrap");
+  if (wrap && !wrap.contains(e.target)) {
+    hideExercisePopover();
+  }
 });
 
 function getWeekSets(ex, w) {
@@ -1784,7 +1953,6 @@ function renderCard() {
       }
     }
     document.getElementById("ex-list").innerHTML = eHtml;
-    updateExerciseSuggestions();
   }
 
   var archWrap = document.getElementById("archive-wrap");
@@ -2145,7 +2313,6 @@ function buildReportPngBlob(data) {
     var colW = (innerW - colGap) / 2;
     var fontStack = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif";
 
-    // Measure optional Comment from Craig height in advance
     var measureCv = document.createElement("canvas");
     var mCtx = measureCv.getContext("2d");
     mCtx.font = "500 17px " + fontStack;
@@ -2157,7 +2324,6 @@ function buildReportPngBlob(data) {
     var bodyH = 28;
     if (data.bestWin || data.nextFocus) bodyH += 126;
 
-    // Two-column compact grid calculation per split
     for (var s = 0; s < data.splits.length; s++) {
       bodyH += 44;
       var rowPairs = Math.ceil(data.splits[s].items.length / 2);
@@ -2177,11 +2343,9 @@ function buildReportPngBlob(data) {
     var ctx = cv.getContext("2d");
     ctx.scale(scale, scale);
 
-    // Full Obsidian Athletic Telemetry Background
     ctx.fillStyle = "#090c12";
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle radial glow in hero header
     var heroGrad = ctx.createLinearGradient(0, 0, W, headerH);
     heroGrad.addColorStop(0, "#101624");
     heroGrad.addColorStop(0.65, "#0d1320");
@@ -2189,11 +2353,9 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = heroGrad;
     ctx.fillRect(0, 0, W, headerH);
 
-    // Header bottom hairline
     ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
     ctx.fillRect(0, headerH - 1, W, 1);
 
-    // Subtle Giant EF Watermark in Hero
     ctx.save();
     ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
     ctx.font = "900 190px " + fontStack;
@@ -2201,7 +2363,6 @@ function buildReportPngBlob(data) {
     ctx.fillText("EF", W - 30, 188);
     ctx.restore();
 
-    // EF Badge + Eyebrow Pill
     drawRoundRect(ctx, PAD, 32, 36, 24, 7);
     ctx.fillStyle = "#2563eb";
     ctx.fill();
@@ -2215,7 +2376,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "#93c5fd";
     ctx.fillText("EDGE FITNESS & STRENGTH  •  8-WEEK PROGRESS REPORT", PAD + 46, 49);
 
-    // Client Name & Block Subtitle
     ctx.font = "900 40px " + fontStack;
     ctx.fillStyle = "#ffffff";
     ctx.fillText(fitCanvasText(ctx, data.clientName, innerW), PAD, 100);
@@ -2224,7 +2384,6 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "#94a3b8";
     ctx.fillText(fitCanvasText(ctx, data.labelTitle, innerW), PAD, 130);
 
-    // 3 Telemetry KPI Boxes
     var kpiGap = 14;
     var kpiW = (innerW - kpiGap * 2) / 3;
     var kpiY = 156;
@@ -2256,7 +2415,6 @@ function buildReportPngBlob(data) {
 
     var curY = headerH + 24;
 
-    // Side-by-Side Spotlight Cards (Most Improved & Next Focus Exercise)
     if (data.bestWin || data.nextFocus) {
       var hasBoth = Boolean(data.bestWin && data.nextFocus);
       var sW = hasBoth ? colW : innerW;
@@ -2336,7 +2494,6 @@ function buildReportPngBlob(data) {
       curY += sH + 22;
     }
 
-    // Two-Column Exercise Telemetry Cards per Split
     for (var sp = 0; sp < data.splits.length; sp++) {
       var split = data.splits[sp];
 
@@ -2423,7 +2580,6 @@ function buildReportPngBlob(data) {
       curY += 90;
     }
 
-    // Comment from Craig Callout Card (only rendered when text is present)
     if (noteLines.length > 0) {
       drawRoundRect(ctx, PAD, curY, innerW, noteBoxH, 16);
       ctx.fillStyle = "#121722";
@@ -2450,7 +2606,6 @@ function buildReportPngBlob(data) {
       curY += noteBoxH + 18;
     }
 
-    // Pure Edge Fitness & Strength Footer (No Williams Media credit on report card)
     ctx.textAlign = "center";
     ctx.font = "700 14px " + fontStack;
     ctx.fillStyle = "#64748b";
@@ -2552,6 +2707,7 @@ function openArchiveReview(archIdx) {
 function selectTab(idx) {
   activeTabIdx = idx;
   focusedSetMap = {};
+  hideExercisePopover();
   renderCard();
 }
 
@@ -2814,6 +2970,124 @@ document.getElementById("new-ex-name").addEventListener("keydown", function(e) {
     document.getElementById("btn-add-ex").click();
   }
 });
+
+// Sandbox-Only Utilities (Sample Data Seeder, Storage Wipe Simulator, Quick Reset)
+document.getElementById("btn-sb-seed").onclick = function() {
+  clients = [
+    {
+      name: "Sam Carter (Test)",
+      craigNote: "Strong consistency across the full 8-week block. Bump squat working sets by 2.5kg to open the next block.",
+      archives: [],
+      tabs: [
+        {
+          name: "Upper Body",
+          weekDates: { 1: "1 Nov", 4: "22 Nov", 8: "17 Dec" },
+          exercises: [
+            {
+              name: "Barbell Bench Press",
+              mode: "weighted",
+              ssWithNext: false,
+              note: "2-second pause on chest, retract shoulder blades",
+              weeks: {
+                1: [{ w: "70", r: "8" }, { w: "70", r: "8" }, { w: "70", r: "7" }],
+                4: [{ w: "75", r: "8" }, { w: "75", r: "8" }, { w: "75", r: "8" }],
+                8: [{ w: "82.5", r: "8" }, { w: "82.5", r: "8" }, { w: "82.5", r: "6" }]
+              }
+            },
+            {
+              name: "Hammer Curls",
+              mode: "weighted",
+              ssWithNext: false,
+              note: "",
+              weeks: {
+                1: [{ w: "14", r: "10" }, { w: "14", r: "10" }],
+                8: [{ w: "16", r: "12" }, { w: "16", r: "10" }]
+              }
+            }
+          ]
+        },
+        {
+          name: "Lower Body",
+          weekDates: { 1: "3 Nov", 8: "15 Dec" },
+          exercises: [
+            {
+              name: "Barbell Back Squat",
+              mode: "weighted",
+              ssWithNext: false,
+              note: "Depth below parallel",
+              weeks: {
+                1: [{ w: "90", r: "6" }, { w: "90", r: "6" }],
+                8: [{ w: "105", r: "6" }, { w: "105", r: "5" }]
+              }
+            },
+            {
+              name: "Assisted Pull-Ups",
+              mode: "assisted",
+              ssWithNext: false,
+              note: "",
+              weeks: {
+                1: [{ w: "25", r: "8" }, { w: "25", r: "8" }],
+                8: [{ w: "15", r: "10" }, { w: "15", r: "8" }]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      name: "Jordan Lee (Test)",
+      craigNote: "",
+      archives: [],
+      tabs: [
+        {
+          name: "Full Body",
+          weekDates: { 1: "5 Nov", 6: "10 Dec" },
+          exercises: [
+            {
+              name: "Push-Ups",
+              mode: "bodyweight",
+              ssWithNext: false,
+              note: "",
+              weeks: {
+                1: [{ w: "", r: "10" }, { w: "", r: "9" }],
+                6: [{ w: "", r: "15" }, { w: "", r: "14" }]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ];
+  activeClientIdx = 0;
+  activeTabIdx = 0;
+  activeWeek = 8;
+  save();
+  showView("home");
+  var msg = document.getElementById("bk-msg");
+  msg.style.color = "var(--ok)";
+  msg.textContent = "Loaded 2 sample sandbox clients!";
+};
+
+document.getElementById("btn-sb-sim-wipe").onclick = function() {
+  try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+  updateSandboxStorageStats();
+  var msg = document.getElementById("bk-msg");
+  msg.style.color = "#f59e0b";
+  msg.textContent = "Simulated localStorage wipe! Reload app to test IndexedDB self-heal.";
+};
+
+document.getElementById("btn-sb-quick-reset").onclick = function() {
+  clients = [];
+  activeClientIdx = 0;
+  activeTabIdx = 0;
+  activeWeek = 1;
+  focusedSetMap = {};
+  save();
+  showView("home");
+  var msg = document.getElementById("bk-msg");
+  msg.style.color = "var(--ok)";
+  msg.textContent = "Sandbox cleared (staying in Sandbox Mode).";
+};
 
 // Settings / Backup, Storage Recovery Scan, File Export/Import & Hard Reset
 function resetDangerUI() {
@@ -3086,6 +3360,7 @@ document.getElementById("btn-add-ex").onclick = function() {
     note: ""
   });
   inp.value = "";
+  hideExercisePopover();
   save(); renderCard();
 };
 
