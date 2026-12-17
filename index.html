@@ -23,7 +23,7 @@
   --del: #dc2626; --del-soft: rgba(220, 38, 38, 0.09);
   --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.035);
   --shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
-  --wm-color: rgba(15, 23, 42, 0.04);
+  --wm-color: rgba(15, 23, 42, 0.075);
   --splash-bg: rgba(238, 241, 246, 0.80);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -41,7 +41,7 @@
     --del: #f87171; --del-soft: rgba(248, 113, 113, 0.14);
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
     --shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.48);
-    --wm-color: rgba(255, 255, 255, 0.035);
+    --wm-color: rgba(255, 255, 255, 0.065);
     --splash-bg: rgba(7, 9, 13, 0.82);
   }
 }
@@ -567,13 +567,17 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 }
 .rev-top-bar { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .rev-brand-pill {
-  display: inline-flex; align-items: center; gap: 7px;
+  display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap;
   background: rgba(59, 130, 246, 0.14); border: 1px solid rgba(59, 130, 246, 0.32);
   border-radius: 999px; padding: 4px 10px 4px 5px; margin-bottom: 9px;
 }
 .rev-ef-tag {
   background: #2563eb; color: #fff; font-size: 0.62rem; font-weight: 900;
   padding: 2px 6px; border-radius: 999px; letter-spacing: 0.02em;
+}
+.rev-sb-tag {
+  background: #d97706; color: #ffffff; font-size: 0.58rem; font-weight: 900;
+  padding: 2px 6px; border-radius: 999px; letter-spacing: 0.05em;
 }
 .rev-eyebrow { font-size: 0.63rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #93c5fd; }
 .rev-title { font-size: 1.45rem; font-weight: 900; letter-spacing: -0.025em; margin: 0 0 3px; color: #ffffff; }
@@ -753,7 +757,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 <div class="sandbox-bar" id="sandbox-bar" role="status" aria-live="polite">
   <span class="sandbox-dot" aria-hidden="true"></span>
   <span>SANDBOX ENVIRONMENT</span>
-  <span class="sandbox-ver-pill" id="sandbox-ver-pill">v4.2.0</span>
+  <span class="sandbox-ver-pill" id="sandbox-ver-pill">v4.2.1</span>
   <button type="button" class="sandbox-exit-btn" id="btn-exit-sandbox">Exit &amp; Clear</button>
 </div>
 
@@ -917,7 +921,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
   </div>
 
   <div class="footer">
-    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.2.0</span>
+    <span id="offline-lbl">Edge Fitness &amp; Strength &bull; Trainer Portal &bull; v4.2.1</span>
     <span class="footer-credit">Designed &amp; Developed by Williams Media</span>
   </div>
 </div>
@@ -1021,7 +1025,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); box-sh
 </div>
 
 <script>
-var APP_VERSION = "v4.2.0";
+var APP_VERSION = "v4.2.1";
 
 // Built-in Starter Exercise Library for Upward Autocomplete Dropdown
 var STARTER_EXERCISE_LIBRARY = [
@@ -2225,13 +2229,17 @@ function openReview(tabsSource, labelTitle, initialComment) {
                        "<textarea id='craig-report-note' placeholder='Add a coaching takeaway or goal for the next block (optional)...' oninput='updateCraigNote(this.value)'>" + esc(savedComment) + "</textarea>" +
                        "</div>";
 
+  var sbTag = isSandboxMode
+    ? "<span class='rev-sb-tag'>TEST DATA</span>"
+    : "";
+
   var bodyHtml = splitSectionsHtml || "<div class='empty' style='color:#94a3b8;'>Log sets across a few weeks first, then open <strong>Block Review</strong> to generate this client's report card.</div>";
 
   var fullHtml = "<div class='rev-shell'>" +
                  "<div class='rev-hero'>" +
                  "<div class='rev-top-bar'>" +
                  "<div>" +
-                 "<div class='rev-brand-pill'><span class='rev-ef-tag'>EF</span><span class='rev-eyebrow'>Edge Fitness &amp; Strength &bull; 8-Week Report</span></div>" +
+                 "<div class='rev-brand-pill'><span class='rev-ef-tag'>EF</span><span class='rev-eyebrow'>Edge Fitness &amp; Strength &bull; 8-Week Report</span>" + sbTag + "</div>" +
                  "<h2 class='rev-title'>" + esc(clientName) + "</h2>" +
                  "<div class='rev-sub-client'>" + esc(labelTitle) + "</div></div>" +
                  "<button type='button' class='share-btn' id='btn-share-review' onclick='shareReviewReport()'>Share PNG</button>" +
@@ -2356,12 +2364,32 @@ function buildReportPngBlob(data) {
     ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
     ctx.fillRect(0, headerH - 1, W, 1);
 
+    // Subtle EF Background Watermark (Slightly boosted visibility)
     ctx.save();
-    ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.06)";
     ctx.font = "900 190px " + fontStack;
     ctx.textAlign = "right";
     ctx.fillText("EF", W - 30, 188);
     ctx.restore();
+
+    // Sandbox / Test Data Sticker (Only rendered in Sandbox Mode)
+    if (isSandboxMode) {
+      ctx.save();
+      ctx.translate(W - 148, 56);
+      ctx.rotate(0.08);
+      drawRoundRect(ctx, -96, -20, 192, 40, 10);
+      ctx.fillStyle = "rgba(217, 119, 6, 0.94)";
+      ctx.fill();
+      ctx.strokeStyle = "#fef08a";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.font = "900 13px " + fontStack;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("SANDBOX • TEST DATA", 0, 5);
+      ctx.restore();
+    }
 
     drawRoundRect(ctx, PAD, 32, 36, 24, 7);
     ctx.fillStyle = "#2563eb";
